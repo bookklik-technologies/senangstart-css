@@ -771,7 +771,13 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: 'https://senangstart.com/img/ss_icon_accent.svg' }],
     ['script', { type: 'senangstart/config' }, '{ "darkMode": "selector" }'],
-    ['script', { src: '/senangstart-css/assets/senangstart-css.min.js' }]
+    ['script', { src: '/senangstart-css/assets/senangstart-css.min.js' }],
+    ['script', {
+      src: 'https://web.senanglab.com/widget.js',
+      'data-site': '16c73db0-3dcb-43db-9778-eeef5aa8a120',
+      referrerpolicy: 'no-referrer',
+      defer: ''
+    }]
   ],
 
   // Search configuration (must be at root level)
