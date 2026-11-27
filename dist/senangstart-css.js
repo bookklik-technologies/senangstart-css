@@ -1694,7 +1694,16 @@ legend {
   padding: 0;
 }
 
-
+/*
+ * Remove default list markers and spacing so list styles are opt-in
+ */
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
 /*
  * Reset default styling for dialogs

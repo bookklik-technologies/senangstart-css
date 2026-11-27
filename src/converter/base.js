@@ -304,11 +304,11 @@ const visualKeywords = {
   "hyphens-auto": "hyphens-auto",
 
   // List style
-  "list-none": "list-none",
-  "list-disc": "list-disc",
-  "list-decimal": "list-decimal",
-  "list-inside": "list-inside",
-  "list-outside": "list-outside",
+  "list-none": "list:none",
+  "list-disc": "list:disc",
+  "list-decimal": "list:decimal",
+  "list-inside": "list:inside",
+  "list-outside": "list:outside",
 
   // Cursor
   "cursor-auto": "cursor:auto",

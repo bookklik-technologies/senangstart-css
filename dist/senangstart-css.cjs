@@ -3149,7 +3149,7 @@ var aspectRatio = {
       titleMs: "Nisbah Aspek Segi Empat",
       description: "1:1 aspect ratio",
       descriptionMs: "Nisbah aspek 1:1",
-      html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+      html: `<div layout="flex items:start" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="aspect:square flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">1:1</div>
   <div layout="aspect:video flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">16:9</div>
 </div>`,
@@ -9932,7 +9932,16 @@ legend {
   padding: 0;
 }
 
-
+/*
+ * Remove default list markers and spacing so list styles are opt-in
+ */
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
 /*
  * Reset default styling for dialogs

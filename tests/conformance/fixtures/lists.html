@@ -1,0 +1,17 @@
+<!-- Preflight removes browser list defaults while explicit utilities restore them. -->
+<ul data-probe="unordered|list-style-type,margin-top,margin-bottom,padding-left,@h">
+  <li>Unordered item</li>
+</ul>
+<ol data-probe="ordered|list-style-type,margin-top,margin-bottom,padding-left,@h">
+  <li>Ordered item</li>
+</ol>
+<menu data-probe="menu|list-style-type,margin-top,margin-bottom,padding-left,@h">
+  <li>Menu item</li>
+</menu>
+<ul class="list-disc list-inside pl-6 my-4" data-probe="styled-unordered|list-style-type,list-style-position,padding-left,margin-top,margin-bottom">
+  <li>Explicit bullet</li>
+  <li class="list-none" data-probe="no-marker|list-style-type">Explicitly hidden bullet</li>
+</ul>
+<ol class="list-decimal list-outside pl-8 my-2" data-probe="styled-ordered|list-style-type,list-style-position,padding-left,margin-top,margin-bottom">
+  <li>Explicit number</li>
+</ol>
