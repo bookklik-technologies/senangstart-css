@@ -58,14 +58,14 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - run: npm ci
+      - name: Build dist
+        run: npm run build:dist
       - name: Unit / integration / packaging tests
         run: npm test
       - name: Golden declarations check
         run: npm run golden
       - name: Docs ↔ definitions sync check
         run: npm run docs:sync-check
-      - name: Build dist
-        run: npm run build:dist
       - name: Size limit
         run: npm run size
       - name: Typecheck (types/*.d.ts + tests/types fixtures)
@@ -73,7 +73,7 @@ jobs:
       - name: Coverage (Node 22 only)
         if: matrix.node-version == 22
         run: |
-          npx c8 --exclude dist --reporter=text --reporter=lcov --check-coverage --lines 90 --branches 80 --functions 85 --statements 90 node --test "tests/**/*.test.js"
+          npm exec -- c8 --all --include "src/**" --reporter=text --reporter=lcov --check-coverage --lines 90 --branches 80 --functions 85 --statements 90 node --test "tests/**/*.test.js"
       - name: Upload coverage artifacts
         if: matrix.node-version == 22
         uses: actions/upload-artifact@v4
@@ -81,6 +81,25 @@ jobs:
           name: coverage
           path: coverage/
           retention-days: 7
+
+  docs:
+    name: Build documentation and audit live previews
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run docs:sync-check
+      - name: Build dist (previews load the CDN runtime from docs/public/assets)
+        run: npm run build:dist
+      - run: npm run docs:build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Every documentation preview renders
+        run: npm run test:docs-previews
 
   build:
     name: Build & package checks
@@ -98,7 +117,7 @@ jobs:
       - name: Packaging smoke tests (CJS/ESM imports, export map)
         run: npm run test:packaging
       - name: Lint package exports (publint)
-        run: npx -y publint
+        run: npm run lint:package
       - name: Pack dry-run (inspect tarball contents)
         run: npm pack --dry-run
       - name: Upload dist artifacts
@@ -108,8 +127,34 @@ jobs:
           path: dist/
           retention-days: 7
 
+  consumer-floor:
+    name: Installed tarball on minimum Node (20.0.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build:dist
+      - name: Install the candidate tarball outside the repository
+        run: |
+          consumer="$RUNNER_TEMP/senang-consumer"
+          mkdir -p "$consumer"
+          tarball=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          npm install --prefix "$consumer" --ignore-scripts "$RUNNER_TEMP/$tarball"
+          cp scripts/smoke-installed-package.mjs "$consumer/"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.0.0'
+      - run: node "$RUNNER_TEMP/senang-consumer/smoke-installed-package.mjs"
+
   jit-browser:
-    name: JIT Engine (browser)
+    name: Browser compatibility (${{ matrix.browser }})
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -118,14 +163,14 @@ jobs:
           node-version: 22
           cache: 'npm'
       - run: npm ci
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install test browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Build dist
         run: npm run build:dist
       - name: Run JIT engine browser tests
-        run: npm run test:jit
+        run: npx playwright test --config playwright.jit.config.js --project=${{ matrix.browser }}
       - name: Tailwind → SenangStart conformance (computed styles)
-        run: npm run test:conformance
+        run: npx playwright test --config playwright.conformance.config.js --project=${{ matrix.browser }}
 
   visual:
     name: Visual Regression

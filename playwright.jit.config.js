@@ -1,8 +1,8 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 /**
  * Playwright config for browser-level JIT engine tests (Phase 3, item 3.1).
- * Chromium-only to keep the suite fast; visual snapshot tests live in
+ * The npm shortcut runs Chromium; CI exercises three engines. Visual snapshots live in
  * playwright.config.js. Serves the repo root so fixtures can reference
  * /dist/senangstart-css.min.js directly.
  */
@@ -17,12 +17,7 @@ export default defineConfig({
     baseURL: 'http://localhost:5174',
     trace: 'on-first-retry',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
+  projects: ['chromium', 'firefox', 'webkit'].map(browserName => ({ name: browserName, use: { browserName } })),
   webServer: {
     command: 'npx http-server . -p 5174 -c-1 --silent',
     port: 5174,

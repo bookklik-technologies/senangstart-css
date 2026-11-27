@@ -16,8 +16,8 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 | `m-r` | `margin-right: var(--s-{value})` | Right |
 | `m-b` | `margin-bottom: var(--s-{value})` | Bottom |
 | `m-l` | `margin-left: var(--s-{value})` | Left |
-| `m-x` | `margin-left: var(--s-{value}) margin-right: var(--s-{value})` | Horizontal |
-| `m-y` | `margin-top: var(--s-{value}) margin-bottom: var(--s-{value})` | Vertical |
+| `m-x` | `margin-left: var(--s-{value}); margin-right: var(--s-{value})` | Horizontal |
+| `m-y` | `margin-top: var(--s-{value}); margin-bottom: var(--s-{value})` | Vertical |
 
 ## Scale Values
 
@@ -25,7 +25,7 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div space="m:medium">Margin all sides</div>
 <div space="m-x:auto">Centered horizontally</div>
 <div space="m-t:big">Top margin</div>
@@ -35,21 +35,9 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Margin Scale
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="m:medium"</code> - Different margin sizes from the scale</p>
-<div layout="flex col" space="g:tiny p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="m:tiny" visual="bg:primary text:white rounded:small">m:tiny</div>
-  <div space="m:small" visual="bg:primary text:white rounded:small">m:small</div>
-  <div space="m:medium" visual="bg:primary text:white rounded:small">m:medium</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`space="m:medium"` — Different margin sizes from the scale
 
 ```html
 <div layout="flex col" space="g:tiny p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -58,24 +46,10 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
   <div space="m:medium" visual="bg:primary text:white rounded:small">m:medium</div>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Auto Centering
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="m-x:auto"</code> - Use m-x:auto to center horizontally</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="m-x:auto p:small" visual="bg:primary text:white rounded:small" style="width: fit-content;">m-x:auto</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`space="m-x:auto"` — Use m-x:auto to center horizontally
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -83,16 +57,14 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div space="margin:[custom-value]">Custom</div>
+```
+space="m:[value]"
+space="m-{side}:[value]"
+space="m-{side}:-[value]"
 ```
 
 ## Notes

@@ -19,35 +19,21 @@ visual="writing-mode:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="writing-mode:vertical-rl">Vertical text</div>
 <div visual="writing-mode:horizontal-tb">Horizontal text</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Writing Mode
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="writing-mode:vertical-rl"</code> - Control text direction and orientation</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">horizontal-tb</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">vertical-rl</div>
- </div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="writing-mode:vertical-rl"` — Lay text out horizontally or in vertical lines
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">horizontal-tb</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">vertical-rl</div>
- </div>
-```
-
-</details>
-
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="writing-mode:horizontal-tb bg:primary text:white rounded:small">writing-mode:horizontal-tb</div>
+  <div space="p:small" visual="writing-mode:vertical-rl bg:primary text:white rounded:small">writing-mode:vertical-rl</div>
+  <div space="p:small" visual="writing-mode:vertical-lr bg:primary text:white rounded:small">writing-mode:vertical-lr</div>
 </div>
+```

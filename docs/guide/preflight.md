@@ -159,4 +159,4 @@ This automatically adds padding to account for device features like:
 
 ## Full Preflight Styles
 
-For complete list of Preflight styles, view [preflight.js source](https://github.com/bookklik-technologies/senangstart-css/blob/main/src/compiler/generators/preflight.js).
+For complete list of Preflight styles, view [preflight.js source](https://github.com/bookklik-technologies/senangstart-css/blob/master/src/compiler/generators/preflight.js).

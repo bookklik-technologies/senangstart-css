@@ -6,7 +6,7 @@ Cara terpantas untuk guna SenangStart CSS — tiada langkah bina diperlukan.
 
 Tambah satu tag skrip ke HTML anda:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -40,7 +40,7 @@ CDN JIT (Just-In-Time) runtime:
 
 Tindih ganti nilai tema lalai dengan config inline:
 
-```html
+```html no-preview
 <script type="senangstart/config">
 {
   "theme": {
@@ -59,7 +59,7 @@ Tindih ganti nilai tema lalai dengan config inline:
 
 Sekarang anda boleh guna nilai tersuai anda:
 
-```html
+```html no-preview
 <div visual="bg:brand text:accent">Warna tersuai!</div>
 <div space="p:huge">Padding huge!</div>
 ```
@@ -72,7 +72,7 @@ Untuk pembangunan tempatan tanpa CDN, pasang pakej dan rujuk fail JIT yang telah
 npm i @bookklik/senangstart-css
 ```
 
-```html
+```html no-preview
 <script src="./node_modules/@bookklik/senangstart-css/dist/senangstart-css.min.js"></script>
 ```
 
@@ -104,7 +104,7 @@ Disokong dalam semua pelayar moden (Chrome, Firefox, Safari, Edge).
 
 ## Debugging
 
-Buka Developer Tools pelayar anda untuk lihat:
+Tetapkan `"debug": true` dalam konfigurasi JSON sebaris, kemudian buka Developer Tools pelayar untuk melihat mesej berikut:
 
 ```
 [SenangStart CSS] JIT runtime initialized ✓

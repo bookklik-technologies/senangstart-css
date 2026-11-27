@@ -70,8 +70,11 @@ Add breakpoint prefixes to any space or layout value:
 ### Hide on Mobile
 
 ```html
-<nav layout="hidden tab:flex">
-  <!-- Hidden on mobile, flex on tablet+ -->
+<!-- Hidden on mobile, flex on tablet+ -->
+<nav layout="hidden tab:flex" space="g:medium">
+  <a>Home</a>
+  <a>Pricing</a>
+  <a>Docs</a>
 </nav>
 ```
 
@@ -94,7 +97,7 @@ Add breakpoint prefixes to any space or layout value:
 ```html
 <div
   layout="flex col lap:row"
-  space="p:medium tab:p:big gap:medium tab:gap:big"
+  space="p:medium tab:p:big g:medium tab:g:big"
 >
   <!-- Sidebar -->
   <aside
@@ -131,7 +134,7 @@ export default {
 
 Use your custom breakpoint:
 
-```html
+```html no-preview
 <div space="p:big wide:p:giant">
   Extra large padding on wide screens
 </div>

@@ -82,15 +82,19 @@ export const backgroundAttachment = {
   ],
   preview: [
     {
-      title: 'Background Attachment',
-      titleMs: 'Lampiran Latar',
-      description: 'Control how background scrolls',
-      descriptionMs: 'Kawal cara latar skrol',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll</div>
+      title: "Background Attachment",
+      titleMs: "Lampiran Latar",
+      description: "Scroll each panel: a local background moves with the content",
+      descriptionMs: "Tatal setiap panel: latar local bergerak bersama kandungan",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:scroll text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:scroll</strong> — the gradient stays with the panel</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:local text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:local</strong> — the gradient scrolls with the text</p>
+  </div>
 </div>`,
-      highlightValue: 'bg-attachment:fixed'
+      highlightValue: "bg-attachment:local"
     }
   ]
 };
@@ -113,7 +117,7 @@ export const backgroundClip = {
     { value: 'text', css: 'background-clip: text; -webkit-background-clip: text;', description: 'Clip to text', descriptionMs: 'Keratan ke teks' }
   ],
   examples: [
-    { code: '<div visual="bg-clip:text text:transparent bg:gradient">Gradient text</div>', description: 'Gradient text effect' }
+    { code: '<div visual="bg-clip:text text:transparent bg-image:gradient-to-r from:blue-500 to:emerald-500">Gradient text</div>', description: 'Gradient text effect' }
   ],
   preview: [
     {
@@ -150,16 +154,25 @@ export const backgroundOrigin = {
   ],
   preview: [
     {
-      title: 'Background Origin',
-      titleMs: 'Asal Latar',
-      description: 'Set background positioning origin',
-      descriptionMs: 'Tetapkan asal kedudukan latar',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">border</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">padding</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
+      title: "Background Origin",
+      titleMs: "Asal Latar",
+      description: "Position the background from the border, padding or content box",
+      descriptionMs: "Mulakan latar dari kotak sempadan, padding atau kandungan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:border rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:border</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:padding rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:padding</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:content rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:content</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'bg-origin:content'
+      highlightValue: "bg-origin:padding"
     }
   ]
 };
@@ -193,16 +206,25 @@ export const backgroundPosition = {
   ],
   preview: [
     {
-      title: 'Background Position',
-      titleMs: 'Kedudukan Latar',
-      description: 'Position background image',
-      descriptionMs: 'Kedudukkan imej latar',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">top</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">bottom</div>
+      title: "Background Position",
+      titleMs: "Kedudukan Latar",
+      description: "Place a non-repeating background image",
+      descriptionMs: "Letakkan imej latar yang tidak berulang",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:top-left rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:top-left</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:center rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:center</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:bottom-right rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:bottom-right</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'bg-pos:center'
+      highlightValue: "bg-pos:center"
     }
   ]
 };
@@ -231,16 +253,25 @@ export const backgroundRepeat = {
   ],
   preview: [
     {
-      title: 'Background Repeat',
-      titleMs: 'Ulangan Latar',
-      description: 'Control background tiling',
-      descriptionMs: 'Kawal jubin latar',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">no-repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat-x</div>
+      title: "Background Repeat",
+      titleMs: "Ulangan Latar",
+      description: "Tile a small background image",
+      descriptionMs: "Ulang imej latar kecil seperti jubin",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat-x rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat-x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:no-repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:no-repeat</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'bg-repeat:no-repeat'
+      highlightValue: "bg-repeat:repeat-x"
     }
   ]
 };
@@ -267,16 +298,25 @@ export const backgroundSize = {
   ],
   preview: [
     {
-      title: 'Background Size',
-      titleMs: 'Saiz Latar',
-      description: 'Scale background image',
-      descriptionMs: 'Skala imej latar',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">cover</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">contain</div>
+      title: "Background Size",
+      titleMs: "Saiz Latar",
+      description: "Natural size, fill the box, or fit inside it",
+      descriptionMs: "Saiz asal, penuhi kotak, atau muat di dalamnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:auto rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:auto</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:cover rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:cover</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:contain rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:contain</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'bg-size:cover'
+      highlightValue: "bg-size:cover"
     }
   ]
 };
@@ -305,16 +345,29 @@ export const backgroundBlendMode = {
   ],
   preview: [
     {
-      title: 'Background Blend Mode',
-      titleMs: 'Mod Campuran Latar',
-      description: 'Blend backgrounds together',
-      descriptionMs: 'Campurkan latar bersama',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">multiply</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">screen</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">overlay</div>
+      title: "Background Blend Mode",
+      titleMs: "Mod Adunan Latar",
+      description: "Blend a background image with the background colour",
+      descriptionMs: "Adunkan imej latar dengan warna latar",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:normal rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:normal</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:multiply rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:multiply</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:screen rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:screen</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:overlay rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:overlay</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'bg-blend:multiply'
+      highlightValue: "bg-blend:multiply"
     }
   ]
 };
@@ -424,16 +477,22 @@ export const backdropContrast = {
   ],
   preview: [
     {
-      title: 'Backdrop Contrast',
-      titleMs: 'Kontras Latar Belakang',
-      description: 'Adjust contrast behind element',
-      descriptionMs: 'Laraskan kontras di belakang elemen',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">low</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">high</div>
+      title: "Backdrop Contrast",
+      titleMs: "Kontras Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:low bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">low</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:normal bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">normal</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:max bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">max</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-contrast:high'
+      highlightValue: "backdrop-contrast:max"
     }
   ]
 };
@@ -461,15 +520,22 @@ export const backdropGrayscale = {
   ],
   preview: [
     {
-      title: 'Backdrop Grayscale',
-      titleMs: 'Skala Kelabu Latar Belakang',
-      description: 'Remove color from backdrop, creating a desaturated effect',
-      descriptionMs: 'Alih keluar warna dari latar belakang, mencipta kesan tidak tepu',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 rounded:small text:white">Original</div>
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 filter-grayscale:full rounded:small text:white">Grayscale</div>
+      title: "Backdrop Grayscale",
+      titleMs: "Skala Kelabu Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-grayscale:full'
+      highlightValue: "backdrop-grayscale:full"
     }
   ]
 };
@@ -497,16 +563,22 @@ export const backdropHueRotate = {
   ],
   preview: [
     {
-      title: 'Backdrop Hue Rotate',
-      titleMs: 'Putaran Rona Latar Belakang',
-      description: 'Rotate colors behind element',
-      descriptionMs: 'Putar warna di belakang elemen',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">0°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">90°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">180°</div>
+      title: "Backdrop Hue Rotate",
+      titleMs: "Putaran Hue Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:0 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">0</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:90 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">90</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:180 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">180</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-hue-rotate:90'
+      highlightValue: "backdrop-hue-rotate:90"
     }
   ]
 };
@@ -534,15 +606,22 @@ export const backdropInvert = {
   ],
   preview: [
     {
-      title: 'Backdrop Invert',
-      titleMs: 'Songsang Latar Belakang',
-      description: 'Invert colors behind element',
-      descriptionMs: 'Songsangkan warna di belakang elemen',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">full</div>
+      title: "Backdrop Invert",
+      titleMs: "Songsang Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-invert:full'
+      highlightValue: "backdrop-invert:full"
     }
   ]
 };
@@ -571,16 +650,22 @@ export const backdropOpacity = {
   ],
   preview: [
     {
-      title: 'Backdrop Opacity',
-      titleMs: 'Kelegapan Latar Belakang',
-      description: 'Control backdrop transparency',
-      descriptionMs: 'Kawal ketelusan latar belakang',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">0</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">50</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">100</div>
+      title: "Backdrop Opacity",
+      titleMs: "Kelegapan Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:0 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">0</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:50 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">50</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:100 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">100</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-opacity:50'
+      highlightValue: "backdrop-opacity:50"
     }
   ]
 };
@@ -610,16 +695,22 @@ export const backdropSaturate = {
   ],
   preview: [
     {
-      title: 'Backdrop Saturate',
-      titleMs: 'Ketepuan Latar Belakang',
-      description: 'Adjust saturation behind element',
-      descriptionMs: 'Laraskan ketepuan di belakang elemen',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">vivid</div>
+      title: "Backdrop Saturate",
+      titleMs: "Ketepuan Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:normal bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">normal</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:vivid bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">vivid</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-saturate:vivid'
+      highlightValue: "backdrop-saturate:vivid"
     }
   ]
 };
@@ -647,15 +738,22 @@ export const backdropSepia = {
   ],
   preview: [
     {
-      title: 'Backdrop Sepia',
-      titleMs: 'Sepia Latar Belakang',
-      description: 'Apply vintage sepia tone to the backdrop',
-      descriptionMs: 'Terapkan ton sepia vintaj pada latar belakang',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 rounded:small text:white">Original</div>
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 filter-sepia:full rounded:small text:white">Sepia</div>
+      title: "Backdrop Sepia",
+      titleMs: "Sepia Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
-      highlightValue: 'backdrop-sepia:full'
+      highlightValue: "backdrop-sepia:full"
     }
   ]
 };

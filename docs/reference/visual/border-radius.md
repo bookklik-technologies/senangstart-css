@@ -19,7 +19,7 @@ visual="rounded:[value]" | visual="rounded-{t|b|l|r|tl|tr|bl|br}:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="rounded:medium">Rounded corners</div>
 <div visual="rounded:round">Pill shape</div>
 <div visual="rounded-t:medium">Top rounded</div>
@@ -28,22 +28,9 @@ visual="rounded:[value]" | visual="rounded-{t|b|l|r|tl|tr|bl|br}:[value]"
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Border Radius
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="rounded:medium"</code> - Round element corners from subtle to pill-shaped</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:none">none</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">small</div>
-   <div space="p:small" visual="bg:primary text:white rounded:medium">medium</div>
-   <div space="p:small" visual="bg:primary text:white rounded:round">round</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="rounded:medium"` — Round element corners from subtle to pill-shaped
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -53,27 +40,10 @@ visual="rounded:[value]" | visual="rounded-{t|b|l|r|tl|tr|bl|br}:[value]"
    <div space="p:small" visual="bg:primary text:white rounded:round">round</div>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Directional Border Radius
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="rounded-t:medium"</code> - Round specific corners for unique shapes</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded-t:medium">top</div>
-   <div space="p:small" visual="bg:primary text:white rounded-b:medium">bottom</div>
-   <div space="p:small" visual="bg:primary text:white rounded-l:medium">left</div>
-   <div space="p:small" visual="bg:primary text:white rounded-r:medium">right</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="rounded-t:medium"` — Round specific corners for unique shapes
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -84,16 +54,13 @@ visual="rounded:[value]" | visual="rounded-{t|b|l|r|tl|tr|bl|br}:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="border:[custom-value]">Custom</div>
+```
+visual="rounded:[value]"
+visual="rounded-{t|b|l|r|tl|tr|bl|br}:[value]"
 ```
 
 ## Notes

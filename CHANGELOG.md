@@ -4,6 +4,27 @@ All notable changes to SenangStart CSS will be documented in this file.
 
 ---
 
+## [0.4.3] — 2026-11-27
+
+### Changed
+
+- `outline-w:*` now draws a solid outline unless an `outline-style:*` is set, matching Tailwind CSS v4's `outline-<width>`. Previously a width alone produced no visible outline. `outline-style:*` also sets the non-inheriting `--ss-outline-style` property.
+
+### Documentation
+
+- Every documentation HTML snippet renders as a live, isolated preview with breakpoint width controls for responsive code.
+- 29 utility reference pages that previously showed placeholder boxes now demonstrate their own utility (backgrounds, backdrop filters, scroll snapping, writing mode, containment, and more).
+- Fixed snippets that were malformed, used utilities in the wrong attribute, or rendered nothing.
+
+## [0.4.2] — 2026-11-01
+
+### Fixed
+- `drop-shadow:*` handles multiple drop shadows and emits valid CSS for `none`.
+
+### Changed
+- Public CSS scanning is restricted to demo sources and `build:css` added; Stylelint rules adjusted for generated CSS.
+- JIT browser CI runner pinned to Ubuntu 24.04.
+
 ## [0.4.1] — 2026-10-28
 
 ### Security

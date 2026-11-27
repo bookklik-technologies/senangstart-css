@@ -17,28 +17,16 @@ visual="font:[weight]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="font:bold">Bold text</div>
 <div visual="font:tw-semibold">Semibold text</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Berat Fon
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="font:bold"</code> - Kawal ketebalan teks</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span visual="font:normal">normal</span>
-  <span visual="font:medium">medium</span>
-  <span visual="font:bold">bold</span>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="font:bold"` — Kawal ketebalan teks
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -47,10 +35,6 @@ visual="font:[weight]"
   <span visual="font:bold">bold</span>
 </div>
 ```
-
-</details>
-
-</div>
 
 ## Nota
 

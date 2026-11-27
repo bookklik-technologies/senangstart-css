@@ -1,4 +1,4 @@
-/* SenangStart CSS - ESM Runtime v0.4.2 | MIT License */
+/* SenangStart CSS - ESM Runtime v0.4.3 | MIT License */
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -1904,12 +1904,12 @@ var display = {
       description: "Items in a grid layout",
       descriptionMs: "Item dalam susun atur grid",
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: "grid"
     }
@@ -2038,7 +2038,7 @@ var flexItems = {
       descriptionMs: "Item tengah berkembang untuk mengisi ruang kosong",
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">Fixed</span>
-  <span layout="grow text:center" space="p:small" visual="bg:primary text:white rounded:small">Grows</span>
+  <span layout="grow" space="p:small" visual="bg:primary text:white rounded:small text:center">Grows</span>
   <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">Fixed</span>
 </div>`,
       highlightValue: "grow"
@@ -2082,9 +2082,9 @@ var flexShorthand = {
       description: "Equal distribution of space among items",
       descriptionMs: "Pengagihan ruang yang sama antara item",
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
 </div>`,
       highlightValue: "flex:1"
     },
@@ -2126,8 +2126,8 @@ var flexBasis = {
       description: "Items with different basis sizes",
       descriptionMs: "Item dengan saiz asas berbeza",
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="basis:[100px] text:center" space="p:small" visual="bg:primary text:white rounded:small">100px</span>
-  <span layout="basis:[150px] text:center" space="p:small" visual="bg:primary text:white rounded:small">150px</span>
+  <span layout="basis:[100px]" space="p:small" visual="bg:primary text:white rounded:small text:center">100px</span>
+  <span layout="basis:[150px]" space="p:small" visual="bg:primary text:white rounded:small text:center">150px</span>
   <span layout="basis:auto" space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">auto</span>
 </div>`,
       highlightValue: "basis:[100px]"
@@ -2616,12 +2616,12 @@ var gridColumns = {
       description: "Equal width columns with grid-cols:3",
       descriptionMs: "Lajur lebar sama dengan grid-cols:3",
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: "grid-cols:3"
     },
@@ -2631,10 +2631,10 @@ var gridColumns = {
       description: "Four equal columns layout",
       descriptionMs: "Susun atur empat lajur sama",
       html: `<div layout="grid grid-cols:4" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: "grid-cols:4"
     }
@@ -2664,12 +2664,12 @@ var gridRows = {
       description: "Define explicit row tracks in a grid",
       descriptionMs: "Tentukan trek baris eksplisit dalam grid",
       html: `<div layout="grid grid-rows:3 grid-cols:2" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: "grid-rows:3"
     }
@@ -2699,11 +2699,11 @@ var gridColSpan = {
       description: "Item spanning multiple columns",
       descriptionMs: "Item merentangi berbilang lajur",
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="col-span:2 text:center" space="p:small" visual="bg:primary text:white rounded:small">col-span:2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
+  <span layout="col-span:2" space="p:small" visual="bg:primary text:white rounded:small text:center">col-span:2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
 </div>`,
       highlightValue: "col-span:2"
     },
@@ -2713,10 +2713,10 @@ var gridColSpan = {
       description: "Item spanning all columns",
       descriptionMs: "Item merentangi semua lajur",
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">3</span>
-  <span layout="col-span:full text:center" space="p:small" visual="bg:primary text:white rounded:small">col-span:full</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">3</span>
+  <span layout="col-span:full" space="p:small" visual="bg:primary text:white rounded:small text:center">col-span:full</span>
 </div>`,
       highlightValue: "col-span:full"
     }
@@ -2746,10 +2746,10 @@ var gridRowSpan = {
       descriptionMs: "Item merentangi berbilang baris",
       html: `<div layout="grid grid-cols:3 grid-rows:2" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <span layout="row-span:2 flex center" space="p:small" visual="bg:primary text:white rounded:small">row-span:2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">4</span>
 </div>`,
       highlightValue: "row-span:2"
     }
@@ -2779,10 +2779,10 @@ var gridAutoFlow = {
       description: "Items flow by row (default)",
       descriptionMs: "Item mengalir mengikut baris (lalai)",
       html: `<div layout="grid grid-cols:3 grid-flow:row" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: "grid-flow:row"
     },
@@ -2792,10 +2792,10 @@ var gridAutoFlow = {
       description: "Items flow by column",
       descriptionMs: "Item mengalir mengikut lajur",
       html: `<div layout="grid grid-rows:2 grid-flow:col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: "grid-flow:col"
     }
@@ -2826,9 +2826,9 @@ var gridAutoSizing = {
       description: "Automatically sized column tracks",
       descriptionMs: "Trek lajur bersaiz automatik",
       html: `<div layout="grid grid-flow:col auto-cols:fr" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 3</span>
 </div>`,
       highlightValue: "auto-cols:fr"
     }
@@ -2953,10 +2953,10 @@ var zIndex = {
       description: "Control stacking order of positioned elements",
       descriptionMs: "Kawal susunan tindanan elemen yang diletakkan",
       html: `<div layout="relative" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" style="height: 80px;">
-  <span layout="absolute z:base left:0 top:10px" space="p:small" visual="bg:neutral-400 text:white rounded:small">z:base</span>
-  <span layout="absolute z:low left:30px top:20px" space="p:small" visual="bg:neutral-500 text:white rounded:small">z:low</span>
-  <span layout="absolute z:mid left:60px top:30px" space="p:small" visual="bg:neutral-600 text:white rounded:small">z:mid</span>
-  <span layout="absolute z:high left:90px top:40px" space="p:small" visual="bg:primary text:white rounded:small">z:high</span>
+  <span layout="absolute z:base left:0 top:[10px]" space="p:small" visual="bg:neutral-400 text:white rounded:small">z:base</span>
+  <span layout="absolute z:low left:[30px] top:[20px]" space="p:small" visual="bg:neutral-500 text:white rounded:small">z:low</span>
+  <span layout="absolute z:mid left:[60px] top:[30px]" space="p:small" visual="bg:neutral-600 text:white rounded:small">z:mid</span>
+  <span layout="absolute z:high left:[90px] top:[40px]" space="p:small" visual="bg:primary text:white rounded:small">z:high</span>
 </div>`,
       highlightValue: "z:high"
     }
@@ -3056,7 +3056,7 @@ var boxSizing = {
       description: "Padding and border included in width",
       descriptionMs: "Padding dan sempadan termasuk dalam lebar",
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div layout="box:border" space="p:medium" visual="bg:primary text:white border:4 border:white rounded:small" style="width: 100px;">box:border<br>100px</div>
+  <div layout="box:border" space="p:medium" visual="bg:primary text:white border-w:[4px] border:white rounded:small" style="width: 100px;">box:border<br>100px</div>
 </div>`,
       highlightValue: "box:border"
     }
@@ -3200,14 +3200,23 @@ var objectPosition = {
     {
       title: "Object Position",
       titleMs: "Kedudukan Objek",
-      description: "Control where media is positioned within container",
-      descriptionMs: "Kawal di mana media diletakkan dalam bekas",
-      html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:start justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">top</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex center"><span space="p:tiny" visual="bg:primary text:white rounded:small">center</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:end justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">bottom</span></div>
+      description: "Choose which part of a cropped image stays visible",
+      descriptionMs: "Pilih bahagian imej terpotong yang kekal kelihatan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:left" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:left</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:center" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:center</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:right" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:right</figcaption>
+  </figure>
 </div>`,
-      highlightValue: "object-pos:center"
+      highlightValue: "object-pos:left"
     }
   ]
 };
@@ -3240,7 +3249,7 @@ var container = {
       description: "Centered container with max-width",
       descriptionMs: "Bekas berpusat dengan lebar maksimum",
       html: `<div visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" space="p:small">
-  <div layout="container text:center" space="p:medium" visual="bg:primary text:white rounded:small">Centered Container</div>
+  <div layout="container" space="p:medium" visual="bg:primary text:white rounded:small text:center">Centered Container</div>
 </div>`,
       highlightValue: "container"
     }
@@ -3352,15 +3361,15 @@ var borderCollapse = {
       titleMs: "Runtuh Sempadan",
       description: "Table borders collapse into single lines",
       descriptionMs: "Sempadan jadual runtuh menjadi satu baris",
-      html: `<table layout="collapse" visual="border:1 border:neutral-300 dark:border:neutral-700" style="width: 100%;">
+      html: `<table layout="collapse" visual="border-w:thin border:neutral-300 dark:border:neutral-700" style="width: 100%;">
   <tbody>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">A1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">A2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">A1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">A2</td>
     </tr>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">B1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">B2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">B1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">B2</td>
     </tr>
   </tbody>
 </table>`,
@@ -3371,15 +3380,15 @@ var borderCollapse = {
       titleMs: "Asingkan Sempadan",
       description: "Table borders are separate (default)",
       descriptionMs: "Sempadan jadual diasingkan (lalai)",
-      html: `<table layout="separate" visual="border:1 border:neutral-300 dark:border:neutral-700" style="width: 100%; border-spacing: 4px;">
+      html: `<table layout="separate" visual="border-w:thin border:neutral-300 dark:border:neutral-700" style="width: 100%; border-spacing: 4px;">
   <tbody>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A2</td>
     </tr>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B2</td>
     </tr>
   </tbody>
 </table>`,
@@ -3404,7 +3413,7 @@ var borderSpacing = {
     { value: "border-spacing-y", css: "border-spacing: 0 {value};", description: "Vertical spacing", descriptionMs: "Jarak menegak" }
   ],
   examples: [
-    { code: '<table layout="border-separate border-spacing:small">Spaced</table>', description: "Spaced table borders" }
+    { code: '<table layout="separate border-spacing:small">Spaced</table>', description: "Spaced table borders" }
   ],
   preview: [
     {
@@ -3412,7 +3421,7 @@ var borderSpacing = {
       titleMs: "Jarak Sempadan",
       description: "Space between table cell borders",
       descriptionMs: "Jarak antara sempadan sel jadual",
-      html: `<table layout="border:separate" style="width: 100%; border-spacing: 8px;">
+      html: `<table layout="separate border-spacing:small" style="width: 100%;">
   <tbody>
     <tr>
       <td space="p:small" visual="bg:primary text:white rounded:small">A1</td>
@@ -3674,7 +3683,7 @@ var padding = {
       descriptionMs: "Padamkan padding pada sisi tertentu",
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div space="p-x:big p-y:small" visual="bg:primary text:white rounded:small">p-x:big p-y:small</div>
-  <div space="p-t:big" visual="bg:primary text:white rounded:small">p-t:big</div>
+  <div space="p-t:big p-x:small p-b:tiny" visual="bg:primary text:white rounded:small">p-t:big</div>
 </div>`,
       highlightValue: "p-x:big"
     }
@@ -3864,12 +3873,12 @@ var gap = {
       description: "Space between grid items",
       descriptionMs: "Ruang antara item grid",
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: "g:small"
     }
@@ -4235,15 +4244,25 @@ var size = {
   ],
   preview: [
     {
-      title: "Size Shorthand",
-      titleMs: "Singkatan Saiz",
-      description: "Set both width and height with a single property",
-      descriptionMs: "Tetapkan lebar dan tinggi dengan satu properti",
-      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="size:medium p:small" visual="bg:primary text:white rounded:small" layout="flex items:center justify:center">size:medium</div>
-  <div space="size:big p:small" visual="bg:pink-600 text:white rounded:small" layout="flex items:center justify:center">size:big</div>
+      title: "Size",
+      titleMs: "Saiz",
+      description: "Set width and height together",
+      descriptionMs: "Tetapkan lebar dan tinggi serentak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:medium" visual="bg:primary rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:medium</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:big" visual="bg:pink-600 rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:big</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:giant" visual="bg:success rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:giant</figcaption>
+  </figure>
 </div>`,
-      highlightValue: "size:medium"
+      highlightValue: "size:big"
     }
   ],
   footnotes: [
@@ -4563,9 +4582,9 @@ var lineHeight = {
       description: "Control vertical spacing between lines",
       descriptionMs: "Kawal jarak menegak antara baris",
       html: `<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
+  <p space="m:none" visual="leading:tight">Tight leading<br>for headings</p>
+  <p space="m:none" visual="leading:normal">Normal leading<br>for body text</p>
+  <p space="m:none" visual="leading:loose">Loose leading<br>for readability</p>
 </div>`,
       highlightValue: "leading:relaxed"
     }
@@ -4863,7 +4882,7 @@ var mixBlendMode = {
       titleMs: "Mod Campuran",
       description: "Blend element with content behind it",
       descriptionMs: "Campurkan elemen dengan kandungan di belakangnya",
-      html: `<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg:gradient-red-orange">
+      html: `<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg-image:gradient-to-r from:red-500 to:orange-500">
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:multiply">multiply</div>
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:screen">screen</div>
 </div>`,
@@ -4893,9 +4912,9 @@ var accentColor = {
       description: "Style native form controls (checkboxes, radios, range)",
       descriptionMs: "Gaya kawalan borang asli (kotak semak, radio, julat)",
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="checkbox" checked visual="accent:primary w:[20px] h:[20px]">
-  <input type="radio" checked visual="accent:success w:[20px] h:[20px]">
-  <input type="range" visual="accent:secondary w:[100px]">
+  <input type="checkbox" checked visual="accent:primary" space="w:[20px] h:[20px]">
+  <input type="radio" checked visual="accent:success" space="w:[20px] h:[20px]">
+  <input type="range" visual="accent:secondary" space="w:[100px]">
 </div>`,
       highlightValue: "accent:primary"
     }
@@ -5068,13 +5087,17 @@ var backgroundAttachment = {
     {
       title: "Background Attachment",
       titleMs: "Lampiran Latar",
-      description: "Control how background scrolls",
-      descriptionMs: "Kawal cara latar skrol",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll</div>
+      description: "Scroll each panel: a local background moves with the content",
+      descriptionMs: "Tatal setiap panel: latar local bergerak bersama kandungan",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:scroll text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:scroll</strong> \u2014 the gradient stays with the panel</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:local text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:local</strong> \u2014 the gradient scrolls with the text</p>
+  </div>
 </div>`,
-      highlightValue: "bg-attachment:fixed"
+      highlightValue: "bg-attachment:local"
     }
   ]
 };
@@ -5092,7 +5115,7 @@ var backgroundClip = {
     { value: "text", css: "background-clip: text; -webkit-background-clip: text;", description: "Clip to text", descriptionMs: "Keratan ke teks" }
   ],
   examples: [
-    { code: '<div visual="bg-clip:text text:transparent bg:gradient">Gradient text</div>', description: "Gradient text effect" }
+    { code: '<div visual="bg-clip:text text:transparent bg-image:gradient-to-r from:blue-500 to:emerald-500">Gradient text</div>', description: "Gradient text effect" }
   ],
   preview: [
     {
@@ -5126,14 +5149,23 @@ var backgroundOrigin = {
     {
       title: "Background Origin",
       titleMs: "Asal Latar",
-      description: "Set background positioning origin",
-      descriptionMs: "Tetapkan asal kedudukan latar",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">border</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">padding</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
+      description: "Position the background from the border, padding or content box",
+      descriptionMs: "Mulakan latar dari kotak sempadan, padding atau kandungan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:border rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:border</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:padding rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:padding</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px] p:medium" visual="border-w:[8px] border-style:dashed border:neutral-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[48px_24px] bg-repeat:no-repeat bg-origin:content rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-origin:content</figcaption>
+  </figure>
 </div>`,
-      highlightValue: "bg-origin:content"
+      highlightValue: "bg-origin:padding"
     }
   ]
 };
@@ -5164,12 +5196,21 @@ var backgroundPosition = {
     {
       title: "Background Position",
       titleMs: "Kedudukan Latar",
-      description: "Position background image",
-      descriptionMs: "Kedudukkan imej latar",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">top</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">bottom</div>
+      description: "Place a non-repeating background image",
+      descriptionMs: "Letakkan imej latar yang tidak berulang",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:top-left rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:top-left</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:center rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:center</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[64px_32px] bg-repeat:no-repeat bg-pos:bottom-right rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-pos:bottom-right</figcaption>
+  </figure>
 </div>`,
       highlightValue: "bg-pos:center"
     }
@@ -5197,14 +5238,23 @@ var backgroundRepeat = {
     {
       title: "Background Repeat",
       titleMs: "Ulangan Latar",
-      description: "Control background tiling",
-      descriptionMs: "Kawal jubin latar",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">no-repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat-x</div>
+      description: "Tile a small background image",
+      descriptionMs: "Ulang imej latar kecil seperti jubin",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat-x rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat-x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:no-repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:no-repeat</figcaption>
+  </figure>
 </div>`,
-      highlightValue: "bg-repeat:no-repeat"
+      highlightValue: "bg-repeat:repeat-x"
     }
   ]
 };
@@ -5228,12 +5278,21 @@ var backgroundSize = {
     {
       title: "Background Size",
       titleMs: "Saiz Latar",
-      description: "Scale background image",
-      descriptionMs: "Skala imej latar",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">cover</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">contain</div>
+      description: "Natural size, fill the box, or fit inside it",
+      descriptionMs: "Saiz asal, penuhi kotak, atau muat di dalamnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:auto rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:auto</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:cover rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:cover</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[96px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-repeat:no-repeat bg-pos:center bg-size:contain rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-size:contain</figcaption>
+  </figure>
 </div>`,
       highlightValue: "bg-size:cover"
     }
@@ -5260,13 +5319,26 @@ var backgroundBlendMode = {
   preview: [
     {
       title: "Background Blend Mode",
-      titleMs: "Mod Campuran Latar",
-      description: "Blend backgrounds together",
-      descriptionMs: "Campurkan latar bersama",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">multiply</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">screen</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">overlay</div>
+      titleMs: "Mod Adunan Latar",
+      description: "Blend a background image with the background colour",
+      descriptionMs: "Adunkan imej latar dengan warna latar",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:normal rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:normal</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:multiply rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:multiply</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:screen rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:screen</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:pink-500 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-blend:overlay rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-blend:overlay</figcaption>
+  </figure>
 </div>`,
       highlightValue: "bg-blend:multiply"
     }
@@ -5365,14 +5437,20 @@ var backdropContrast = {
     {
       title: "Backdrop Contrast",
       titleMs: "Kontras Latar Belakang",
-      description: "Adjust contrast behind element",
-      descriptionMs: "Laraskan kontras di belakang elemen",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">low</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">high</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:low bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">low</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:normal bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">normal</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:max bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">max</span>
+  </div>
 </div>`,
-      highlightValue: "backdrop-contrast:high"
+      highlightValue: "backdrop-contrast:max"
     }
   ]
 };
@@ -5397,11 +5475,18 @@ var backdropGrayscale = {
     {
       title: "Backdrop Grayscale",
       titleMs: "Skala Kelabu Latar Belakang",
-      description: "Remove color from backdrop, creating a desaturated effect",
-      descriptionMs: "Alih keluar warna dari latar belakang, mencipta kesan tidak tepu",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 rounded:small text:white">Original</div>
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 filter-grayscale:full rounded:small text:white">Grayscale</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-grayscale:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-grayscale:full"
     }
@@ -5427,13 +5512,19 @@ var backdropHueRotate = {
   preview: [
     {
       title: "Backdrop Hue Rotate",
-      titleMs: "Putaran Rona Latar Belakang",
-      description: "Rotate colors behind element",
-      descriptionMs: "Putar warna di belakang elemen",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">0\xB0</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">90\xB0</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">180\xB0</div>
+      titleMs: "Putaran Hue Latar Belakang",
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:0 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">0</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:90 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">90</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-hue-rotate:180 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">180</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-hue-rotate:90"
     }
@@ -5460,11 +5551,18 @@ var backdropInvert = {
     {
       title: "Backdrop Invert",
       titleMs: "Songsang Latar Belakang",
-      description: "Invert colors behind element",
-      descriptionMs: "Songsangkan warna di belakang elemen",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">full</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-invert:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-invert:full"
     }
@@ -5492,12 +5590,18 @@ var backdropOpacity = {
     {
       title: "Backdrop Opacity",
       titleMs: "Kelegapan Latar Belakang",
-      description: "Control backdrop transparency",
-      descriptionMs: "Kawal ketelusan latar belakang",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">0</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">50</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">100</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:0 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">0</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:50 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">50</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-opacity:100 bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">100</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-opacity:50"
     }
@@ -5526,12 +5630,18 @@ var backdropSaturate = {
     {
       title: "Backdrop Saturate",
       titleMs: "Ketepuan Latar Belakang",
-      description: "Adjust saturation behind element",
-      descriptionMs: "Laraskan ketepuan di belakang elemen",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">vivid</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:normal bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">normal</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-saturate:vivid bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">vivid</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-saturate:vivid"
     }
@@ -5558,11 +5668,18 @@ var backdropSepia = {
     {
       title: "Backdrop Sepia",
       titleMs: "Sepia Latar Belakang",
-      description: "Apply vintage sepia tone to the backdrop",
-      descriptionMs: "Terapkan ton sepia vintaj pada latar belakang",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 rounded:small text:white">Original</div>
-  <div space="p:small" visual="bg-image:gradient-to-br from:blue-500 to:emerald-500 filter-sepia:full rounded:small text:white">Sepia</div>
+      description: "Each panel filters the image behind it",
+      descriptionMs: "Setiap panel menapis imej di belakangnya",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:none bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">none</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:partial bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">partial</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-sepia:full bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">full</span>
+  </div>
 </div>`,
       highlightValue: "backdrop-sepia:full"
     }
@@ -5702,12 +5819,20 @@ var scrollBehavior = {
   preview: [
     {
       title: "Scroll Behavior",
-      titleMs: "Kelakuan Skrol",
-      description: "Smooth or instant scrolling",
-      descriptionMs: "Skrol lancar atau serta-merta",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">smooth</div>
+      titleMs: "Tingkah Laku Tatal",
+      description: "Click a link to compare an instant jump with smooth scrolling",
+      descriptionMs: "Klik pautan untuk membandingkan lompatan serta-merta dengan tatal lancar",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:auto bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#auto-end" visual="text:primary">scroll-behavior:auto \u2014 jump to the end \u2193</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="auto-end" space="m:none" visual="font:bold">End</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:smooth bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#smooth-end" visual="text:primary">scroll-behavior:smooth \u2014 jump to the end \u2193</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="smooth-end" space="m:none" visual="font:bold">End</p>
+  </div>
 </div>`,
       highlightValue: "scroll-behavior:smooth"
     }
@@ -5737,13 +5862,19 @@ var scrollMargin = {
   preview: [
     {
       title: "Scroll Margin",
-      titleMs: "Margin Skrol",
-      description: "Offset for scroll snap",
-      descriptionMs: "Offset untuk snap skrol",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-m:medium</div>
+      titleMs: "Margin Tatal",
+      description: "Each slide reserves extra space when it snaps",
+      descriptionMs: "Setiap slaid menyimpan ruang tambahan apabila melekat",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">scroll-m:big \u2014 snapped slides start 48px in</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: "scroll-m:medium"
+      highlightValue: "scroll-m:big"
     }
   ]
 };
@@ -5771,11 +5902,17 @@ var scrollPadding = {
   preview: [
     {
       title: "Scroll Padding",
-      titleMs: "Padding Skrol",
-      description: "Padding for scroll snap container",
-      descriptionMs: "Padding untuk bekas snap skrol",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-p:big</div>
+      titleMs: "Padding Tatal",
+      description: "Snapped slides keep a gap from the track edge",
+      descriptionMs: "Slaid yang melekat mengekalkan jarak dari tepi trek",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">scroll-p:big \u2014 snapped slides start 48px in</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x scroll-p:big bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
       highlightValue: "scroll-p:big"
     }
@@ -5799,16 +5936,20 @@ var scrollSnapAlign = {
   ],
   preview: [
     {
-      title: "Snap Alignment",
-      titleMs: "Penjajaran Snap",
-      description: "Where to snap within container",
-      descriptionMs: "Tempat untuk snap dalam bekas",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">start</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">end</div>
+      title: "Scroll Snap Align",
+      titleMs: "Jajaran Snap Tatal",
+      description: "Slides come to rest centred in the track",
+      descriptionMs: "Slaid berhenti di tengah trek",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-align:center \u2014 scroll sideways</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: "snap-align:start"
+      highlightValue: "snap-align:center"
     }
   ]
 };
@@ -5828,13 +5969,18 @@ var scrollSnapStop = {
   ],
   preview: [
     {
-      title: "Snap Stop",
-      titleMs: "Hentian Snap",
-      description: "Control whether to stop at snap point",
-      descriptionMs: "Kawal sama ada berhenti di titik snap",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">always</div>
+      title: "Scroll Snap Stop",
+      titleMs: "Henti Snap Tatal",
+      description: "A fast swipe still stops at every slide",
+      descriptionMs: "Leretan pantas tetap berhenti pada setiap slaid",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-stop:always \u2014 swipe quickly</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
       highlightValue: "snap-stop:always"
     }
@@ -5861,14 +6007,18 @@ var scrollSnapType = {
   ],
   preview: [
     {
-      title: "Snap Type",
-      titleMs: "Jenis Snap",
-      description: "Enable scroll snapping",
-      descriptionMs: "Dayakan snapping skrol",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
+      title: "Scroll Snap Type",
+      titleMs: "Jenis Snap Tatal",
+      description: "Scroll horizontally: the track snaps to each slide",
+      descriptionMs: "Tatal secara mendatar: trek melekat pada setiap slaid",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-type:x + snap-align:start \u2014 scroll sideways</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
       highlightValue: "snap-type:x"
     }
@@ -5898,14 +6048,15 @@ var touchAction = {
     {
       title: "Touch Action",
       titleMs: "Tindakan Sentuh",
-      description: "Control touch gestures",
-      descriptionMs: "Kawal gerak isyarat sentuh",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">pan-x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">pan-y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">manipulation</div>
+      description: "Use a touch screen to try panning in each box",
+      descriptionMs: "Gunakan skrin sentuh untuk mencuba menatal dalam setiap kotak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:auto bg:primary text:white rounded:small">touch:auto</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:pan-x bg:primary text:white rounded:small">touch:pan-x</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:pan-y bg:primary text:white rounded:small">touch:pan-y</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:none bg:primary text:white rounded:small">touch:none</div>
 </div>`,
-      highlightValue: "touch:manipulation"
+      highlightValue: "touch:pan-x"
     }
   ]
 };
@@ -5928,16 +6079,28 @@ var resize = {
   preview: [
     {
       title: "Resize",
-      titleMs: "Saiz Semula",
-      description: "Allow element resizing",
-      descriptionMs: "Benarkan saiz semula elemen",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
+      titleMs: "Ubah Saiz",
+      description: "Drag the handle in the corner of each field",
+      descriptionMs: "Seret pemegang di sudut setiap medan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:none border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:none</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:x border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:y border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:y</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:both border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:both</figcaption>
+  </figure>
 </div>`,
-      highlightValue: "resize:y"
+      highlightValue: "resize:both"
     }
   ]
 };
@@ -5962,11 +6125,11 @@ var willChange = {
     {
       title: "Will Change",
       titleMs: "Akan Berubah",
-      description: "Optimize for upcoming changes",
-      descriptionMs: "Optimumkan untuk perubahan akan datang",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">transform</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">opacity</div>
+      description: "Hint upcoming changes; hover to animate",
+      descriptionMs: "Beri petunjuk tentang perubahan akan datang; hover untuk animasi",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="will-change:transform transition:all duration:slow hover:scale:110 bg:primary text:white rounded:small">will-change:transform</div>
+  <div space="p:small" visual="will-change:opacity transition:all duration:slow hover:opacity:50 bg:primary text:white rounded:small">will-change:opacity</div>
 </div>`,
       highlightValue: "will-change:transform"
     }
@@ -5991,11 +6154,21 @@ var colorScheme = {
     {
       title: "Color Scheme",
       titleMs: "Skema Warna",
-      description: "Set preferred color mode",
-      descriptionMs: "Tetapkan mod warna pilihan",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">light</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">dark</div>
+      description: "Native form controls follow the declared scheme",
+      descriptionMs: "Kawalan borang asli mengikut skema yang ditetapkan",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="flex col" space="g:small p:medium" visual="color-scheme:light bg:white text:neutral-900 rounded:small">
+    <strong>color-scheme:light</strong>
+    <label><input type="checkbox" checked> Checkbox</label>
+    <select><option>Select</option></select>
+    <input type="range">
+  </div>
+  <div layout="flex col" space="g:small p:medium" visual="color-scheme:dark bg:neutral-900 text:white rounded:small">
+    <strong>color-scheme:dark</strong>
+    <label><input type="checkbox" checked> Checkbox</label>
+    <select><option>Select</option></select>
+    <input type="range">
+  </div>
 </div>`,
       highlightValue: "color-scheme:dark"
     }
@@ -6019,11 +6192,17 @@ var fieldSizing = {
     {
       title: "Field Sizing",
       titleMs: "Saiz Medan",
-      description: "Grow field with content",
-      descriptionMs: "Besarkan medan dengan kandungan",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
+      description: "Type in each field: content sizing grows with the text",
+      descriptionMs: "Taip dalam setiap medan: saiz kandungan berkembang mengikut teks",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <input value="Type here" space="p:small" visual="field-sizing:fixed border-w:thin border:neutral-400 rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">field-sizing:fixed</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <input value="Type here" space="p:small" visual="field-sizing:content border-w:thin border:neutral-400 rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">field-sizing:content</figcaption>
+  </figure>
 </div>`,
       highlightValue: "field-sizing:content"
     }
@@ -6047,12 +6226,12 @@ var forcedColorAdjust = {
   preview: [
     {
       title: "Forced Color Adjust",
-      titleMs: "Penyesuaian Warna Paksa",
-      description: "Control high contrast mode",
-      descriptionMs: "Kawal mod kontras tinggi",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
+      titleMs: "Pelarasan Warna Paksa",
+      description: "Differences appear in forced-colours modes such as Windows contrast themes",
+      descriptionMs: "Perbezaan kelihatan dalam mod warna paksa seperti tema kontras Windows",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="forced-color:auto bg:primary text:white rounded:small">forced-color:auto</div>
+  <div space="p:small" visual="forced-color:none bg:primary text:white rounded:small">forced-color:none</div>
 </div>`,
       highlightValue: "forced-color:none"
     }
@@ -6468,12 +6647,18 @@ var lineClamp = {
     {
       title: "Line Clamp",
       titleMs: "Had Baris",
-      description: "Limit text to specific lines",
-      descriptionMs: "Hadkan teks kepada baris tertentu",
+      description: "Truncate text after a fixed number of lines",
+      descriptionMs: "Potong teks selepas bilangan baris tertentu",
       html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small w:[200px]" visual="bg:primary text:white rounded:small line-clamp:1">This is a very long text that will be clamped to just one single line with ellipsis.</div>
-  <div space="p:small w:[200px]" visual="bg:success text:white rounded:small line-clamp:2">This is a very long text that will be clamped to exactly two lines with ellipsis at the end.</div>
-  <div space="p:small w:[200px]" visual="bg:warning text:black rounded:small line-clamp:3">This is a very long text that will be clamped to exactly three lines with ellipsis shown at the end of the third line.</div>
+  <div space="p:small w:[220px]" visual="bg:primary text:white rounded:small">
+    <p space="m:none" visual="line-clamp:1">line-clamp:1 \u2014 this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:success text:white rounded:small">
+    <p space="m:none" visual="line-clamp:2">line-clamp:2 \u2014 this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:warning text:black rounded:small">
+    <p space="m:none" visual="line-clamp:3">line-clamp:3 \u2014 this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
 </div>`,
       highlightValue: "line-clamp:2"
     }
@@ -6694,19 +6879,19 @@ var perspective = {
       descriptionMs: "Kawal persepsi kedalaman 3D - terapkan pada induk, transformasi anak",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">dramatic</span>
+    <span visual="text:neutral-500 text-size:mini">dramatic</span>
     <div space="p:medium" visual="perspective:dramatic">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">normal</span>
+    <span visual="text:neutral-500 text-size:mini">normal</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">far</span>
+    <span visual="text:neutral-500 text-size:mini">far</span>
     <div space="p:medium" visual="perspective:far">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:45">3D</div>
     </div>
@@ -6746,19 +6931,19 @@ var perspectiveOrigin = {
       descriptionMs: "Tetapkan lokasi titik lenyap untuk transformasi 3D",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">left</span>
+    <span visual="text:neutral-500 text-size:mini">left</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:left">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">center</span>
+    <span visual="text:neutral-500 text-size:mini">center</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:center">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">right</span>
+    <span visual="text:neutral-500 text-size:mini">right</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:right">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:30">3D</div>
     </div>
@@ -6797,19 +6982,19 @@ var rotate3d = {
       descriptionMs: "Putar elemen sepanjang paksi X, Y, atau Z dalam ruang 3D",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-x:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-x:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-x:45">X</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-y:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-y:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">Y</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-z:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-z:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-z:45">Z</div>
     </div>
@@ -6845,19 +7030,19 @@ var translateZ = {
       descriptionMs: "Alihkan elemen ke hadapan atau belakang dalam ruang 3D",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:far</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:far</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:primary text:white rounded:small translate-z:far">far</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:0</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:0</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:success text:white rounded:small translate-z:0">0</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:near</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:near</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:warning text:black rounded:small translate-z:near">near</div>
     </div>
@@ -6889,13 +7074,13 @@ var transformStyle = {
       descriptionMs: "Rata atau kekalkan 3D untuk transformasi bersarang",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">flat</span>
+    <span visual="text:neutral-500 text-size:mini">flat</span>
     <div space="p:medium" visual="perspective:normal transform-style:flat rotate-x:20">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">flat</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">preserve-3d</span>
+    <span visual="text:neutral-500 text-size:mini">preserve-3d</span>
     <div space="p:medium" visual="perspective:normal transform-style:preserve-3d rotate-x:20">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
     </div>
@@ -6927,13 +7112,13 @@ var backfaceVisibility = {
       descriptionMs: "Tunjukkan atau sembunyikan bahagian belakang apabila diputar 180\xB0",
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">visible + rotate-y:180</span>
+    <span visual="text:neutral-500 text-size:mini">visible + rotate-y:180</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:primary text:white rounded:small backface:visible rotate-y:180">\u{1F440}</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">hidden + rotate-y:180</span>
+    <span visual="text:neutral-500 text-size:mini">hidden + rotate-y:180</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:danger text:white rounded:small backface:hidden rotate-y:180">\u{1F648}</div>
     </div>
@@ -7615,15 +7800,15 @@ var animationFill = {
   <p visual="text-size:small text:neutral-600 dark:text:neutral-400">Hover to replay animation:</p>
   <div layout="flex" space="g:medium">
     <div layout="flex col" space="g:tiny">
-      <span visual="text-size:tiny text:neutral-500">none (returns)</span>
+      <span visual="text-size:mini text:neutral-500">none (returns)</span>
       <div space="p:small" visual="bg:primary text:white rounded:small animate:bounce animation-iteration:1 animation-fill:none hover:animate:bounce">\u2B06</div>
     </div>
     <div layout="flex col" space="g:tiny">
-      <span visual="text-size:tiny text:neutral-500">forwards (stays)</span>
+      <span visual="text-size:mini text:neutral-500">forwards (stays)</span>
       <div space="p:small" visual="bg:success text:white rounded:small animate:bounce animation-iteration:1 animation-fill:forwards hover:animate:bounce">\u2B06</div>
     </div>
     <div layout="flex col" space="g:tiny">
-      <span visual="text-size:tiny text:neutral-500">both</span>
+      <span visual="text-size:mini text:neutral-500">both</span>
       <div space="p:small" visual="bg:warning text:white rounded:small animate:bounce animation-iteration:1 animation-fill:both hover:animate:bounce">\u2B06</div>
     </div>
   </div>
@@ -8001,16 +8186,18 @@ var outlineWidth = {
   name: "outline-w",
   property: "visual",
   syntax: 'visual="outline-w:[value]"',
-  description: "Set outline width",
-  descriptionMs: "Tetapkan lebar garis luar",
+  // Like Tailwind v4: a width alone draws a solid outline unless outline-style says otherwise.
+  engine: { template: "outline-style: var(--ss-outline-style, solid); outline-width: {value};" },
+  description: "Set outline width (draws a solid outline unless outline-style is set)",
+  descriptionMs: "Tetapkan lebar garis luar (melukis garis pepejal melainkan outline-style ditetapkan)",
   category: "visual",
   usesScale: "spacing",
   supportsArbitrary: true,
   values: [
-    { value: "none", css: "outline-width: var(--s-none);", description: "No outline width (0px)", descriptionMs: "Tiada lebar garis luar (0px)" },
-    { value: "thin", css: "outline-width: var(--s-thin);", description: "Thin outline (1px)", descriptionMs: "Garis luar nipis (1px)" },
-    { value: "regular", css: "outline-width: var(--s-regular);", description: "Regular outline (2px)", descriptionMs: "Garis luar biasa (2px)" },
-    { value: "thick", css: "outline-width: var(--s-thick);", description: "Thick outline (3px)", descriptionMs: "Garis luar tebal (3px)" }
+    { value: "none", css: "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none);", description: "No outline width (0px)", descriptionMs: "Tiada lebar garis luar (0px)" },
+    { value: "thin", css: "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin);", description: "Thin outline (1px)", descriptionMs: "Garis luar nipis (1px)" },
+    { value: "regular", css: "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular);", description: "Regular outline (2px)", descriptionMs: "Garis luar biasa (2px)" },
+    { value: "thick", css: "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick);", description: "Thick outline (3px)", descriptionMs: "Garis luar tebal (3px)" }
   ],
   examples: [
     { code: '<button visual="outline-w:regular outline:primary">Outlined button</button>', description: "Regular width outline" }
@@ -8042,8 +8229,8 @@ var outlineColor = {
   supportsArbitrary: true,
   values: [],
   examples: [
-    { code: '<button visual="focus:outline:primary">Focus outline</button>', description: "Focus outline" },
-    { code: '<button visual="outline:primary/50">50% opacity</button>', description: "With opacity modifier" }
+    { code: '<button visual="focus:outline-w:regular focus:outline:primary">Focus outline</button>', description: "Focus outline" },
+    { code: '<button visual="outline-w:regular outline:primary/50">50% opacity</button>', description: "With opacity modifier" }
   ],
   preview: [
     {
@@ -8052,7 +8239,8 @@ var outlineColor = {
       description: "Outline does not affect layout",
       descriptionMs: "Garis luar tidak mempengaruhi susun atur",
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <button space="p:small" visual="outline:primary bg:white dark:bg:neutral-800 rounded:small">outline:primary</button>
+  <button space="p:small" visual="outline:primary outline-w:regular bg:white dark:bg:neutral-800 rounded:small">outline:primary</button>
+  <button space="p:small" visual="outline:danger outline-w:regular outline-style:dashed bg:white dark:bg:neutral-800 rounded:small">outline:danger</button>
 </div>`,
       highlightValue: "outline:primary"
     }
@@ -8074,7 +8262,7 @@ var outlineOffset = {
     { value: "medium", css: "outline-offset: var(--s-medium);", description: "Medium offset (16px)", descriptionMs: "Offset sederhana (16px)" }
   ],
   examples: [
-    { code: '<button visual="outline:primary outline-offset:small">Offset outline</button>', description: "Outline with offset" }
+    { code: '<button visual="outline-w:regular outline:primary outline-offset:small">Offset outline</button>', description: "Outline with offset" }
   ],
   preview: [
     {
@@ -8083,9 +8271,9 @@ var outlineOffset = {
       description: "Offset creates space between outline and element",
       descriptionMs: "Offset mewujudkan ruang antara garis luar dan elemen",
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="outline:primary outline-offset:none rounded:small">none</div>
-  <div space="p:medium" visual="outline:primary outline-offset:small rounded:small">small</div>
-  <div space="p:medium" visual="outline:primary outline-offset:medium rounded:small">medium</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:none rounded:small">none</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:small rounded:small">small</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:medium rounded:small">medium</div>
 </div>`,
       highlightValue: "outline-offset:small"
     }
@@ -8099,14 +8287,14 @@ var outlineStyle = {
   descriptionMs: "Tetapkan gaya garis luar",
   category: "visual",
   values: [
-    { value: "solid", css: "outline-style: solid;", description: "Solid outline", descriptionMs: "Garis luar pepejal" },
-    { value: "dashed", css: "outline-style: dashed;", description: "Dashed outline", descriptionMs: "Garis luar putus-putus" },
-    { value: "dotted", css: "outline-style: dotted;", description: "Dotted outline", descriptionMs: "Garis luar bertitik" },
-    { value: "double", css: "outline-style: double;", description: "Double outline", descriptionMs: "Garis luar berganda" },
-    { value: "none", css: "outline-style: none;", description: "No outline", descriptionMs: "Tiada garis luar" }
+    { value: "solid", css: "--ss-outline-style: solid; outline-style: solid;", description: "Solid outline", descriptionMs: "Garis luar pepejal" },
+    { value: "dashed", css: "--ss-outline-style: dashed; outline-style: dashed;", description: "Dashed outline", descriptionMs: "Garis luar putus-putus" },
+    { value: "dotted", css: "--ss-outline-style: dotted; outline-style: dotted;", description: "Dotted outline", descriptionMs: "Garis luar bertitik" },
+    { value: "double", css: "--ss-outline-style: double; outline-style: double;", description: "Double outline", descriptionMs: "Garis luar berganda" },
+    { value: "none", css: "--ss-outline-style: none; outline-style: none;", description: "No outline", descriptionMs: "Tiada garis luar" }
   ],
   examples: [
-    { code: '<button visual="outline:primary outline-style:dashed">Dashed outline</button>', description: "Dashed outline style" }
+    { code: '<button visual="outline-w:regular outline:primary outline-style:dashed">Dashed outline</button>', description: "Dashed outline style" }
   ],
   preview: [
     {
@@ -8258,7 +8446,7 @@ var divideColor = {
     { code: '<div visual="divide:primary divide-w:thin">', description: "Divide with primary color" },
     { code: '<div visual="divide-y:gray-300 divide-y-w:regular">', description: "Vertical dividers only" },
     { code: '<div visual="divide-x:danger divide-x-w:thin">', description: "Horizontal dividers only" },
-    { code: '<div layout="flex flex-row-reverse" visual="divide-x:primary divide-x-w:thin divide-x:reverse">', description: "Reverse dividers for flex-reverse" },
+    { code: '<div layout="flex row-reverse" visual="divide-x:primary divide-x-w:thin divide-x:reverse">', description: "Reverse dividers for flex-reverse" },
     { code: '<div visual="divide:primary/50 divide-w:thin">', description: "50% opacity divide" }
   ],
   preview: [
@@ -8363,8 +8551,8 @@ var divideReverse = {
     { value: "divide-y:reverse", css: "--ss-divide-y-reverse: 1;", description: "Reverse Y-axis divider", descriptionMs: "Songsangkan pemisah paksi-Y" }
   ],
   examples: [
-    { code: '<div layout="flex flex-row-reverse" visual="divide-x:gray-300 divide-x-w:thin divide-x:reverse">', description: "Reverse X divider" },
-    { code: '<div layout="flex flex-col-reverse" visual="divide-y:gray-300 divide-y-w:thin divide-y:reverse">', description: "Reverse Y divider" }
+    { code: '<div layout="flex row-reverse" visual="divide-x:gray-300 divide-x-w:thin divide-x:reverse">', description: "Reverse X divider" },
+    { code: '<div layout="flex col-reverse" visual="divide-y:gray-300 divide-y-w:thin divide-y:reverse">', description: "Reverse Y divider" }
   ],
   preview: [
     {
@@ -8457,6 +8645,32 @@ var spaceBetween = {
   examples: [
     { code: '<ul visual="space-y:small"><li>a</li><li>b</li></ul>', description: "Vertical rhythm between list items" },
     { code: '<nav layout="flex" visual="space-x:medium">\u2026</nav>', description: "Horizontal spacing without gap" }
+  ],
+  preview: [
+    {
+      title: "Vertical Space Between",
+      titleMs: "Ruang Menegak Antara",
+      description: "Every child after the first gets a top margin",
+      descriptionMs: "Setiap anak selepas yang pertama menerima margin atas",
+      html: `<div visual="space-y:small" space="p:medium">
+  <div space="p:small" visual="bg:primary text:white rounded:small">First</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Second</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Third</div>
+</div>`,
+      highlightValue: "space-y:small"
+    },
+    {
+      title: "Horizontal Space Between",
+      titleMs: "Ruang Mendatar Antara",
+      description: "Space inline children without using gap",
+      descriptionMs: "Jarakkan anak sebaris tanpa menggunakan gap",
+      html: `<div layout="flex" visual="space-x:medium">
+  <span space="p:small" visual="bg:success text:white rounded:small">One</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Two</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Three</span>
+</div>`,
+      highlightValue: "space-x:medium"
+    }
   ]
 };
 var divideDefinitions = {
@@ -8593,15 +8807,24 @@ var contentVisibility = {
   preview: [
     {
       title: "Content Visibility",
-      titleMs: "Ketampakan Kandungan",
-      description: "Performance optimization for off-screen content",
-      descriptionMs: "Pengoptimuman prestasi untuk kandungan luar skrin",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">visible</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">hidden</div>
- </div>`,
-      highlightValue: "content-visibility:auto"
+      titleMs: "Keterlihatan Kandungan",
+      description: "Hidden content is skipped entirely; auto renders it when needed",
+      descriptionMs: "Kandungan tersembunyi dilangkau sepenuhnya; auto memaparkannya apabila perlu",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:visible bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:visible</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:auto bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:auto</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:hidden bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:hidden</figcaption>
+  </figure>
+</div>`,
+      highlightValue: "content-visibility:hidden"
     }
   ]
 };
@@ -8629,15 +8852,24 @@ var contain = {
   preview: [
     {
       title: "Contain",
-      titleMs: "Mengandung",
-      description: "Isolate element from rest of page for performance",
-      descriptionMs: "Pencil elemen dari halaman lain untuk prestasi",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">strict</div>
- </div>`,
-      highlightValue: "contain:strict"
+      titleMs: "Pembendungan",
+      description: "Paint containment clips a child that is pushed outside the box",
+      descriptionMs: "Pembendungan cat memotong anak yang ditolak keluar dari kotak",
+      html: `<div layout="flex wrap" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[120px] h:[64px] p:small" visual="contain:none bg:white dark:bg:neutral-800 border-w:thin border:neutral-400 rounded:small">
+      <div space="w:[96px] p:tiny" visual="translate-x:[40px] bg:primary text:white text-size:mini rounded:small">Pushed outside</div>
+    </div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">contain:none</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[120px] h:[64px] p:small" visual="contain:paint bg:white dark:bg:neutral-800 border-w:thin border:neutral-400 rounded:small">
+      <div space="w:[96px] p:tiny" visual="translate-x:[40px] bg:primary text:white text-size:mini rounded:small">Pushed outside</div>
+    </div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">contain:paint</figcaption>
+  </figure>
+</div>`,
+      highlightValue: "contain:paint"
     }
   ]
 };
@@ -8664,12 +8896,13 @@ var writingMode = {
     {
       title: "Writing Mode",
       titleMs: "Mod Penulisan",
-      description: "Control text direction and orientation",
-      descriptionMs: "Kawal arah dan orientasi teks",
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">horizontal-tb</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">vertical-rl</div>
- </div>`,
+      description: "Lay text out horizontally or in vertical lines",
+      descriptionMs: "Susun teks secara mendatar atau dalam baris menegak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="writing-mode:horizontal-tb bg:primary text:white rounded:small">writing-mode:horizontal-tb</div>
+  <div space="p:small" visual="writing-mode:vertical-rl bg:primary text:white rounded:small">writing-mode:vertical-rl</div>
+  <div space="p:small" visual="writing-mode:vertical-lr bg:primary text:white rounded:small">writing-mode:vertical-lr</div>
+</div>`,
       highlightValue: "writing-mode:vertical-rl"
     }
   ]
@@ -9053,7 +9286,8 @@ var TRANSFORM_PROPERTIES = {
   "--ss-rotate-y": null,
   "--ss-rotate-z": null,
   "--ss-skew-x": null,
-  "--ss-skew-y": null
+  "--ss-skew-y": null,
+  "--ss-outline-style": "solid"
 };
 function applyComposableTransforms(registry) {
   for (const [key, template] of Object.entries(COMPOSABLE_TRANSFORMS)) {
@@ -9378,7 +9612,7 @@ function generateContainerCSS(config) {
   return css;
 }
 function generatePreflight(config) {
-  const css = `/* 
+  const css = `/*
  * SenangStart Preflight v1.0
  * An opinionated set of base styles for SenangStart CSS projects
  * Based on modern-normalize and Tailwind CSS Preflight
@@ -10588,6 +10822,8 @@ function deepFreeze(obj) {
   return obj;
 }
 deepFreeze(defaultConfig);
+var resolvedConfigs = new WeakSet([defaultConfig]);
+var isResolvedConfig = (config) => resolvedConfigs.has(config);
 var KNOWN_CONFIG_KEYS = Object.freeze([
   "content",
   "safelist",
@@ -10602,7 +10838,9 @@ var KNOWN_CONFIG_KEYS = Object.freeze([
   "utilities",
   "variants",
   "plugins",
-  "presets"
+  "presets",
+  "$schema",
+  "ignoreInvalid"
 ]);
 var KNOWN_OUTPUT_KEYS = Object.freeze(["css", "minify", "aiContext", "typescript"]);
 var KNOWN_BUILD_KEYS = Object.freeze(["ignoreInvalid"]);
@@ -10731,6 +10969,7 @@ function mergeConfig(userConfig = {}, options = {}) {
   if (isPlainObject(user.output)) merged.output = { ...merged.output, ...user.output };
   if (user.darkMode !== void 0) merged.darkMode = user.darkMode;
   if (user.preflight !== void 0) merged.preflight = user.preflight;
+  if (typeof user.ignoreInvalid === "boolean") merged.build.ignoreInvalid = user.ignoreInvalid;
   if (isPlainObject(user.build)) merged.build = { ...merged.build, ...user.build };
   let themeExtend = null;
   if (isPlainObject(user.theme)) {
@@ -10768,6 +11007,7 @@ function mergeConfig(userConfig = {}, options = {}) {
       console.warn(`[senang] Theme validation: ${w}`);
     }
   }
+  resolvedConfigs.add(merged);
   return merged;
 }
 
@@ -11888,9 +12128,7 @@ function generateWithDiagnostics(tokens, config) {
   return { css, errors };
 }
 function resolveConfig(config) {
-  const t = config && config.theme;
-  if (t && t.spacing && t.colors && t.screens) return config;
-  return mergeConfig(config || {});
+  return isResolvedConfig(config) ? config : mergeConfig(config || {});
 }
 function compileSource(content, config) {
   if (typeof content !== "string") {

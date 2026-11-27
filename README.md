@@ -24,9 +24,9 @@ A utility-first CSS framework that replaces abstract naming conventions with Nat
 
 ```bash
 npm i @bookklik/senangstart-css
-senangstart init            # or: sen init — creates senangstart.config.mjs (.js in "type":"module" packages)
-senangstart dev             # watch content globs + config, rebuild on change
-senangstart build --minify  # production build (exit 1 on invalid tokens)
+npx senangstart init        # or: npx sen init — creates senangstart.config.mjs (.js in "type":"module" packages)
+npx senangstart dev         # watch content globs + config, rebuild on change
+npx senangstart build --minify # production build (exit 1 on invalid tokens)
 ```
 
 Both `senangstart` and `sen` bin aliases are available. Requires **Node ≥ 20**.
@@ -35,7 +35,7 @@ Useful flags:
 
 | Flag | Purpose |
 |------|---------|
-| `-c, --config <path>` | Config file (relative or absolute). Missing/broken config → exit 1. Auto-discovers `senangstart.config.{js,mjs,cjs,json}` (and `.ts` on Node with type stripping). |
+| `-c, --config <path>` | Config file (relative or absolute). Missing/broken config → exit 1. Auto-discovers `senangstart.config.{js,mjs,cjs,json}` (and `.ts`/`.mts` on Node with native TypeScript support). |
 | `-o, --output <path>` | CSS output path (relative or absolute) |
 | `--content <glob...>` | Override content globs (`!pattern` negation supported) |
 | `--safelist <token...>` | Always emit these tokens, e.g. `flex p:medium visual=bg:primary` |
@@ -94,13 +94,15 @@ const result = await build({
 });
 // result: { css, errors, warnings, files, outputs: { css?, aiContext?, typescript?, skipped }, durationMs, ok, tokenCount, config, configPath }
 
-const watcher = await watch({ cwd }, (result, error, meta) => { /* meta.event: initial|add|change|unlink|config */ });
+const watcher = await watch({ cwd: process.cwd() }, (result, error, meta) => { /* meta.event: initial|add|change|unlink|config */ });
 await watcher.close();
 ```
 
 `build()` throws `ConfigError` (missing/invalid config) or `BuildError` (no sources, generation failure). The CLI is a thin wrapper over this API. Integrations: `@bookklik/senangstart-css/vite`, `@bookklik/senangstart-css/postcss`; JSON schema at `@bookklik/senangstart-css/schema`.
 
 ## Tailwind CSS Converter
+
+Preview a migration without writing: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. It lists files that would change. Exit 0 means no changes; exit 1 means pending changes or an input error. Unknown classes alone are not a failure. Use the same patterns with `--write` after reviewing the selection.
 
 Migrate from Tailwind with the built-in converter (ships in the package since 0.4.0):
 
@@ -127,8 +129,8 @@ bindings are left untouched.
 
 ### Exact mode
 
-`--exact` keeps Tailwind's numeric scale so the result renders pixel-identically (`p-4` → `p:tw-4`,
-`rounded-lg` → `rounded:tw-lg`). Without it, values map to SenangStart's semantic scale (`p-4` → `p:medium`).
+`--exact` keeps Tailwind's numeric scale for supported conversions (`p-4` → `p:tw-4`,
+`rounded-lg` → `rounded:tw-lg`). Review unsupported classes and project-specific theme or cascade differences. Without it, values map to SenangStart's semantic scale (`p-4` → `p:medium`).
 A Playwright **conformance suite** (`npm run test:conformance`) renders Tailwind markup with Tailwind v4 CSS
 and the exact-mode conversion with SenangStart CSS and compares computed styles.
 

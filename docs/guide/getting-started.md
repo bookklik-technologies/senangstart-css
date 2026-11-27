@@ -6,17 +6,17 @@ Get up and running with SenangStart CSS in minutes.
 
 | Environment | Minimum Version |
 |-------------|-----------------|
-| Node.js | 18+ |
+| Node.js (build tools) | 20+ |
 | npm | 9+ |
-| Modern browsers | Chrome 90+, Firefox 90+, Safari 15+, Edge 90+ |
+| Browser support | Modern browsers with CSS cascade layers, custom properties, and MutationObserver for JIT |
 
-> **Note:** The JIT runtime requires a browser with ES6+ support (`MutationObserver`, `Set`, arrow functions). For legacy browsers (IE11), use the CLI to pre-compile a static CSS file.
+> Precompiling skips the browser-side JavaScript, but still requires browser support for the CSS features your markup uses.
 
 ## CDN (Zero Build) <Badge type="tip" text="Recommended for prototyping" />
 
 The fastest way to try SenangStart — no build step required:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -41,12 +41,12 @@ The fastest way to try SenangStart — no build step required:
 
 1. **Scans DOM** — Finds all `layout`, `space`, and `visual` attributes
 2. **Generates CSS** — Compiles styles on-the-fly in the browser
-3. **Injects Styles** — Creates `<style>` tags with compiled CSS
+3. **Injects Styles** — Uses a constructed stylesheet with a `<style>` fallback
 4. **Watches Changes** — Uses MutationObserver for dynamic updates
 
 ### Custom CDN Config
 
-```html
+```html no-preview
 <script type="senangstart/config">
 {
   "theme": {
@@ -68,25 +68,23 @@ CDN JIT is perfect for prototyping and learning. For production, use the CLI bui
 
 ### Installation
 
-```bash
-# Install globally
-npm install -g @bookklik/senangstart-css
+In your npm project, install SenangStart as a development dependency:
 
-# Or use npx
-npx @bookklik/senangstart-css init
+```bash
+npm install -D @bookklik/senangstart-css
 ```
 
 ### Initialize Config
 
 ```bash
-senangstart init
+npx senangstart init
 ```
 
-This creates `senangstart.config.js` in your project root.
+This creates `senangstart.config.mjs` in the project root. It creates `senangstart.config.js` instead when `package.json` declares `"type": "module"` or you pass `--js`.
 
 ### Add to HTML
 
-```html
+```html no-preview
 <head>
   <link rel="stylesheet" href="./public/senangstart.css">
 </head>
@@ -95,7 +93,7 @@ This creates `senangstart.config.js` in your project root.
 ### Start Development
 
 ```bash
-senangstart dev
+npx senangstart dev
 ```
 
 This watches your files and rebuilds on changes.
@@ -103,7 +101,7 @@ This watches your files and rebuilds on changes.
 ### Build for Production
 
 ```bash
-senangstart build --minify
+npx senangstart build --minify
 ```
 
 > **Note:** The build fails (non-zero exit code) when invalid tokens are found. See [Invalid Token Handling](/guide/cli#invalid-token-handling) for the `--ignore-invalid` escape hatch.

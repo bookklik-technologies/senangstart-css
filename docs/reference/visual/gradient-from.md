@@ -16,26 +16,15 @@ visual="from:[color]/[opacity]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="bg-image:gradient-to-r from:blue-500 to:purple-500">Gradient</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Gradient From
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="from:blue-500"</code> - Set the starting color of a gradient</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="bg-image:gradient-to-r from:blue-500 to:purple-500 text:white rounded:small">from:blue-500 to:purple-500</div>
-  <div space="p:medium" visual="bg-image:gradient-to-r from:emerald-500 to:blue-500 text:white rounded:small">from:emerald-500 to:blue-500</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="from:blue-500"` — Set the starting color of a gradient
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -44,14 +33,10 @@ visual="from:[color]/[opacity]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="gradient:[custom-value]">Custom</div>
+```
+visual="from:[color]/[opacity]"
 ```

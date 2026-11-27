@@ -18,38 +18,33 @@ visual="resize:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <textarea visual="resize:y">Vertical resize only</textarea>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
+### Ubah Saiz
 
-### Saiz Semula
-
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="resize:y"</code> - Benarkan saiz semula elemen</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="resize:both"` — Seret pemegang di sudut setiap medan
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:none border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:none</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:x border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:y border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:y</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:both border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:both</figcaption>
+  </figure>
 </div>
 ```
-
-</details>
-
-</div>

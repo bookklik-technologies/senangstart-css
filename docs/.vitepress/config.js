@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { createRequire } from 'module'
+import { previewPlugin } from './preview.js'
 
 const require = createRequire(import.meta.url)
 const pkg = require('../../package.json')
@@ -35,7 +36,8 @@ const enSidebar = {
         { text: 'Preflight', link: '/guide/preflight' },
         { text: 'Responsive Design', link: '/guide/responsive' },
         { text: 'Hover & States', link: '/guide/states' },
-        { text: 'Dark Mode', link: '/guide/dark-mode' }
+        { text: 'Dark Mode', link: '/guide/dark-mode' },
+        { text: 'Cascade, Layers & Ordering', link: '/guide/cascade' }
       ]
     },
     {
@@ -416,7 +418,15 @@ const msSidebar = {
       items: [
         { text: 'CDN (Tanpa Bina)', link: '/ms/guide/cdn' },
         { text: 'Bina CLI', link: '/ms/guide/cli' },
-        { text: 'Konfigurasi', link: '/ms/guide/configuration' }
+        { text: 'Integrasi: Vite, Laravel & PostCSS', link: '/ms/guide/integrations' },
+        { text: 'Konfigurasi', link: '/ms/guide/configuration' },
+        { text: 'Pengimbasan Kandungan (EN)', link: '/guide/content-scanning' },
+        { text: 'Lata dan Lapisan CSS (EN)', link: '/guide/cascade' },
+        { text: 'Pemalam Tersuai (EN)', link: '/guide/plugins' },
+        { text: 'Pratetap Prosa dan Borang (EN)', link: '/guide/presets' },
+        { text: 'TypeScript (EN)', link: '/guide/typescript' },
+        { text: 'Sokongan Editor (EN)', link: '/guide/editor-support' },
+        { text: 'Migrasi (EN)', link: '/guide/migration' }
       ]
     }
   ],
@@ -764,6 +774,11 @@ const msSidebar = {
 export default defineConfig({
   // GitHub Pages base path (change to your repo name)
   base: '/senangstart-css/',
+
+  // Every ```html fence renders a live preview (opt out with ```html no-preview).
+  markdown: {
+    config: (md) => md.use(previewPlugin, { base: '/senangstart-css/' })
+  },
   
   // Force light mode only (disable toggle)
   appearance: true,

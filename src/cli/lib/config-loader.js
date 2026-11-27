@@ -20,6 +20,7 @@ import { createRequire } from 'module';
 import { mergeConfig, validateConfig } from '../../config/defaults.js';
 
 let freshCounter = 0;
+const freshModuleUrls = new Map();
 const requireModule = createRequire(import.meta.url);
 
 export class ConfigError extends Error {
@@ -113,17 +114,17 @@ export async function importConfigFile(absPath, options = {}) {
     );
   }
 
-  let url = pathToFileURL(absPath).href;
-  if (options.fresh) {
-    // Date.now() alone can collide within the same millisecond → add a counter
-    url += `?t=${Date.now()}-${++freshCounter}`;
-  }
+  const baseUrl = pathToFileURL(absPath).href;
+  const url = options.fresh
+    ? `${baseUrl}?t=${Date.now()}-${++freshCounter}`
+    : (freshModuleUrls.get(absPath) ?? baseUrl);
 
   let mod;
   try {
     const modulePath = requireModule.resolve(absPath);
     if (options.fresh) delete requireModule.cache[modulePath];
     mod = await import(url);
+    if (options.fresh) freshModuleUrls.set(absPath, url);
     const cached = requireModule.cache[modulePath];
     if (cached) mod = { default: cached.exports };
   } catch (e) {

@@ -1,6 +1,6 @@
 # Outline W
 
-Tetapkan lebar garis luar
+Tetapkan lebar garis luar (melukis garis pepejal melainkan outline-style ditetapkan)
 
 ## Sintaks
 ```
@@ -11,34 +11,22 @@ visual="outline-w:[value]"
 
 | Nilai | CSS Output | Huraian |
 |-------|------------|-------------|
-| `none` | `outline-width: var(--s-none)` | Tiada lebar garis luar (0px) |
-| `thin` | `outline-width: var(--s-thin)` | Garis luar nipis (1px) |
-| `regular` | `outline-width: var(--s-regular)` | Garis luar biasa (2px) |
-| `thick` | `outline-width: var(--s-thick)` | Garis luar tebal (3px) |
+| `none` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none)` | Tiada lebar garis luar (0px) |
+| `thin` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin)` | Garis luar nipis (1px) |
+| `regular` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular)` | Garis luar biasa (2px) |
+| `thick` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick)` | Garis luar tebal (3px) |
 
 ## Contoh
 
-```html
+```html no-preview
 <button visual="outline-w:regular outline:primary">Outlined button</button>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Lebar Garis Luar
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="outline-w:regular"</code> - Pilihan lebar garis luar berbeza</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="outline:primary outline-w:thin rounded:small">thin</div>
-  <div space="p:medium" visual="outline:primary outline-w:regular rounded:small">regular</div>
-  <div space="p:medium" visual="outline:primary outline-w:thick rounded:small">thick</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="outline-w:regular"` — Pilihan lebar garis luar berbeza
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -48,14 +36,10 @@ visual="outline-w:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="outline:[custom-value]">Custom</div>
+```
+visual="outline-w:[value]"
 ```

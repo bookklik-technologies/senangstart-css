@@ -10,7 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getDefinitionsByCategory, getAllDefinitions } from '../src/definitions/index.js';
+import { getAllDefinitions } from '../src/definitions/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -68,7 +68,7 @@ function generateMarkdown(definition, locale = 'en') {
       
       for (const v of definition.values) {
         const desc = isMs ? (v.descriptionMs || v.description) : v.description;
-        const cssDisplay = v.css.replace(/{value}/g, '{value}').replace(/;/g, '');
+        const cssDisplay = v.css.replace(/;$/, '');
         lines.push(`| \`${v.property}\` | \`${cssDisplay}\` | ${desc} |`);
       }
     } else {
@@ -98,7 +98,8 @@ function generateMarkdown(definition, locale = 'en') {
   if (definition.examples && definition.examples.length > 0) {
     lines.push(isMs ? '## Contoh' : '## Examples');
     lines.push('');
-    lines.push('```html');
+    // Syntax snippets; the designed demos below are the live previews.
+    lines.push('```html no-preview');
     for (const example of definition.examples) {
       lines.push(example.code);
     }
@@ -106,68 +107,48 @@ function generateMarkdown(definition, locale = 'en') {
     lines.push('');
   }
   
-  // Preview (live HTML demos)
+  // Preview: each ```html fence renders as an isolated live demo followed by
+  // its code (docs/.vitepress/preview.js), so the two cannot drift apart.
   if (definition.preview && definition.preview.length > 0) {
     lines.push(isMs ? '## Pratonton' : '## Preview');
     lines.push('');
-    
-    for (let i = 0; i < definition.preview.length; i++) {
-      const p = definition.preview[i];
+    for (const p of definition.preview) {
       const title = isMs ? (p.titleMs || p.title) : p.title;
-      
-      // Wrapper container for each preview
-      lines.push('<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">');
-      lines.push('');
-      
-      // Title for this preview
       if (title) {
         lines.push(`### ${title}`);
         lines.push('');
       }
-      
-      // Live preview
-      lines.push(`<div layout="flex col" space="g:medium">`);
-      
-      // Description with highlighted code (above the preview)
-      const desc = isMs ? p.descriptionMs : p.description;
-      const highlightCode = p.highlightValue ? `<code>${definition.property}="${p.highlightValue}"</code>` : '';
-      lines.push(`  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm">${highlightCode}${highlightCode && desc ? ' - ' : ''}${desc}</p>`);
-      
-      lines.push(p.html);
-      lines.push('</div>');
-      lines.push('');
-      
-      // Code block showing the HTML used (collapsible)
-      lines.push('<details>');
-      lines.push(`<summary>${isMs ? 'Lihat Kod' : 'View Code'}</summary>`);
-      lines.push('');
+      const desc = isMs ? (p.descriptionMs || p.description) : p.description;
+      const highlight = p.highlightValue ? `\`${definition.property}="${p.highlightValue}"\`` : '';
+      if (highlight || desc) {
+        lines.push([highlight, desc].filter(Boolean).join(' — '));
+        lines.push('');
+      }
       lines.push('```html');
-      lines.push(p.html);
+      lines.push(p.html.trim());
       lines.push('```');
-      lines.push('');
-      lines.push('</details>');
-      lines.push('');
-      
-      // Close wrapper container
-      lines.push('</div>');
       lines.push('');
     }
   }
-  
-  // Arbitrary values support
+
+  // Use the definition's syntax, never infer a utility name from the page slug.
   if (definition.supportsArbitrary) {
+    const arbitrarySyntax = definition.syntax
+      ?.matchAll(new RegExp(`${definition.property}="([^"\\s]+:-?\\[[^\\]]+\\](?:/\\[[^\\]]+\\])?)"`, 'g'));
+    const patterns = [...(arbitrarySyntax || [])].map(match => match[0]);
+    if (patterns.length === 0) throw new Error(`Missing arbitrary-value syntax for ${definition.name}`);
     lines.push(isMs ? '## Nilai Arbitrari' : '## Arbitrary Values');
     lines.push('');
-    lines.push(isMs 
-      ? 'Sokong nilai tersuai menggunakan sintaks kurungan segi empat:'
-      : 'Supports custom values using bracket syntax:');
+    lines.push(isMs
+      ? 'Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.'
+      : 'Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.');
     lines.push('');
-    lines.push('```html');
-    lines.push(`<div ${definition.property}="${definition.name.split('-')[0]}:[custom-value]">Custom</div>`);
+    lines.push('```');
+    lines.push(...patterns);
     lines.push('```');
     lines.push('');
   }
-  
+
   // Footnotes (e.g., Tailwind scale compatibility notes)
   if (definition.footnotes && definition.footnotes.length > 0) {
     lines.push(isMs ? '## Nota' : '## Notes');
@@ -291,116 +272,38 @@ function generateAllDocs(options = {}) {
  * Compare generated docs with existing docs
  * Returns list of differences
  */
-function compareDocs(options = {}) {
+function compareDocs(locale) {
   const definitions = getAllDefinitions();
-  const differences = [];
-  
-  console.log(`\n🔍 Comparing definitions with existing documentation...`);
-  
+  const locales = locale === 'all' ? config.locales : [locale];
+  let differences = 0;
+  console.log('Comparing generated reference pages with the checked-in documentation…');
   for (const def of definitions) {
-    for (const locale of config.locales) {
-      const outputPath = getOutputPath(def, locale);
-      
+    for (const loc of locales) {
+      const outputPath = getOutputPath(def, loc);
+      const displayPath = path.relative(rootDir, outputPath);
       if (!fs.existsSync(outputPath)) {
-        differences.push({
-          type: 'missing',
-          definition: def.name,
-          locale,
-          path: outputPath
-        });
+        console.error(`Missing: ${displayPath}`);
+      } else if (fs.readFileSync(outputPath, 'utf8').replace(/\r\n/g, '\n') !== generateMarkdown(def, loc)) {
+        console.error(`Out of date: ${displayPath}`);
+      } else {
         continue;
       }
-      
-      const existingContent = fs.readFileSync(outputPath, 'utf8');
-      const generatedContent = generateMarkdown(def, locale);
-      
-      // Simple comparison - check if values table matches
-      // This is a basic check; could be made more sophisticated
-      const existingValues = extractValuesFromTable(existingContent);
-      const definedValues = def.values?.map(v => v.value || v.property) || [];
-      
-      const missingInDocs = definedValues.filter(v => !existingValues.includes(v));
-      const extraInDocs = existingValues.filter(v => !definedValues.includes(v));
-      
-      if (missingInDocs.length > 0 || extraInDocs.length > 0) {
-        differences.push({
-          type: 'mismatch',
-          definition: def.name,
-          locale,
-          path: outputPath,
-          missingInDocs,
-          extraInDocs
-        });
-      }
+      differences++;
     }
   }
-  
-  if (differences.length === 0) {
-    console.log('   ✓ All documentation is in sync!\n');
-  } else {
-    console.log(`   ⚠ Found ${differences.length} differences:\n`);
-    for (const diff of differences) {
-      if (diff.type === 'missing') {
-        console.log(`   Missing: ${diff.definition} (${diff.locale})`);
-      } else {
-        console.log(`   Mismatch: ${diff.definition} (${diff.locale})`);
-        if (diff.missingInDocs?.length > 0) {
-          console.log(`     - Missing in docs: ${diff.missingInDocs.join(', ')}`);
-        }
-        if (diff.extraInDocs?.length > 0) {
-          console.log(`     - Extra in docs: ${diff.extraInDocs.join(', ')}`);
-        }
-      }
-    }
-  }
-  
+  if (differences) console.error(`${differences} reference page(s) need updating. Run npm run docs:generate.`);
+  else console.log('All generated reference pages are in sync.');
   return differences;
 }
 
-/**
- * Extract values from a markdown table
- */
-function extractValuesFromTable(markdown) {
-  const values = [];
-  const lines = markdown.split('\n');
-  
-  for (let line of lines) {
-    line = line.trim();
-    // Skip non-table lines, header rows, and separator rows
-    if (!line.startsWith('|')) continue;
-    // Header detection must look at the FIRST cell only — descriptions in other
-    // cells may legitimately contain words like "Properti" (e.g. "Properti warna").
-    const firstCell = line.split('|')[1]?.trim() ?? '';
-    if (/^(Value|Nilai|Property|Properti)$/i.test(firstCell)) continue;
-    if (/^:?-{3,}:?$/.test(firstCell)) continue;
-    
-    // Extract first cell (value name) - look for backtick-quoted value
-    const cellMatch = line.match(/\|\s*`([^`]+)`/);
-    if (cellMatch) {
-      values.push(cellMatch[1]);
-    }
-  }
-  
-  return values;
-}
-
-// CLI handling
 const args = process.argv.slice(2);
-const options = {
-  dryRun: args.includes('--dry-run'),
-  locale: 'all',
-  compare: args.includes('--compare')
-};
-
-// Parse locale option
 const localeIndex = args.indexOf('--locale');
-if (localeIndex !== -1 && args[localeIndex + 1]) {
-  options.locale = args[localeIndex + 1];
-}
-
-// Run
-if (options.compare) {
-  compareDocs(options);
-} else {
-  generateAllDocs(options);
+const locale = localeIndex === -1 ? 'all' : args[localeIndex + 1];
+if (localeIndex !== -1 && !config.locales.includes(locale)) {
+  console.error('Usage: node scripts/generate-docs.js [--locale en|ms] [--dry-run|--compare]');
+  process.exitCode = 1;
+} else if (args.includes('--compare')) {
+  if (compareDocs(locale)) process.exitCode = 1;
+} else if (generateAllDocs({ dryRun: args.includes('--dry-run'), locale }).errors.length > 0) {
+  process.exitCode = 1;
 }

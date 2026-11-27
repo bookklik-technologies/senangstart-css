@@ -18,27 +18,15 @@ visual="skew-x:[degrees]" or visual="skew-y:[degrees]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="skew-x:6">Skewed element</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Skew Transform
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="skew-x:6"</code> - Skew elements along axes</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small skew-x:0">0°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small skew-x:6">6°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small skew-x:12">12°</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="skew-x:6"` — Skew elements along axes
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -48,14 +36,11 @@ visual="skew-x:[degrees]" or visual="skew-y:[degrees]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="skew-x:[degrees]"
+visual="skew-y:[degrees]"
 ```

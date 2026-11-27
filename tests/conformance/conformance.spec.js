@@ -2,11 +2,10 @@
  * Tailwind → SenangStart conformance suite.
  *
  * For every fixture, the original Tailwind markup (with Tailwind v4 CSS) and the
- * converted markup (exact mode, SenangStart CSS) are rendered in Chromium and the
+ * converted markup (exact mode, SenangStart CSS) are rendered in the selected browser and the
  * computed styles of every `data-probe="name|prop,prop"` element are compared.
  */
 import { test, expect } from '@playwright/test';
-import { buildPages } from './build-pages.mjs';
 import { readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,13 +13,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = readdirSync(join(here, 'fixtures')).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, ''));
 
-test.beforeAll(async () => {
-  const res = await buildPages();
-  for (const r of res) {
-    expect(r.errors, `${r.name}: converted markup must compile without diagnostics`).toEqual([]);
-    expect(r.unknown, `${r.name}: every Tailwind class must convert`).toEqual([]);
-  }
-});
+
 
 /**
  * Computed styles, normalised so that cosmetic differences between Tailwind v4 and

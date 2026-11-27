@@ -14,7 +14,7 @@ SenangStart mengasingkan aspek stail kepada tiga atribusi yang berbeza.
 
 ### Kelas CSS tradisional adalah huru-hara:
 
-```html
+```html no-preview
 <div class="flex flex-col items-center p-4 gap-2 bg-white rounded-lg shadow-md">
 ```
 
@@ -28,6 +28,9 @@ Semua bercampur aduk. Mana layout? Mana spacing? Mana visual?
   space="p:medium g:small"
   visual="bg:white rounded:big shadow:medium"
 >
+  <strong>Profil</strong>
+  <span visual="text:grey">Lajur flex, padding sederhana, putih dan berbayang.</span>
+</div>
 ```
 
 **Pengasingan jelas.** Sesiapa yang baca kod ini terus tahu:
@@ -69,11 +72,15 @@ Mengawal **bagaimana elemen diposisikan** dan **bagaimana ia mengalir**.
 ### Kedudukan
 
 ```html
-<nav layout="fixed z:top">Navigasi Fixed</nav>
-<div layout="sticky">Elemen Sticky</div>
-<div layout="absolute z:high">Absolute positioned</div>
-<div layout="relative">Relative positioned</div>
+<nav layout="fixed top:none left:none right:none z:top" space="p:small" visual="bg:primary text:white">Navigasi tetap</nav>
+<p space="m-t:big m-b:medium">Kandungan halaman bermula di bawah bar tetap.</p>
+<div layout="relative" space="p:medium" visual="bg:neutral-100 rounded:medium">
+  Bekas relative
+  <span layout="absolute top:[8px] right:[8px] z:high" space="p-x:small p-y:tiny" visual="bg:danger text:white rounded:small">Lencana absolute</span>
+</div>
 ```
+
+`sticky` mengekalkan elemen dalam aliran sehingga mencapai ofsetnya semasa menatal, contohnya `layout="sticky top:none"`.
 
 ## Atribusi `space`
 

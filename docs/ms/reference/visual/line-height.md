@@ -20,44 +20,28 @@ visual="leading:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="leading:relaxed">Relaxed line height</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Ketinggian Baris
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="leading:relaxed"</code> - Kawal jarak menegak antara baris</p>
-<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="leading:relaxed"` — Kawal jarak menegak antara baris
 
 ```html
 <div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
+  <p space="m:none" visual="leading:tight">Tight leading<br>for headings</p>
+  <p space="m:none" visual="leading:normal">Normal leading<br>for body text</p>
+  <p space="m:none" visual="leading:loose">Loose leading<br>for readability</p>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="line:[custom-value]">Custom</div>
+```
+visual="leading:[value]"
 ```

@@ -247,10 +247,15 @@ export function deepFreeze(obj) {
 
 deepFreeze(defaultConfig);
 
+// A raw theme can legitimately contain spacing, colors AND screens. Do not
+// mistake those user overrides for a fully resolved configuration.
+const resolvedConfigs = new WeakSet([defaultConfig]);
+export const isResolvedConfig = config => resolvedConfigs.has(config);
+
 /** Top-level keys the config loader understands. */
 export const KNOWN_CONFIG_KEYS = Object.freeze([
   'content', 'safelist', 'prefix', 'layers', 'output', 'darkMode', 'preflight', 'build', 'theme', 'extend',
-  'utilities', 'variants', 'plugins', 'presets'
+  'utilities', 'variants', 'plugins', 'presets', '$schema', 'ignoreInvalid'
 ]);
 
 /** Known `output` keys. */
@@ -497,6 +502,9 @@ export function validateConfig(config) {
     }
   }
 
+  if (config.ignoreInvalid !== undefined && typeof config.ignoreInvalid !== 'boolean') {
+    errors.push('ignoreInvalid: expected a boolean');
+  }
   if (config.build !== undefined) {
     if (!isPlainObject(config.build)) {
       errors.push(`build: expected an object, got ${typeof config.build}`);
@@ -575,6 +583,7 @@ export function mergeConfig(userConfig = {}, options = {}) {
   if (isPlainObject(user.output)) merged.output = { ...merged.output, ...user.output };
   if (user.darkMode !== undefined) merged.darkMode = user.darkMode;
   if (user.preflight !== undefined) merged.preflight = user.preflight;
+  if (typeof user.ignoreInvalid === 'boolean') merged.build.ignoreInvalid = user.ignoreInvalid;
   if (isPlainObject(user.build)) merged.build = { ...merged.build, ...user.build };
 
   let themeExtend = null;
@@ -614,6 +623,7 @@ export function mergeConfig(userConfig = {}, options = {}) {
     }
   }
 
+  resolvedConfigs.add(merged);
   return merged;
 }
 

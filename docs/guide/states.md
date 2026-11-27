@@ -16,7 +16,7 @@ Add interactive styles with state prefixes.
 ### Hover
 
 ```html
-<button visual="bg:primary hover:bg:[#2563EB] text:white">
+<button space="p-x:medium p-y:small" visual="bg:primary hover:bg:[#2563EB] text:white rounded:small">
   Hover me
 </button>
 
@@ -29,7 +29,7 @@ Add interactive styles with state prefixes.
 
 ```html
 <input
-  visual="border:grey focus:border:primary"
+  visual="border-w:thin border:grey rounded:small focus:border:primary"
   space="p:small"
 />
 ```
@@ -37,7 +37,7 @@ Add interactive styles with state prefixes.
 ### Active
 
 ```html
-<button visual="bg:primary active:bg:[#1D4ED8]">
+<button space="p-x:medium p-y:small" visual="bg:primary active:bg:[#1D4ED8] text:white rounded:small">
   Click me
 </button>
 ```
@@ -45,7 +45,7 @@ Add interactive styles with state prefixes.
 ### Disabled
 
 ```html
-<button visual="bg:primary disabled:bg:grey disabled:opacity:[0.5]">
+<button disabled space="p-x:medium p-y:small" visual="bg:primary text:white rounded:small disabled:bg:grey disabled:opacity:[0.5]">
   Submit
 </button>
 ```
@@ -138,8 +138,10 @@ Add interactive styles with state prefixes.
 States can be combined with responsive prefixes:
 
 ```html
-<button visual="
+<button space="p-x:medium p-y:small" visual="
   bg:primary
+  text:white
+  rounded:small
   hover:bg:[#2563EB]
   tab:hover:shadow:big
 ">
@@ -152,9 +154,10 @@ States can be combined with responsive prefixes:
 Always ensure sufficient color contrast for hover and focus states. The `:focus` state is especially important for keyboard navigation.
 
 ```html
-<button visual="
+<button space="p-x:medium p-y:small" visual="
   bg:primary
   text:white
+  rounded:small
   focus:shadow:[0_0_0_3px_rgba(59,130,246,0.5)]
 ">
   Accessible focus ring

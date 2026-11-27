@@ -1,6 +1,8 @@
 # Konfigurasi
 
-Sesuaikan SenangStart CSS dengan `senangstart.config.mjs` (ESM), `.js`, `.cjs` (CommonJS), atau `.json`.
+Sesuaikan SenangStart CSS dengan `senangstart.config.mjs` (ESM), `.js`, `.cjs` (CommonJS), atau `.json`. Pada Node dengan sokongan type stripping, `.ts` dan `.mts` turut dikesan secara automatik; `.cts` perlu dipilih secara eksplisit.
+
+Carian bermula dalam direktori kerja projek: `.js`, `.mjs`, `.cjs`, `.json`, kemudian `.ts` dan `.mts` jika disokong. Tanpa fail konfigurasi, nilai lalai digunakan. Laluan yang diminta secara eksplisit tetapi tiada, atau fail konfigurasi yang tidak sah, menghasilkan ralat.
 
 ## Mencipta Fail Config
 
@@ -149,7 +151,7 @@ export default {
 
 Selepas mengkonfigurasi, guna skala tersuai anda:
 
-```html
+```html no-preview
 <div space="p:huge">Padding huge tersuai</div>
 <div visual="bg:brand text:accent">Warna tersuai</div>
 <div space="tab:p:big wide:p:huge">Titik Henti tersuai</div>

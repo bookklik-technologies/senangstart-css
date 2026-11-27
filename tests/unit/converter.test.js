@@ -40,6 +40,32 @@ describe('converter: variants and modifiers', () => {
   });
 });
 
+describe('converter: v4 border radius', () => {
+  test('maps the v4 scale without changing existing SenangStart tokens', () => {
+    assert.equal(one('rounded-sm', true), 'visual=rounded:tw-DEFAULT');
+    assert.equal(one('rounded-tr-xs', true), 'visual=rounded-tr:tw-sm');
+    assert.equal(one('rounded-b-4xl', true), 'visual=rounded-b:[2rem]');
+    assert.equal(one('rounded-t', true), 'visual=rounded-t:tw-DEFAULT');
+    assert.equal(one('rounded-sm'), 'visual=rounded:small');
+    assert.equal(one('rounded-[8%]'), 'visual=rounded:[8%]');
+  });
+
+  test('applies modifiers to each logical corner, not a hardcoded physical side', () => {
+    assert.equal(one('md:rounded-s-lg!', true),
+      'visual=!tw-md:[border-start-start-radius:var(--r-tw-lg)] !tw-md:[border-end-start-radius:var(--r-tw-lg)]');
+    assert.equal(one('rounded-se-xl'), 'visual=[border-start-end-radius:var(--r-medium)]');
+    assert.equal(one('rounded-es-[6px]', true), 'visual=[border-end-start-radius:6px]');
+  });
+
+  test('retains custom radius names and unsupported value syntax in both modes', () => {
+    const keep = 'rounded-brand hover:rounded-t-card rounded-(--curve) rounded-[var(--my_curve)] rounded-[length:2rem]';
+    for (const exact of [true, false]) {
+      assert.deepEqual(convertClasses(keep, { exact }).unknown, keep.split(' '));
+      assert.equal(convertHTML(`<div class="${keep}">`, { exact }), `<div class="${keep}">`);
+    }
+  });
+});
+
 describe('converter: HTML rewriting', () => {
   test('rewrites class attributes, merges existing attributes, keeps unknown classes', () => {
     const html = convertHTML('<div class="flex p-4 custom" layout="relative">x</div>');

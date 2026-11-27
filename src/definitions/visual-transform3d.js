@@ -35,19 +35,19 @@ export const perspective = {
       descriptionMs: 'Kawal persepsi kedalaman 3D - terapkan pada induk, transformasi anak',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">dramatic</span>
+    <span visual="text:neutral-500 text-size:mini">dramatic</span>
     <div space="p:medium" visual="perspective:dramatic">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">normal</span>
+    <span visual="text:neutral-500 text-size:mini">normal</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">far</span>
+    <span visual="text:neutral-500 text-size:mini">far</span>
     <div space="p:medium" visual="perspective:far">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:45">3D</div>
     </div>
@@ -92,19 +92,19 @@ export const perspectiveOrigin = {
       descriptionMs: 'Tetapkan lokasi titik lenyap untuk transformasi 3D',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">left</span>
+    <span visual="text:neutral-500 text-size:mini">left</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:left">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">center</span>
+    <span visual="text:neutral-500 text-size:mini">center</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:center">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">right</span>
+    <span visual="text:neutral-500 text-size:mini">right</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:right">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:30">3D</div>
     </div>
@@ -148,19 +148,19 @@ export const rotate3d = {
       descriptionMs: 'Putar elemen sepanjang paksi X, Y, atau Z dalam ruang 3D',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-x:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-x:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-x:45">X</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-y:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-y:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">Y</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">rotate-z:45</span>
+    <span visual="text:neutral-500 text-size:mini">rotate-z:45</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-z:45">Z</div>
     </div>
@@ -201,19 +201,19 @@ export const translateZ = {
       descriptionMs: 'Alihkan elemen ke hadapan atau belakang dalam ruang 3D',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:far</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:far</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:primary text:white rounded:small translate-z:far">far</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:0</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:0</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:success text:white rounded:small translate-z:0">0</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">translate-z:near</span>
+    <span visual="text:neutral-500 text-size:mini">translate-z:near</span>
     <div space="p:medium" visual="perspective:near">
       <div space="p:small" visual="bg:warning text:black rounded:small translate-z:near">near</div>
     </div>
@@ -250,13 +250,13 @@ export const transformStyle = {
       descriptionMs: 'Rata atau kekalkan 3D untuk transformasi bersarang',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">flat</span>
+    <span visual="text:neutral-500 text-size:mini">flat</span>
     <div space="p:medium" visual="perspective:normal transform-style:flat rotate-x:20">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">flat</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">preserve-3d</span>
+    <span visual="text:neutral-500 text-size:mini">preserve-3d</span>
     <div space="p:medium" visual="perspective:normal transform-style:preserve-3d rotate-x:20">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
     </div>
@@ -293,13 +293,13 @@ export const backfaceVisibility = {
       descriptionMs: 'Tunjukkan atau sembunyikan bahagian belakang apabila diputar 180°',
       html: `<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">visible + rotate-y:180</span>
+    <span visual="text:neutral-500 text-size:mini">visible + rotate-y:180</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:primary text:white rounded:small backface:visible rotate-y:180">👀</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">hidden + rotate-y:180</span>
+    <span visual="text:neutral-500 text-size:mini">hidden + rotate-y:180</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:danger text:white rounded:small backface:hidden rotate-y:180">🙈</div>
     </div>

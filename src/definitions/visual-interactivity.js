@@ -24,15 +24,23 @@ export const scrollBehavior = {
   ],
   preview: [
     {
-      title: 'Scroll Behavior',
-      titleMs: 'Kelakuan Skrol',
-      description: 'Smooth or instant scrolling',
-      descriptionMs: 'Skrol lancar atau serta-merta',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">smooth</div>
+      title: "Scroll Behavior",
+      titleMs: "Tingkah Laku Tatal",
+      description: "Click a link to compare an instant jump with smooth scrolling",
+      descriptionMs: "Klik pautan untuk membandingkan lompatan serta-merta dengan tatal lancar",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:auto bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#auto-end" visual="text:primary">scroll-behavior:auto — jump to the end ↓</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="auto-end" space="m:none" visual="font:bold">End</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:smooth bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#smooth-end" visual="text:primary">scroll-behavior:smooth — jump to the end ↓</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="smooth-end" space="m:none" visual="font:bold">End</p>
+  </div>
 </div>`,
-      highlightValue: 'scroll-behavior:smooth'
+      highlightValue: "scroll-behavior:smooth"
     }
   ]
 };
@@ -64,14 +72,20 @@ export const scrollMargin = {
   ],
   preview: [
     {
-      title: 'Scroll Margin',
-      titleMs: 'Margin Skrol',
-      description: 'Offset for scroll snap',
-      descriptionMs: 'Offset untuk snap skrol',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-m:medium</div>
+      title: "Scroll Margin",
+      titleMs: "Margin Tatal",
+      description: "Each slide reserves extra space when it snaps",
+      descriptionMs: "Setiap slaid menyimpan ruang tambahan apabila melekat",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">scroll-m:big — snapped slides start 48px in</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start scroll-m:big bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: 'scroll-m:medium'
+      highlightValue: "scroll-m:big"
     }
   ]
 };
@@ -103,14 +117,20 @@ export const scrollPadding = {
   ],
   preview: [
     {
-      title: 'Scroll Padding',
-      titleMs: 'Padding Skrol',
-      description: 'Padding for scroll snap container',
-      descriptionMs: 'Padding untuk bekas snap skrol',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-p:big</div>
+      title: "Scroll Padding",
+      titleMs: "Padding Tatal",
+      description: "Snapped slides keep a gap from the track edge",
+      descriptionMs: "Slaid yang melekat mengekalkan jarak dari tepi trek",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">scroll-p:big — snapped slides start 48px in</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x scroll-p:big bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: 'scroll-p:big'
+      highlightValue: "scroll-p:big"
     }
   ]
 };
@@ -137,16 +157,20 @@ export const scrollSnapAlign = {
   ],
   preview: [
     {
-      title: 'Snap Alignment',
-      titleMs: 'Penjajaran Snap',
-      description: 'Where to snap within container',
-      descriptionMs: 'Tempat untuk snap dalam bekas',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">start</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">end</div>
+      title: "Scroll Snap Align",
+      titleMs: "Jajaran Snap Tatal",
+      description: "Slides come to rest centred in the track",
+      descriptionMs: "Slaid berhenti di tengah trek",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-align:center — scroll sideways</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:center bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: 'snap-align:start'
+      highlightValue: "snap-align:center"
     }
   ]
 };
@@ -171,15 +195,20 @@ export const scrollSnapStop = {
   ],
   preview: [
     {
-      title: 'Snap Stop',
-      titleMs: 'Hentian Snap',
-      description: 'Control whether to stop at snap point',
-      descriptionMs: 'Kawal sama ada berhenti di titik snap',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">always</div>
+      title: "Scroll Snap Stop",
+      titleMs: "Henti Snap Tatal",
+      description: "A fast swipe still stops at every slide",
+      descriptionMs: "Leretan pantas tetap berhenti pada setiap slaid",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-stop:always — swipe quickly</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start snap-stop:always bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: 'snap-stop:always'
+      highlightValue: "snap-stop:always"
     }
   ]
 };
@@ -209,16 +238,20 @@ export const scrollSnapType = {
   ],
   preview: [
     {
-      title: 'Snap Type',
-      titleMs: 'Jenis Snap',
-      description: 'Enable scroll snapping',
-      descriptionMs: 'Dayakan snapping skrol',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
+      title: "Scroll Snap Type",
+      titleMs: "Jenis Snap Tatal",
+      description: "Scroll horizontally: the track snaps to each slide",
+      descriptionMs: "Tatal secara mendatar: trek melekat pada setiap slaid",
+      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">snap-type:x + snap-align:start — scroll sideways</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:danger text:white rounded:small">4</div>
+  </div>
 </div>`,
-      highlightValue: 'snap-type:x'
+      highlightValue: "snap-type:x"
     }
   ]
 };
@@ -249,16 +282,17 @@ export const touchAction = {
   ],
   preview: [
     {
-      title: 'Touch Action',
-      titleMs: 'Tindakan Sentuh',
-      description: 'Control touch gestures',
-      descriptionMs: 'Kawal gerak isyarat sentuh',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">pan-x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">pan-y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">manipulation</div>
+      title: "Touch Action",
+      titleMs: "Tindakan Sentuh",
+      description: "Use a touch screen to try panning in each box",
+      descriptionMs: "Gunakan skrin sentuh untuk mencuba menatal dalam setiap kotak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:auto bg:primary text:white rounded:small">touch:auto</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:pan-x bg:primary text:white rounded:small">touch:pan-x</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:pan-y bg:primary text:white rounded:small">touch:pan-y</div>
+  <div layout="flex center" space="w:[128px] h:[80px]" visual="touch:none bg:primary text:white rounded:small">touch:none</div>
 </div>`,
-      highlightValue: 'touch:manipulation'
+      highlightValue: "touch:pan-x"
     }
   ]
 };
@@ -285,17 +319,29 @@ export const resize = {
   ],
   preview: [
     {
-      title: 'Resize',
-      titleMs: 'Saiz Semula',
-      description: 'Allow element resizing',
-      descriptionMs: 'Benarkan saiz semula elemen',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">x</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">y</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">both</div>
+      title: "Resize",
+      titleMs: "Ubah Saiz",
+      description: "Drag the handle in the corner of each field",
+      descriptionMs: "Seret pemegang di sudut setiap medan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:none border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:none</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:x border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:y border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:y</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <textarea space="w:[160px] h:[64px] p:small" visual="resize:both border-w:thin border:neutral-400 rounded:small">Resize me</textarea>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">resize:both</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'resize:y'
+      highlightValue: "resize:both"
     }
   ]
 };
@@ -323,15 +369,15 @@ export const willChange = {
   ],
   preview: [
     {
-      title: 'Will Change',
-      titleMs: 'Akan Berubah',
-      description: 'Optimize for upcoming changes',
-      descriptionMs: 'Optimumkan untuk perubahan akan datang',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">transform</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">opacity</div>
+      title: "Will Change",
+      titleMs: "Akan Berubah",
+      description: "Hint upcoming changes; hover to animate",
+      descriptionMs: "Beri petunjuk tentang perubahan akan datang; hover untuk animasi",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="will-change:transform transition:all duration:slow hover:scale:110 bg:primary text:white rounded:small">will-change:transform</div>
+  <div space="p:small" visual="will-change:opacity transition:all duration:slow hover:opacity:50 bg:primary text:white rounded:small">will-change:opacity</div>
 </div>`,
-      highlightValue: 'will-change:transform'
+      highlightValue: "will-change:transform"
     }
   ]
 };
@@ -357,15 +403,25 @@ export const colorScheme = {
   ],
   preview: [
     {
-      title: 'Color Scheme',
-      titleMs: 'Skema Warna',
-      description: 'Set preferred color mode',
-      descriptionMs: 'Tetapkan mod warna pilihan',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">light</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">dark</div>
+      title: "Color Scheme",
+      titleMs: "Skema Warna",
+      description: "Native form controls follow the declared scheme",
+      descriptionMs: "Kawalan borang asli mengikut skema yang ditetapkan",
+      html: `<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="flex col" space="g:small p:medium" visual="color-scheme:light bg:white text:neutral-900 rounded:small">
+    <strong>color-scheme:light</strong>
+    <label><input type="checkbox" checked> Checkbox</label>
+    <select><option>Select</option></select>
+    <input type="range">
+  </div>
+  <div layout="flex col" space="g:small p:medium" visual="color-scheme:dark bg:neutral-900 text:white rounded:small">
+    <strong>color-scheme:dark</strong>
+    <label><input type="checkbox" checked> Checkbox</label>
+    <select><option>Select</option></select>
+    <input type="range">
+  </div>
 </div>`,
-      highlightValue: 'color-scheme:dark'
+      highlightValue: "color-scheme:dark"
     }
   ]
 };
@@ -390,15 +446,21 @@ export const fieldSizing = {
   ],
   preview: [
     {
-      title: 'Field Sizing',
-      titleMs: 'Saiz Medan',
-      description: 'Grow field with content',
-      descriptionMs: 'Besarkan medan dengan kandungan',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
+      title: "Field Sizing",
+      titleMs: "Saiz Medan",
+      description: "Type in each field: content sizing grows with the text",
+      descriptionMs: "Taip dalam setiap medan: saiz kandungan berkembang mengikut teks",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <input value="Type here" space="p:small" visual="field-sizing:fixed border-w:thin border:neutral-400 rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">field-sizing:fixed</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <input value="Type here" space="p:small" visual="field-sizing:content border-w:thin border:neutral-400 rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">field-sizing:content</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'field-sizing:content'
+      highlightValue: "field-sizing:content"
     }
   ]
 };
@@ -424,15 +486,15 @@ export const forcedColorAdjust = {
   ],
   preview: [
     {
-      title: 'Forced Color Adjust',
-      titleMs: 'Penyesuaian Warna Paksa',
-      description: 'Control high contrast mode',
-      descriptionMs: 'Kawal mod kontras tinggi',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
+      title: "Forced Color Adjust",
+      titleMs: "Pelarasan Warna Paksa",
+      description: "Differences appear in forced-colours modes such as Windows contrast themes",
+      descriptionMs: "Perbezaan kelihatan dalam mod warna paksa seperti tema kontras Windows",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="forced-color:auto bg:primary text:white rounded:small">forced-color:auto</div>
+  <div space="p:small" visual="forced-color:none bg:primary text:white rounded:small">forced-color:none</div>
 </div>`,
-      highlightValue: 'forced-color:none'
+      highlightValue: "forced-color:none"
     }
   ]
 };

@@ -27,15 +27,15 @@ export const borderCollapse = {
       titleMs: 'Runtuh Sempadan',
       description: 'Table borders collapse into single lines',
       descriptionMs: 'Sempadan jadual runtuh menjadi satu baris',
-      html: `<table layout="collapse" visual="border:1 border:neutral-300 dark:border:neutral-700" style="width: 100%;">
+      html: `<table layout="collapse" visual="border-w:thin border:neutral-300 dark:border:neutral-700" style="width: 100%;">
   <tbody>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">A1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">A2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">A1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">A2</td>
     </tr>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">B1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white">B2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">B1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white">B2</td>
     </tr>
   </tbody>
 </table>`,
@@ -46,15 +46,15 @@ export const borderCollapse = {
       titleMs: 'Asingkan Sempadan',
       description: 'Table borders are separate (default)',
       descriptionMs: 'Sempadan jadual diasingkan (lalai)',
-      html: `<table layout="separate" visual="border:1 border:neutral-300 dark:border:neutral-700" style="width: 100%; border-spacing: 4px;">
+      html: `<table layout="separate" visual="border-w:thin border:neutral-300 dark:border:neutral-700" style="width: 100%; border-spacing: 4px;">
   <tbody>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">A2</td>
     </tr>
     <tr>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B1</td>
-      <td space="p:small" visual="border:1 border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B2</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B1</td>
+      <td space="p:small" visual="border-w:thin border:neutral-300 dark:border:neutral-700 bg:primary text:white rounded:small">B2</td>
     </tr>
   </tbody>
 </table>`,
@@ -84,7 +84,7 @@ export const borderSpacing = {
     { value: 'border-spacing-y', css: 'border-spacing: 0 {value};', description: 'Vertical spacing', descriptionMs: 'Jarak menegak' }
   ],
   examples: [
-    { code: '<table layout="border-separate border-spacing:small">Spaced</table>', description: 'Spaced table borders' }
+    { code: '<table layout="separate border-spacing:small">Spaced</table>', description: 'Spaced table borders' }
   ],
   preview: [
     {
@@ -92,7 +92,7 @@ export const borderSpacing = {
       titleMs: 'Jarak Sempadan',
       description: 'Space between table cell borders',
       descriptionMs: 'Jarak antara sempadan sel jadual',
-      html: `<table layout="border:separate" style="width: 100%; border-spacing: 8px;">
+      html: `<table layout="separate border-spacing:small" style="width: 100%;">
   <tbody>
     <tr>
       <td space="p:small" visual="bg:primary text:white rounded:small">A1</td>

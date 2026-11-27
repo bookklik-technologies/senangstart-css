@@ -17,43 +17,28 @@ layout="aspect:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div layout="aspect:square">Square</div>
 <div layout="aspect:[4/3]">4:3</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Nisbah Aspek Segi Empat
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="aspect:square"</code> - Nisbah aspek 1:1</p>
-<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div layout="aspect:square flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">1:1</div>
-  <div layout="aspect:video flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">16:9</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`layout="aspect:square"` — Nisbah aspek 1:1
 
 ```html
-<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+<div layout="flex items:start" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="aspect:square flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">1:1</div>
   <div layout="aspect:video flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">16:9</div>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div layout="aspect:[custom-value]">Custom</div>
+```
+layout="aspect:[value]"
 ```

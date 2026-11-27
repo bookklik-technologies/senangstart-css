@@ -13,7 +13,7 @@ Ready-to-use component examples built with SenangStart CSS.
 
 All examples use the SenangStart CDN for zero-config usage:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -71,7 +71,7 @@ All examples use the SenangStart CDN for zero-config usage:
   space="p:giant min-h:[80vh]"
   visual="bg:dark text:white"
 >
-  <h1 visual="text-size:vast font:bold text:center">
+  <h1 visual="text-size:mount font:bold text:center">
     Welcome
   </h1>
   <p space="m-t:medium max-w:[600px]" visual="text:light text:center text-size:big">

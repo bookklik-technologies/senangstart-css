@@ -1,4 +1,4 @@
-import { mergeConfig } from '../config/defaults.js';
+import { isResolvedConfig, mergeConfig } from '../config/defaults.js';
 /**
  * SenangStart CSS - Main Compiler Orchestrator
  * Coordinates parsing, tokenizing, and generating output
@@ -41,9 +41,7 @@ function generateWithDiagnostics(tokens, config) {
  * @returns {Object}
  */
 function resolveConfig(config) {
-  const t = config && config.theme;
-  if (t && t.spacing && t.colors && t.screens) return config;
-  return mergeConfig(config || {});
+  return isResolvedConfig(config) ? config : mergeConfig(config || {});
 }
 
 /**

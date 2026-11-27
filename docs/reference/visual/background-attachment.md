@@ -17,34 +17,23 @@ visual="bg-attachment:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="bg-attachment:fixed">Parallax effect</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Background Attachment
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="bg-attachment:fixed"</code> - Control how background scrolls</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="bg-attachment:local"` — Scroll each panel: a local background moves with the content
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">fixed</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll</div>
+<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:scroll text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:scroll</strong> — the gradient stays with the panel</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="bg-image:gradient-to-b from:blue-500 to:emerald-500 bg-attachment:local text:white rounded:small">
+    <p space="m:none h:[320px]"><strong>bg-attachment:local</strong> — the gradient scrolls with the text</p>
+  </div>
 </div>
 ```
-
-</details>
-
-</div>

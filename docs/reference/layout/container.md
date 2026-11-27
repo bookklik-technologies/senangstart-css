@@ -15,32 +15,18 @@ layout="container"
 
 ## Examples
 
-```html
+```html no-preview
 <div layout="container">Centered content</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Container
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="container"</code> - Centered container with max-width</p>
-<div visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" space="p:small">
-  <div layout="container text:center" space="p:medium" visual="bg:primary text:white rounded:small">Centered Container</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`layout="container"` — Centered container with max-width
 
 ```html
 <div visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" space="p:small">
-  <div layout="container text:center" space="p:medium" visual="bg:primary text:white rounded:small">Centered Container</div>
+  <div layout="container" space="p:medium" visual="bg:primary text:white rounded:small text:center">Centered Container</div>
 </div>
 ```
-
-</details>
-
-</div>

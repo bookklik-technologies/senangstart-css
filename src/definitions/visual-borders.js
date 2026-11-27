@@ -146,16 +146,18 @@ export const outlineWidth = {
   name: 'outline-w',
   property: 'visual',
   syntax: 'visual="outline-w:[value]"',
-  description: 'Set outline width',
-  descriptionMs: 'Tetapkan lebar garis luar',
+  // Like Tailwind v4: a width alone draws a solid outline unless outline-style says otherwise.
+  engine: { template: 'outline-style: var(--ss-outline-style, solid); outline-width: {value};' },
+  description: 'Set outline width (draws a solid outline unless outline-style is set)',
+  descriptionMs: 'Tetapkan lebar garis luar (melukis garis pepejal melainkan outline-style ditetapkan)',
   category: 'visual',
   usesScale: 'spacing',
   supportsArbitrary: true,
   values: [
-    { value: 'none', css: 'outline-width: var(--s-none);', description: 'No outline width (0px)', descriptionMs: 'Tiada lebar garis luar (0px)' },
-    { value: 'thin', css: 'outline-width: var(--s-thin);', description: 'Thin outline (1px)', descriptionMs: 'Garis luar nipis (1px)' },
-    { value: 'regular', css: 'outline-width: var(--s-regular);', description: 'Regular outline (2px)', descriptionMs: 'Garis luar biasa (2px)' },
-    { value: 'thick', css: 'outline-width: var(--s-thick);', description: 'Thick outline (3px)', descriptionMs: 'Garis luar tebal (3px)' }
+    { value: 'none', css: 'outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none);', description: 'No outline width (0px)', descriptionMs: 'Tiada lebar garis luar (0px)' },
+    { value: 'thin', css: 'outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin);', description: 'Thin outline (1px)', descriptionMs: 'Garis luar nipis (1px)' },
+    { value: 'regular', css: 'outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular);', description: 'Regular outline (2px)', descriptionMs: 'Garis luar biasa (2px)' },
+    { value: 'thick', css: 'outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick);', description: 'Thick outline (3px)', descriptionMs: 'Garis luar tebal (3px)' }
   ],
   examples: [
     { code: '<button visual="outline-w:regular outline:primary">Outlined button</button>', description: 'Regular width outline' }
@@ -188,8 +190,8 @@ export const outlineColor = {
   supportsArbitrary: true,
   values: [],
   examples: [
-    { code: '<button visual="focus:outline:primary">Focus outline</button>', description: 'Focus outline' },
-    { code: '<button visual="outline:primary/50">50% opacity</button>', description: 'With opacity modifier' }
+    { code: '<button visual="focus:outline-w:regular focus:outline:primary">Focus outline</button>', description: 'Focus outline' },
+    { code: '<button visual="outline-w:regular outline:primary/50">50% opacity</button>', description: 'With opacity modifier' }
   ],
   preview: [
     {
@@ -198,7 +200,8 @@ export const outlineColor = {
       description: 'Outline does not affect layout',
       descriptionMs: 'Garis luar tidak mempengaruhi susun atur',
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <button space="p:small" visual="outline:primary bg:white dark:bg:neutral-800 rounded:small">outline:primary</button>
+  <button space="p:small" visual="outline:primary outline-w:regular bg:white dark:bg:neutral-800 rounded:small">outline:primary</button>
+  <button space="p:small" visual="outline:danger outline-w:regular outline-style:dashed bg:white dark:bg:neutral-800 rounded:small">outline:danger</button>
 </div>`,
       highlightValue: 'outline:primary'
     }
@@ -225,7 +228,7 @@ export const outlineOffset = {
     { value: 'medium', css: 'outline-offset: var(--s-medium);', description: 'Medium offset (16px)', descriptionMs: 'Offset sederhana (16px)' }
   ],
   examples: [
-    { code: '<button visual="outline:primary outline-offset:small">Offset outline</button>', description: 'Outline with offset' }
+    { code: '<button visual="outline-w:regular outline:primary outline-offset:small">Offset outline</button>', description: 'Outline with offset' }
   ],
   preview: [
     {
@@ -234,9 +237,9 @@ export const outlineOffset = {
       description: 'Offset creates space between outline and element',
       descriptionMs: 'Offset mewujudkan ruang antara garis luar dan elemen',
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="outline:primary outline-offset:none rounded:small">none</div>
-  <div space="p:medium" visual="outline:primary outline-offset:small rounded:small">small</div>
-  <div space="p:medium" visual="outline:primary outline-offset:medium rounded:small">medium</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:none rounded:small">none</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:small rounded:small">small</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:medium rounded:small">medium</div>
 </div>`,
       highlightValue: 'outline-offset:small'
     }
@@ -255,14 +258,14 @@ export const outlineStyle = {
   descriptionMs: 'Tetapkan gaya garis luar',
   category: 'visual',
   values: [
-    { value: 'solid', css: 'outline-style: solid;', description: 'Solid outline', descriptionMs: 'Garis luar pepejal' },
-    { value: 'dashed', css: 'outline-style: dashed;', description: 'Dashed outline', descriptionMs: 'Garis luar putus-putus' },
-    { value: 'dotted', css: 'outline-style: dotted;', description: 'Dotted outline', descriptionMs: 'Garis luar bertitik' },
-    { value: 'double', css: 'outline-style: double;', description: 'Double outline', descriptionMs: 'Garis luar berganda' },
-    { value: 'none', css: 'outline-style: none;', description: 'No outline', descriptionMs: 'Tiada garis luar' }
+    { value: 'solid', css: '--ss-outline-style: solid; outline-style: solid;', description: 'Solid outline', descriptionMs: 'Garis luar pepejal' },
+    { value: 'dashed', css: '--ss-outline-style: dashed; outline-style: dashed;', description: 'Dashed outline', descriptionMs: 'Garis luar putus-putus' },
+    { value: 'dotted', css: '--ss-outline-style: dotted; outline-style: dotted;', description: 'Dotted outline', descriptionMs: 'Garis luar bertitik' },
+    { value: 'double', css: '--ss-outline-style: double; outline-style: double;', description: 'Double outline', descriptionMs: 'Garis luar berganda' },
+    { value: 'none', css: '--ss-outline-style: none; outline-style: none;', description: 'No outline', descriptionMs: 'Tiada garis luar' }
   ],
   examples: [
-    { code: '<button visual="outline:primary outline-style:dashed">Dashed outline</button>', description: 'Dashed outline style' }
+    { code: '<button visual="outline-w:regular outline:primary outline-style:dashed">Dashed outline</button>', description: 'Dashed outline style' }
   ],
   preview: [
     {

@@ -4697,39 +4697,51 @@
   "border-style: none"
  ],
  "visual=outline-w:none": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-none)"
  ],
  "visual=outline-w:thin": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-thin)"
  ],
  "visual=outline-w:regular": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-regular)"
  ],
  "visual=outline-w:thick": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-thick)"
  ],
  "visual=outline-w:tiny": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-tiny)"
  ],
  "visual=outline-w:small": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-small)"
  ],
  "visual=outline-w:medium": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-medium)"
  ],
  "visual=outline-w:big": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-big)"
  ],
  "visual=outline-w:giant": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-giant)"
  ],
  "visual=outline-w:vast": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-vast)"
  ],
  "visual=outline-w:small-2x": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: var(--s-small-2x)"
  ],
  "visual=outline-w:[13px]": [
+  "outline-style: var(--ss-outline-style, solid)",
   "outline-width: 13px"
  ],
  "visual=outline:primary": [
@@ -4790,18 +4802,23 @@
   "outline-offset: 13px"
  ],
  "visual=outline-style:solid": [
+  "--ss-outline-style: solid",
   "outline-style: solid"
  ],
  "visual=outline-style:dashed": [
+  "--ss-outline-style: dashed",
   "outline-style: dashed"
  ],
  "visual=outline-style:dotted": [
+  "--ss-outline-style: dotted",
   "outline-style: dotted"
  ],
  "visual=outline-style:double": [
+  "--ss-outline-style: double",
   "outline-style: double"
  ],
  "visual=outline-style:none": [
+  "--ss-outline-style: none",
   "outline-style: none"
  ],
  "visual=ring:none": [

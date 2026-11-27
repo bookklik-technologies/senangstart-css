@@ -458,16 +458,22 @@ export const lineClamp = {
   ],
   preview: [
     {
-      title: 'Line Clamp',
-      titleMs: 'Had Baris',
-      description: 'Limit text to specific lines',
-      descriptionMs: 'Hadkan teks kepada baris tertentu',
+      title: "Line Clamp",
+      titleMs: "Had Baris",
+      description: "Truncate text after a fixed number of lines",
+      descriptionMs: "Potong teks selepas bilangan baris tertentu",
       html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small w:[200px]" visual="bg:primary text:white rounded:small line-clamp:1">This is a very long text that will be clamped to just one single line with ellipsis.</div>
-  <div space="p:small w:[200px]" visual="bg:success text:white rounded:small line-clamp:2">This is a very long text that will be clamped to exactly two lines with ellipsis at the end.</div>
-  <div space="p:small w:[200px]" visual="bg:warning text:black rounded:small line-clamp:3">This is a very long text that will be clamped to exactly three lines with ellipsis shown at the end of the third line.</div>
+  <div space="p:small w:[220px]" visual="bg:primary text:white rounded:small">
+    <p space="m:none" visual="line-clamp:1">line-clamp:1 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:success text:white rounded:small">
+    <p space="m:none" visual="line-clamp:2">line-clamp:2 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:warning text:black rounded:small">
+    <p space="m:none" visual="line-clamp:3">line-clamp:3 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
 </div>`,
-      highlightValue: 'line-clamp:2'
+      highlightValue: "line-clamp:2"
     }
   ]
 };

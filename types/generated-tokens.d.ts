@@ -336,7 +336,7 @@ export type SpaceScaleToken =
 export type KnownSpaceToken = SpaceScaleToken | SpaceColorToken | ArbitrarySpaceToken;
 
 // ----------------------------------------------------------------------
-// visual — 1451 enumerated tokens
+// visual — 1465 enumerated tokens
 // ----------------------------------------------------------------------
 export type VisualProperty =
   | 'accent' | 'align' | 'animate' | 'animation-delay' | 'animation-direction' | 'animation-duration' | 'animation-fill' | 'animation-iteration'
@@ -354,9 +354,10 @@ export type VisualProperty =
   | 'rotate-z' | 'rounded' | 'rounded-b' | 'rounded-bl' | 'rounded-br' | 'rounded-l' | 'rounded-r' | 'rounded-t'
   | 'rounded-tl' | 'rounded-tr' | 'saturate' | 'scale' | 'scroll-behavior' | 'scroll-m' | 'scroll-m-b' | 'scroll-m-l'
   | 'scroll-m-r' | 'scroll-m-t' | 'scroll-p' | 'scroll-p-b' | 'scroll-p-l' | 'scroll-p-r' | 'scroll-p-t' | 'select'
-  | 'sepia' | 'shadow' | 'skew-x' | 'skew-y' | 'snap-align' | 'snap-stop' | 'snap-type' | 'stroke'
-  | 'stroke-w' | 'text' | 'text-shadow' | 'text-size' | 'to' | 'touch' | 'tracking' | 'transform-style'
-  | 'transition' | 'translate-x' | 'translate-y' | 'translate-z' | 'via' | 'whitespace' | 'will-change' | 'writing-mode';
+  | 'sepia' | 'shadow' | 'skew-x' | 'skew-y' | 'snap-align' | 'snap-stop' | 'snap-type' | 'space-x'
+  | 'space-y' | 'stroke' | 'stroke-w' | 'text' | 'text-shadow' | 'text-size' | 'to' | 'touch'
+  | 'tracking' | 'transform-style' | 'transition' | 'translate-x' | 'translate-y' | 'translate-z' | 'via' | 'whitespace'
+  | 'will-change' | 'writing-mode';
 export type ArbitraryVisualProperty =
   | 'accent' | 'animate' | 'animation-delay' | 'animation-duration' | 'backdrop-blur' | 'backdrop-brightness' | 'backdrop-contrast' | 'backdrop-grayscale'
   | 'backdrop-hue-rotate' | 'backdrop-invert' | 'backdrop-opacity' | 'backdrop-saturate' | 'backdrop-sepia' | 'bg' | 'bg-image' | 'bg-pos'
@@ -369,9 +370,9 @@ export type ArbitraryVisualProperty =
   | 'ring-color' | 'ring-offset' | 'rotate' | 'rotate-x' | 'rotate-y' | 'rotate-z' | 'rounded' | 'rounded-b'
   | 'rounded-bl' | 'rounded-br' | 'rounded-l' | 'rounded-r' | 'rounded-t' | 'rounded-tl' | 'rounded-tr' | 'saturate'
   | 'scale' | 'scroll-m' | 'scroll-m-b' | 'scroll-m-l' | 'scroll-m-r' | 'scroll-m-t' | 'scroll-p' | 'scroll-p-b'
-  | 'scroll-p-l' | 'scroll-p-r' | 'scroll-p-t' | 'sepia' | 'skew-x' | 'skew-y' | 'stroke' | 'stroke-w'
-  | 'text' | 'text-shadow' | 'text-size' | 'to' | 'tracking' | 'translate-x' | 'translate-y' | 'translate-z'
-  | 'via';
+  | 'scroll-p-l' | 'scroll-p-r' | 'scroll-p-t' | 'sepia' | 'skew-x' | 'skew-y' | 'space-x' | 'space-y'
+  | 'stroke' | 'stroke-w' | 'text' | 'text-shadow' | 'text-size' | 'to' | 'tracking' | 'translate-x'
+  | 'translate-y' | 'translate-z' | 'via';
 export type ArbitraryVisualToken = `${ArbitraryVisualProperty}:[${string}]`;
 export type VisualColorProperty =
   | 'accent' | 'bg' | 'border' | 'border-b' | 'border-l' | 'border-r' | 'border-t' | 'border-x'
@@ -544,32 +545,34 @@ export type VisualScaleToken =
   | 'sepia:partial' | 'shadow:big' | 'shadow:giant' | 'shadow:medium' | 'shadow:none' | 'shadow:small' | 'skew-x:0' | 'skew-x:12'
   | 'skew-x:3' | 'skew-x:6' | 'skew-y:0' | 'skew-y:12' | 'skew-y:3' | 'skew-y:6' | 'slashed-zero' | 'snap-align:center'
   | 'snap-align:end' | 'snap-align:none' | 'snap-align:start' | 'snap-stop:always' | 'snap-stop:normal' | 'snap-type:both' | 'snap-type:none' | 'snap-type:x'
-  | 'snap-type:x-proximity' | 'snap-type:y' | 'snap-type:y-proximity' | 'stroke-w:0' | 'stroke-w:1' | 'stroke-w:2' | 'stroke:current' | 'stroke:none'
-  | 'subpixel-antialiased' | 'tabular-nums' | 'text-balance' | 'text-clip' | 'text-ellipsis' | 'text-nowrap' | 'text-pretty' | 'text-shadow:big'
-  | 'text-shadow:medium' | 'text-shadow:none' | 'text-shadow:small' | 'text-size:base' | 'text-size:big' | 'text-size:giant' | 'text-size:giga' | 'text-size:grand'
-  | 'text-size:hero' | 'text-size:huge' | 'text-size:large' | 'text-size:mega' | 'text-size:mini' | 'text-size:mount' | 'text-size:small' | 'text-size:tera'
-  | 'text-wrap' | 'text:center' | 'text:justify' | 'text:left' | 'text:right' | 'touch:auto' | 'touch:manipulation' | 'touch:none'
-  | 'touch:pan-left' | 'touch:pan-right' | 'touch:pan-x' | 'touch:pan-y' | 'touch:pinch-zoom' | 'tracking:normal' | 'tracking:tight' | 'tracking:tighter'
-  | 'tracking:wide' | 'tracking:wider' | 'tracking:widest' | 'transform-style:flat' | 'transform-style:preserve-3d' | 'transition:all' | 'transition:colors' | 'transition:none'
-  | 'transition:opacity' | 'transition:shadow' | 'transition:transform' | 'translate-x:-1/2' | 'translate-x:-full' | 'translate-x:0' | 'translate-x:1/2' | 'translate-x:big'
-  | 'translate-x:big-2x' | 'translate-x:big-3x' | 'translate-x:big-4x' | 'translate-x:full' | 'translate-x:giant' | 'translate-x:giant-2x' | 'translate-x:giant-3x' | 'translate-x:giant-4x'
-  | 'translate-x:large' | 'translate-x:large-2x' | 'translate-x:large-3x' | 'translate-x:large-4x' | 'translate-x:medium' | 'translate-x:medium-2x' | 'translate-x:medium-3x' | 'translate-x:medium-4x'
-  | 'translate-x:none' | 'translate-x:regular' | 'translate-x:small' | 'translate-x:small-2x' | 'translate-x:small-3x' | 'translate-x:small-4x' | 'translate-x:thick' | 'translate-x:thin'
-  | 'translate-x:tiny' | 'translate-x:tiny-2x' | 'translate-x:vast' | 'translate-x:vast-10x' | 'translate-x:vast-2x' | 'translate-x:vast-3x' | 'translate-x:vast-4x' | 'translate-x:vast-5x'
-  | 'translate-x:vast-6x' | 'translate-x:vast-7x' | 'translate-x:vast-8x' | 'translate-x:vast-9x' | 'translate-y:-1/2' | 'translate-y:-full' | 'translate-y:0' | 'translate-y:1/2'
-  | 'translate-y:big' | 'translate-y:big-2x' | 'translate-y:big-3x' | 'translate-y:big-4x' | 'translate-y:full' | 'translate-y:giant' | 'translate-y:giant-2x' | 'translate-y:giant-3x'
-  | 'translate-y:giant-4x' | 'translate-y:large' | 'translate-y:large-2x' | 'translate-y:large-3x' | 'translate-y:large-4x' | 'translate-y:medium' | 'translate-y:medium-2x' | 'translate-y:medium-3x'
-  | 'translate-y:medium-4x' | 'translate-y:none' | 'translate-y:regular' | 'translate-y:small' | 'translate-y:small-2x' | 'translate-y:small-3x' | 'translate-y:small-4x' | 'translate-y:thick'
-  | 'translate-y:thin' | 'translate-y:tiny' | 'translate-y:tiny-2x' | 'translate-y:vast' | 'translate-y:vast-10x' | 'translate-y:vast-2x' | 'translate-y:vast-3x' | 'translate-y:vast-4x'
-  | 'translate-y:vast-5x' | 'translate-y:vast-6x' | 'translate-y:vast-7x' | 'translate-y:vast-8x' | 'translate-y:vast-9x' | 'translate-z:-1/2' | 'translate-z:-full' | 'translate-z:0'
-  | 'translate-z:1/2' | 'translate-z:big' | 'translate-z:big-2x' | 'translate-z:big-3x' | 'translate-z:big-4x' | 'translate-z:far' | 'translate-z:full' | 'translate-z:giant'
-  | 'translate-z:giant-2x' | 'translate-z:giant-3x' | 'translate-z:giant-4x' | 'translate-z:large' | 'translate-z:large-2x' | 'translate-z:large-3x' | 'translate-z:large-4x' | 'translate-z:medium'
-  | 'translate-z:medium-2x' | 'translate-z:medium-3x' | 'translate-z:medium-4x' | 'translate-z:near' | 'translate-z:none' | 'translate-z:regular' | 'translate-z:small' | 'translate-z:small-2x'
-  | 'translate-z:small-3x' | 'translate-z:small-4x' | 'translate-z:thick' | 'translate-z:thin' | 'translate-z:tiny' | 'translate-z:tiny-2x' | 'translate-z:vast' | 'translate-z:vast-10x'
-  | 'translate-z:vast-2x' | 'translate-z:vast-3x' | 'translate-z:vast-4x' | 'translate-z:vast-5x' | 'translate-z:vast-6x' | 'translate-z:vast-7x' | 'translate-z:vast-8x' | 'translate-z:vast-9x'
-  | 'truncate' | 'underline' | 'uppercase' | 'whitespace:break-spaces' | 'whitespace:normal' | 'whitespace:nowrap' | 'whitespace:pre' | 'whitespace:pre-line'
-  | 'whitespace:pre-wrap' | 'will-change:auto' | 'will-change:contents' | 'will-change:opacity' | 'will-change:scroll' | 'will-change:transform' | 'writing-mode:horizontal-tb' | 'writing-mode:sideways-lr'
-  | 'writing-mode:sideways-rl' | 'writing-mode:vertical-lr' | 'writing-mode:vertical-rl';
+  | 'snap-type:x-proximity' | 'snap-type:y' | 'snap-type:y-proximity' | 'space-x:big' | 'space-x:giant' | 'space-x:large' | 'space-x:medium' | 'space-x:none'
+  | 'space-x:small' | 'space-x:tiny' | 'space-y:big' | 'space-y:giant' | 'space-y:large' | 'space-y:medium' | 'space-y:none' | 'space-y:small'
+  | 'space-y:tiny' | 'stroke-w:0' | 'stroke-w:1' | 'stroke-w:2' | 'stroke:current' | 'stroke:none' | 'subpixel-antialiased' | 'tabular-nums'
+  | 'text-balance' | 'text-clip' | 'text-ellipsis' | 'text-nowrap' | 'text-pretty' | 'text-shadow:big' | 'text-shadow:medium' | 'text-shadow:none'
+  | 'text-shadow:small' | 'text-size:base' | 'text-size:big' | 'text-size:giant' | 'text-size:giga' | 'text-size:grand' | 'text-size:hero' | 'text-size:huge'
+  | 'text-size:large' | 'text-size:mega' | 'text-size:mini' | 'text-size:mount' | 'text-size:small' | 'text-size:tera' | 'text-wrap' | 'text:center'
+  | 'text:justify' | 'text:left' | 'text:right' | 'touch:auto' | 'touch:manipulation' | 'touch:none' | 'touch:pan-left' | 'touch:pan-right'
+  | 'touch:pan-x' | 'touch:pan-y' | 'touch:pinch-zoom' | 'tracking:normal' | 'tracking:tight' | 'tracking:tighter' | 'tracking:wide' | 'tracking:wider'
+  | 'tracking:widest' | 'transform-style:flat' | 'transform-style:preserve-3d' | 'transition:all' | 'transition:colors' | 'transition:none' | 'transition:opacity' | 'transition:shadow'
+  | 'transition:transform' | 'translate-x:-1/2' | 'translate-x:-full' | 'translate-x:0' | 'translate-x:1/2' | 'translate-x:big' | 'translate-x:big-2x' | 'translate-x:big-3x'
+  | 'translate-x:big-4x' | 'translate-x:full' | 'translate-x:giant' | 'translate-x:giant-2x' | 'translate-x:giant-3x' | 'translate-x:giant-4x' | 'translate-x:large' | 'translate-x:large-2x'
+  | 'translate-x:large-3x' | 'translate-x:large-4x' | 'translate-x:medium' | 'translate-x:medium-2x' | 'translate-x:medium-3x' | 'translate-x:medium-4x' | 'translate-x:none' | 'translate-x:regular'
+  | 'translate-x:small' | 'translate-x:small-2x' | 'translate-x:small-3x' | 'translate-x:small-4x' | 'translate-x:thick' | 'translate-x:thin' | 'translate-x:tiny' | 'translate-x:tiny-2x'
+  | 'translate-x:vast' | 'translate-x:vast-10x' | 'translate-x:vast-2x' | 'translate-x:vast-3x' | 'translate-x:vast-4x' | 'translate-x:vast-5x' | 'translate-x:vast-6x' | 'translate-x:vast-7x'
+  | 'translate-x:vast-8x' | 'translate-x:vast-9x' | 'translate-y:-1/2' | 'translate-y:-full' | 'translate-y:0' | 'translate-y:1/2' | 'translate-y:big' | 'translate-y:big-2x'
+  | 'translate-y:big-3x' | 'translate-y:big-4x' | 'translate-y:full' | 'translate-y:giant' | 'translate-y:giant-2x' | 'translate-y:giant-3x' | 'translate-y:giant-4x' | 'translate-y:large'
+  | 'translate-y:large-2x' | 'translate-y:large-3x' | 'translate-y:large-4x' | 'translate-y:medium' | 'translate-y:medium-2x' | 'translate-y:medium-3x' | 'translate-y:medium-4x' | 'translate-y:none'
+  | 'translate-y:regular' | 'translate-y:small' | 'translate-y:small-2x' | 'translate-y:small-3x' | 'translate-y:small-4x' | 'translate-y:thick' | 'translate-y:thin' | 'translate-y:tiny'
+  | 'translate-y:tiny-2x' | 'translate-y:vast' | 'translate-y:vast-10x' | 'translate-y:vast-2x' | 'translate-y:vast-3x' | 'translate-y:vast-4x' | 'translate-y:vast-5x' | 'translate-y:vast-6x'
+  | 'translate-y:vast-7x' | 'translate-y:vast-8x' | 'translate-y:vast-9x' | 'translate-z:-1/2' | 'translate-z:-full' | 'translate-z:0' | 'translate-z:1/2' | 'translate-z:big'
+  | 'translate-z:big-2x' | 'translate-z:big-3x' | 'translate-z:big-4x' | 'translate-z:far' | 'translate-z:full' | 'translate-z:giant' | 'translate-z:giant-2x' | 'translate-z:giant-3x'
+  | 'translate-z:giant-4x' | 'translate-z:large' | 'translate-z:large-2x' | 'translate-z:large-3x' | 'translate-z:large-4x' | 'translate-z:medium' | 'translate-z:medium-2x' | 'translate-z:medium-3x'
+  | 'translate-z:medium-4x' | 'translate-z:near' | 'translate-z:none' | 'translate-z:regular' | 'translate-z:small' | 'translate-z:small-2x' | 'translate-z:small-3x' | 'translate-z:small-4x'
+  | 'translate-z:thick' | 'translate-z:thin' | 'translate-z:tiny' | 'translate-z:tiny-2x' | 'translate-z:vast' | 'translate-z:vast-10x' | 'translate-z:vast-2x' | 'translate-z:vast-3x'
+  | 'translate-z:vast-4x' | 'translate-z:vast-5x' | 'translate-z:vast-6x' | 'translate-z:vast-7x' | 'translate-z:vast-8x' | 'translate-z:vast-9x' | 'truncate' | 'underline'
+  | 'uppercase' | 'whitespace:break-spaces' | 'whitespace:normal' | 'whitespace:nowrap' | 'whitespace:pre' | 'whitespace:pre-line' | 'whitespace:pre-wrap' | 'will-change:auto'
+  | 'will-change:contents' | 'will-change:opacity' | 'will-change:scroll' | 'will-change:transform' | 'writing-mode:horizontal-tb' | 'writing-mode:sideways-lr' | 'writing-mode:sideways-rl' | 'writing-mode:vertical-lr'
+  | 'writing-mode:vertical-rl';
 export type KnownVisualToken = VisualScaleToken | VisualColorToken | ArbitraryVisualToken;
 
 export {};

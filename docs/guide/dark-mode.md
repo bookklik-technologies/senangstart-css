@@ -21,7 +21,7 @@ export default {
 ```
 
 For CDN usage:
-```html
+```html no-preview
 <script type="senangstart/config">
 {
   "darkMode": "selector"
@@ -122,10 +122,10 @@ document.documentElement.classList.toggle('dark');
 
 For the selector strategy, implement a toggle:
 
-```html
+```html no-preview
 <button onclick="toggleDarkMode()">
-  <span visual="dark:hidden">🌙</span>
-  <span visual="hidden dark:inline">☀️</span>
+  <span layout="dark:hidden">🌙</span>
+  <span layout="hidden dark:inline">☀️</span>
 </button>
 
 <script>

@@ -16,34 +16,27 @@ visual="scroll-behavior:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <html visual="scroll-behavior:smooth">Smooth scrolling</html>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
+### Tingkah Laku Tatal
 
-### Kelakuan Skrol
-
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="scroll-behavior:smooth"</code> - Skrol lancar atau serta-merta</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">smooth</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="scroll-behavior:smooth"` — Klik pautan untuk membandingkan lompatan serta-merta dengan tatal lancar
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">smooth</div>
+<div layout="grid grid-cols:2" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:auto bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#auto-end" visual="text:primary">scroll-behavior:auto — jump to the end ↓</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="auto-end" space="m:none" visual="font:bold">End</p>
+  </div>
+  <div layout="overflow:auto" space="h:[120px] p:small" visual="scroll-behavior:smooth bg:white dark:bg:neutral-800 rounded:small">
+    <a href="#smooth-end" visual="text:primary">scroll-behavior:smooth — jump to the end ↓</a>
+    <p space="h:[240px] m:none"></p>
+    <p id="smooth-end" space="m:none" visual="font:bold">End</p>
+  </div>
 </div>
 ```
-
-</details>
-
-</div>

@@ -21,27 +21,15 @@ visual="backdrop-blur:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="backdrop-blur:medium bg:[rgba(255,255,255,0.5)]">Frosted glass</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Kabur Latar Belakang
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="backdrop-blur:medium"</code> - Mencipta kesan kaca beku pada kandungan di belakang elemen</p>
-<div layout="flex:center" space="p:large" visual="bg-image:gradient-to-br from:blue-500 to:violet-500 rounded:medium">
-  <div space="p:medium" visual="backdrop-blur:medium bg:[rgba(255,255,255,0.2)] rounded:small">
-    <span visual="text:white">Frosted Glass</span>
-  </div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="backdrop-blur:medium"` — Mencipta kesan kaca beku pada kandungan di belakang elemen
 
 ```html
 <div layout="flex:center" space="p:large" visual="bg-image:gradient-to-br from:blue-500 to:violet-500 rounded:medium">
@@ -51,14 +39,10 @@ visual="backdrop-blur:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="backdrop:[custom-value]">Custom</div>
+```
+visual="backdrop-blur:[value]"
 ```

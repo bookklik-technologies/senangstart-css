@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+  <title>Sample landscape for SenangStart documentation previews</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="160" fill="url(#sky)"/>
+  <circle cx="48" cy="44" r="24" fill="#facc15"/>
+  <path d="M0 120 Q80 70 160 110 T320 96 V160 H0Z" fill="#22c55e"/>
+  <path d="M0 140 Q100 110 200 136 T320 128 V160 H0Z" fill="#15803d"/>
+  <rect x="262" y="70" width="12" height="40" fill="#78350f"/>
+  <circle cx="268" cy="62" r="22" fill="#16a34a"/>
+  <rect x="136" y="86" width="40" height="30" fill="#f97316"/>
+  <path d="M130 88 L156 66 L182 88Z" fill="#b91c1c"/>
+</svg>

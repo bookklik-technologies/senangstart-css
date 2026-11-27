@@ -6,7 +6,7 @@ The philosophy behind SenangStart's natural adjective approach.
 
 Traditional utility frameworks use abstract numeric scales:
 
-```html
+```html no-preview
 <!-- What do these numbers mean? -->
 <div class="p-4 m-8 gap-2 text-xl">
 ```
@@ -24,7 +24,9 @@ SenangStart uses words you already understand:
 
 ```html
 <!-- Instantly clear -->
-<div space="p:medium m:big g:small" visual="text-size:big">
+<div layout="flex col" space="p:medium m:big g:small" visual="text-size:big bg:neutral-100 rounded:medium">
+  Medium padding, big margin, small gap — readable at a glance.
+</div>
 ```
 
 No lookup needed. You *know* that:
@@ -78,11 +80,15 @@ With SenangStart, you can speak naturally:
 Three attributes keep your code organized:
 
 ```html
+<!-- layout = structure · space = sizing · visual = appearance -->
 <div
-  layout="flex col center"   <!-- Structure -->
-  space="p:medium g:small"   <!-- Sizing -->
-  visual="bg:white rounded:big"  <!-- Appearance -->
+  layout="flex col center"
+  space="p:medium g:small"
+  visual="bg:white rounded:big shadow:medium"
 >
+  <strong>Organised card</strong>
+  <span visual="text:grey">Each concern lives in its own attribute.</span>
+</div>
 ```
 
 Anyone reading this code instantly knows:
@@ -98,6 +104,6 @@ Stop thinking in pixels. Start describing intent.
 |---------------|----------|
 | "I need 16px padding" | "I need medium padding" |
 | "Add 8px gap" | "Add a small gap" |
-| "Make it 32px margin" | "Give it big margin" |
+| "Make it 48px margin" | "Give it big margin" |
 
 **Your code becomes self-documenting.**

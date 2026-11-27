@@ -26,7 +26,7 @@ export const divideColor = {
     { code: '<div visual="divide:primary divide-w:thin">', description: 'Divide with primary color' },
     { code: '<div visual="divide-y:gray-300 divide-y-w:regular">', description: 'Vertical dividers only' },
     { code: '<div visual="divide-x:danger divide-x-w:thin">', description: 'Horizontal dividers only' },
-    { code: '<div layout="flex flex-row-reverse" visual="divide-x:primary divide-x-w:thin divide-x:reverse">', description: 'Reverse dividers for flex-reverse' },
+    { code: '<div layout="flex row-reverse" visual="divide-x:primary divide-x-w:thin divide-x:reverse">', description: 'Reverse dividers for flex-reverse' },
     { code: '<div visual="divide:primary/50 divide-w:thin">', description: '50% opacity divide' }
   ],
   preview: [
@@ -141,8 +141,8 @@ export const divideReverse = {
     { value: 'divide-y:reverse', css: '--ss-divide-y-reverse: 1;', description: 'Reverse Y-axis divider', descriptionMs: 'Songsangkan pemisah paksi-Y' }
   ],
   examples: [
-    { code: '<div layout="flex flex-row-reverse" visual="divide-x:gray-300 divide-x-w:thin divide-x:reverse">', description: 'Reverse X divider' },
-    { code: '<div layout="flex flex-col-reverse" visual="divide-y:gray-300 divide-y-w:thin divide-y:reverse">', description: 'Reverse Y divider' }
+    { code: '<div layout="flex row-reverse" visual="divide-x:gray-300 divide-x-w:thin divide-x:reverse">', description: 'Reverse X divider' },
+    { code: '<div layout="flex col-reverse" visual="divide-y:gray-300 divide-y-w:thin divide-y:reverse">', description: 'Reverse Y divider' }
   ],
   preview: [
     {
@@ -245,6 +245,32 @@ export const spaceBetween = {
   examples: [
     { code: '<ul visual="space-y:small"><li>a</li><li>b</li></ul>', description: 'Vertical rhythm between list items' },
     { code: '<nav layout="flex" visual="space-x:medium">…</nav>', description: 'Horizontal spacing without gap' }
+  ],
+  preview: [
+    {
+      title: 'Vertical Space Between',
+      titleMs: 'Ruang Menegak Antara',
+      description: 'Every child after the first gets a top margin',
+      descriptionMs: 'Setiap anak selepas yang pertama menerima margin atas',
+      html: `<div visual="space-y:small" space="p:medium">
+  <div space="p:small" visual="bg:primary text:white rounded:small">First</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Second</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Third</div>
+</div>`,
+      highlightValue: 'space-y:small'
+    },
+    {
+      title: 'Horizontal Space Between',
+      titleMs: 'Ruang Mendatar Antara',
+      description: 'Space inline children without using gap',
+      descriptionMs: 'Jarakkan anak sebaris tanpa menggunakan gap',
+      html: `<div layout="flex" visual="space-x:medium">
+  <span space="p:small" visual="bg:success text:white rounded:small">One</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Two</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Three</span>
+</div>`,
+      highlightValue: 'space-x:medium'
+    }
   ]
 };
 

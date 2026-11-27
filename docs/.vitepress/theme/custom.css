@@ -62,3 +62,56 @@
   color: #2563EB !important;
   border-color: #DBEAFE !important;
 }
+
+/* Live previews for ```html code blocks (see docs/.vitepress/preview.js) */
+.vp-doc .ss-preview {
+  margin: 16px 0 0;
+  border: 1px solid var(--vp-c-divider);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: var(--vp-c-bg);
+}
+.vp-doc .ss-preview + div[class*='language-'] {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.ss-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
+}
+.ss-preview__label { font-weight: 600; letter-spacing: .02em; }
+.ss-preview__widths { display: flex; flex-wrap: wrap; gap: 4px; }
+.ss-preview__widths button {
+  padding: 0 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  font: inherit;
+  color: var(--vp-c-text-2);
+}
+.ss-preview__widths button:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.ss-preview__widths button[aria-pressed='true'] { color: #fff; background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.ss-preview__viewport { overflow-x: auto; }
+.ss-preview__frame {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+}
+/* Marks the preview edge without shrinking the frame's viewport (breakpoints use its exact width). */
+.ss-preview--responsive .ss-preview__frame[style*='width'] { box-shadow: 1px 0 0 var(--vp-c-divider); }
+@media (max-width: 639px) {
+  .vp-doc .ss-preview { margin-left: -24px; margin-right: -24px; border-radius: 0; border-left: 0; border-right: 0; }
+}

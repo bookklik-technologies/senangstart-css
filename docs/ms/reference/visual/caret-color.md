@@ -9,25 +9,15 @@ visual="caret:[color]/[opacity]"
 
 ## Contoh
 
-```html
+```html no-preview
 <input visual="caret:primary">
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Warna Karet
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="caret:primary"</code> - Gaya kursor teks dalam medan input</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Type here..." space="p:small" visual="caret:primary border:neutral-300 rounded:small">
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="caret:primary"` — Gaya kursor teks dalam medan input
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -35,14 +25,10 @@ visual="caret:[color]/[opacity]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="caret:[custom-value]">Custom</div>
+```
+visual="caret:[color]/[opacity]"
 ```

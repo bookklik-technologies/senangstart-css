@@ -18,44 +18,34 @@ visual="line-clamp:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <p visual="line-clamp:3">Text limited to 3 lines...</p>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Had Baris
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="line-clamp:2"</code> - Hadkan teks kepada baris tertentu</p>
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small w:[200px]" visual="bg:primary text:white rounded:small line-clamp:1">This is a very long text that will be clamped to just one single line with ellipsis.</div>
-  <div space="p:small w:[200px]" visual="bg:success text:white rounded:small line-clamp:2">This is a very long text that will be clamped to exactly two lines with ellipsis at the end.</div>
-  <div space="p:small w:[200px]" visual="bg:warning text:black rounded:small line-clamp:3">This is a very long text that will be clamped to exactly three lines with ellipsis shown at the end of the third line.</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="line-clamp:2"` — Potong teks selepas bilangan baris tertentu
 
 ```html
 <div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small w:[200px]" visual="bg:primary text:white rounded:small line-clamp:1">This is a very long text that will be clamped to just one single line with ellipsis.</div>
-  <div space="p:small w:[200px]" visual="bg:success text:white rounded:small line-clamp:2">This is a very long text that will be clamped to exactly two lines with ellipsis at the end.</div>
-  <div space="p:small w:[200px]" visual="bg:warning text:black rounded:small line-clamp:3">This is a very long text that will be clamped to exactly three lines with ellipsis shown at the end of the third line.</div>
+  <div space="p:small w:[220px]" visual="bg:primary text:white rounded:small">
+    <p space="m:none" visual="line-clamp:1">line-clamp:1 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:success text:white rounded:small">
+    <p space="m:none" visual="line-clamp:2">line-clamp:2 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
+  <div space="p:small w:[220px]" visual="bg:warning text:black rounded:small">
+    <p space="m:none" visual="line-clamp:3">line-clamp:3 — this long sentence keeps going so that it needs more lines than the clamp allows.</p>
+  </div>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="line:[custom-value]">Custom</div>
+```
+visual="line-clamp:[value]"
 ```

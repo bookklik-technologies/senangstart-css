@@ -32,7 +32,7 @@ export default {
 };
 ```
 
-```html
+```html no-preview
 <button visual="glass text-shadow:soft hocus:bg:primary motion-ok:animate:wiggle">…</button>
 ```
 

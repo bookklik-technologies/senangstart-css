@@ -23,26 +23,15 @@ visual="origin:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="rotate:45 origin:top-left">Rotate from corner</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Transform Origin
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="origin:center"</code> - Set the pivot point for transforms</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:45 origin:center">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:45 origin:top-left">top-left</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="origin:center"` — Set the pivot point for transforms
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -51,14 +40,10 @@ visual="origin:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="origin:[value]"
 ```

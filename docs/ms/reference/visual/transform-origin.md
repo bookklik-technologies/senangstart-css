@@ -23,26 +23,15 @@ visual="origin:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="rotate:45 origin:top-left">Rotate from corner</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Asal Transformasi
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="origin:center"</code> - Tetapkan titik pangsi untuk transformasi</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:45 origin:center">center</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:45 origin:top-left">top-left</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="origin:center"` — Tetapkan titik pangsi untuk transformasi
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -51,14 +40,10 @@ visual="origin:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="origin:[value]"
 ```

@@ -20,36 +20,29 @@ visual="bg-repeat:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="bg-repeat:no-repeat">Single background</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Ulangan Latar
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="bg-repeat:no-repeat"</code> - Kawal jubin latar</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">no-repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat-x</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="bg-repeat:repeat-x"` — Ulang imej latar kecil seperti jubin
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">no-repeat</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">repeat-x</div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:repeat-x rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:repeat-x</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[80px]" visual="bg:neutral-300 dark:bg:neutral-700 bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:[32px_16px] bg-repeat:no-repeat rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">bg-repeat:no-repeat</figcaption>
+  </figure>
 </div>
 ```
-
-</details>
-
-</div>

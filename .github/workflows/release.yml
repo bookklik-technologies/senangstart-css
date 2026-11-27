@@ -45,9 +45,9 @@ jobs:
           fi
       - run: npm run lint
       - run: npm audit --audit-level=high
-      - run: npm test
       - run: npm run golden
       - run: npm run build:dist
+      - run: npm test
       - run: npm run size
       - run: npm run typecheck
       - run: npm run docs:sync-check

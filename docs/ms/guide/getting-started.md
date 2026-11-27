@@ -6,7 +6,7 @@ Mulakan dengan SenangStart CSS dalam beberapa minit.
 
 Cara terpantas untuk cuba SenangStart — tiada langkah bina diperlukan:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -31,12 +31,12 @@ Cara terpantas untuk cuba SenangStart — tiada langkah bina diperlukan:
 
 1. **Imbas DOM** — Cari semua atribusi `layout`, `space`, dan `visual`
 2. **Jana CSS** — Kompil style secara on-the-fly dalam pelayar
-3. **Suntik Styles** — Cipta tag `<style>` dengan CSS terkompil
+3. **Suntik Styles** — Guna `CSSStyleSheet` dengan elemen `<style>` sebagai pilihan sandaran
 4. **Pantau Perubahan** — Guna MutationObserver untuk kemas kini dinamik
 
 ### Konfigurasi CDN Tersuai
 
-```html
+```html no-preview
 <script type="senangstart/config">
 {
   "theme": {
@@ -58,25 +58,23 @@ CDN JIT sesuai untuk prototaip dan pembelajaran. Untuk produksi, guna CLI build 
 
 ### Pemasangan
 
-```bash
-# Pasang secara global
-npm install -g @bookklik/senangstart-css
+Node.js 20 atau lebih baharu diperlukan untuk CLI. Jalankan arahan berikut dalam projek npm anda:
 
-# Atau guna npx
-npx @bookklik/senangstart-css init
+```bash
+npm install -D @bookklik/senangstart-css
 ```
 
 ### Mulakan Konfigurasi
 
 ```bash
-senangstart init
+npx senangstart init
 ```
 
-Ini mencipta `senangstart.config.js` dalam root projek anda.
+Arahan ini mencipta `senangstart.config.mjs` dalam direktori akar projek. Jika `package.json` menetapkan `"type": "module"`, atau anda menggunakan `--js`, nama failnya ialah `senangstart.config.js`.
 
 ### Tambah ke HTML
 
-```html
+```html no-preview
 <head>
   <link rel="stylesheet" href="./public/senangstart.css">
 </head>
@@ -85,7 +83,7 @@ Ini mencipta `senangstart.config.js` dalam root projek anda.
 ### Mula Pembangunan
 
 ```bash
-senangstart dev
+npx senangstart dev
 ```
 
 Ini memantau fail anda dan membina semula apabila ada perubahan.
@@ -93,7 +91,7 @@ Ini memantau fail anda dan membina semula apabila ada perubahan.
 ### Bina untuk Produksi
 
 ```bash
-senangstart build --minify
+npx senangstart build --minify
 ```
 
 ## Komponen Pertama Anda

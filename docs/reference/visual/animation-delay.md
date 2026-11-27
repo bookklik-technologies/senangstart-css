@@ -19,26 +19,15 @@ visual="animation-delay:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="animate:bounce animation-delay:slow">Delayed bounce</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Animation Delay
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="animation-delay:slow"</code> - Delay before animation starts</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small animate:pulse animation-delay:instant">instant</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small animate:pulse animation-delay:slow">slow</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="animation-delay:slow"` — Delay before animation starts
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -47,14 +36,10 @@ visual="animation-delay:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="animation:[custom-value]">Custom</div>
+```
+visual="animation-delay:[value]"
 ```

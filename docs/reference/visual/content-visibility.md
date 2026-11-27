@@ -17,37 +17,30 @@ visual="content-visibility:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <section visual="content-visibility:auto">Large list</section>
 <div visual="content-visibility:hidden">Hidden until needed</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Content Visibility
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="content-visibility:auto"</code> - Performance optimization for off-screen content</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">visible</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">hidden</div>
- </div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="content-visibility:hidden"` — Hidden content is skipped entirely; auto renders it when needed
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">visible</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">hidden</div>
- </div>
-```
-
-</details>
-
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:visible bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:visible</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:auto bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:auto</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:hidden bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:hidden</figcaption>
+  </figure>
 </div>
+```

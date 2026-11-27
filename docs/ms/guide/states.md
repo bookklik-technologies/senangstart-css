@@ -16,7 +16,7 @@ Tambah gaya interaktif dengan prefiks keadaan.
 ### Hover
 
 ```html
-<button visual="bg:primary hover:bg:[#2563EB] text:white">
+<button space="p-x:medium p-y:small" visual="bg:primary hover:bg:[#2563EB] text:white rounded:small">
   Hover saya
 </button>
 
@@ -29,7 +29,7 @@ Tambah gaya interaktif dengan prefiks keadaan.
 
 ```html
 <input
-  visual="border:grey focus:border:primary"
+  visual="border-w:thin border:grey rounded:small focus:border:primary"
   space="p:small"
 />
 ```
@@ -37,7 +37,7 @@ Tambah gaya interaktif dengan prefiks keadaan.
 ### Active
 
 ```html
-<button visual="bg:primary active:bg:[#1D4ED8]">
+<button space="p-x:medium p-y:small" visual="bg:primary active:bg:[#1D4ED8] text:white rounded:small">
   Klik saya
 </button>
 ```
@@ -45,7 +45,7 @@ Tambah gaya interaktif dengan prefiks keadaan.
 ### Disabled
 
 ```html
-<button visual="bg:primary disabled:bg:grey disabled:opacity:[0.5]">
+<button disabled space="p-x:medium p-y:small" visual="bg:primary text:white rounded:small disabled:bg:grey disabled:opacity:[0.5]">
   Hantar
 </button>
 ```
@@ -138,8 +138,10 @@ Tambah gaya interaktif dengan prefiks keadaan.
 Keadaan boleh digabungkan dengan prefiks responsif:
 
 ```html
-<button visual="
+<button space="p-x:medium p-y:small" visual="
   bg:primary
+  text:white
+  rounded:small
   hover:bg:[#2563EB]
   tab:hover:shadow:big
 ">
@@ -152,9 +154,10 @@ Keadaan boleh digabungkan dengan prefiks responsif:
 Sentiasa pastikan kontras warna yang mencukupi untuk keadaan hover dan focus. Keadaan `:focus` terutamanya penting untuk navigasi papan kekunci.
 
 ```html
-<button visual="
+<button space="p-x:medium p-y:small" visual="
   bg:primary
   text:white
+  rounded:small
   focus:shadow:[0_0_0_3px_rgba(59,130,246,0.5)]
 ">
   Cincin fokus yang boleh diakses

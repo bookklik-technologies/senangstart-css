@@ -14,7 +14,7 @@ SenangStart separates styling concerns into three distinct attributes.
 
 ### Traditional CSS classes are chaotic:
 
-```html
+```html no-preview
 <div class="flex flex-col items-center p-4 gap-2 bg-white rounded-lg shadow-md">
 ```
 
@@ -28,6 +28,9 @@ Everything is mixed together. What's layout? What's spacing? What's visual?
   space="p:medium g:small"
   visual="bg:white rounded:big shadow:medium"
 >
+  <strong>Profile</strong>
+  <span visual="text:grey">Flex column, medium padding, white and shadowed.</span>
+</div>
 ```
 
 **Clear separation.** Anyone reading this code instantly knows:
@@ -69,11 +72,15 @@ Controls **how elements are positioned** and **how they flow**.
 ### Position
 
 ```html
-<nav layout="fixed z:top">Fixed navigation</nav>
-<div layout="sticky">Sticky element</div>
-<div layout="absolute z:high">Absolute positioned</div>
-<div layout="relative">Relative positioned</div>
+<nav layout="fixed top:none left:none right:none z:top" space="p:small" visual="bg:primary text:white">Fixed navigation</nav>
+<p space="m-t:big m-b:medium">Page content starts below the fixed bar.</p>
+<div layout="relative" space="p:medium" visual="bg:neutral-100 rounded:medium">
+  Relative container
+  <span layout="absolute top:[8px] right:[8px] z:high" space="p-x:small p-y:tiny" visual="bg:danger text:white rounded:small">Absolute badge</span>
+</div>
 ```
+
+`sticky` keeps an element in flow until it reaches its offset while scrolling, e.g. `layout="sticky top:none"`.
 
 ## The `space` Attribute
 
@@ -196,7 +203,7 @@ These attributes don't generate visual CSS directly. Instead, they label element
 <!-- Parent triggers hover -->
 <div layout="flex hoverable" interact="card">
   <!-- Child listens for parent hover -->
-  <div visual="bg:primary text:white" listens="card">
+  <div space="p:medium" visual="bg:primary text:white rounded:small" listens="card">
     <!-- This element changes when .hoverable parent is hovered -->
     <span visual="hover:text:warning">Hover the card</span>
   </div>

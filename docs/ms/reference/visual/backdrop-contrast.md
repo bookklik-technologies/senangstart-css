@@ -19,44 +19,34 @@ visual="backdrop-contrast:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="backdrop-contrast:high">High contrast backdrop</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Kontras Latar Belakang
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="backdrop-contrast:high"</code> - Laraskan kontras di belakang elemen</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">low</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">high</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="backdrop-contrast:max"` — Setiap panel menapis imej di belakangnya
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">low</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">high</div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg-image:[url('/senangstart-css/assets/preview/landscape.svg')] bg-size:cover bg-pos:center rounded:medium">
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:low bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">low</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:normal bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">normal</span>
+  </div>
+  <div layout="flex items:end" space="w:[96px] h:[72px] p:tiny" visual="backdrop-contrast:max bg:white/10 border-w:thin border:white rounded:small">
+    <span space="p-x:tiny" visual="bg:black/60 text:white text-size:mini rounded:small">max</span>
+  </div>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="backdrop:[custom-value]">Custom</div>
+```
+visual="backdrop-contrast:[value]"
 ```

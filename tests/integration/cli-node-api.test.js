@@ -34,6 +34,18 @@ describe('node API', () => {
     assert.deepEqual(readdirSync(dir), before, 'nothing written');
   });
 
+  it('accepts schema metadata and the documented ignoreInvalid alias, with build options taking precedence', async () => {
+    write('page.html', '<div layout="flex not_a_utility"></div>');
+    const config = { $schema: './schema.json', ignoreInvalid: true };
+    const loaded = await loadConfig(config);
+    assert.deepEqual(loaded.warnings, []);
+    const relaxed = await build({ cwd: dir, output: false, config });
+    assert.ok(relaxed.ok);
+    assert.ok(relaxed.warnings.some(d => d.raw === 'not_a_utility'));
+    const strict = await build({ cwd: dir, output: false, config: { ...config, build: { ignoreInvalid: false } } });
+    assert.equal(strict.ok, false);
+  });
+
   it('build() writes CSS to output path (relative to cwd) and supports minify/content/safelist overrides', async () => {
     write('src/a.html', '<div layout="flex">x</div>');
     write('other.html', '<div layout="grid">x</div>');
@@ -155,6 +167,53 @@ describe('node API', () => {
     assert.equal(r.outputs.aiContext, join(dir, 'ai.md'));
     assert.ok(readFileSync(join(dir, 'ai.md'), 'utf-8').startsWith(GENERATED_MARKERS.hash));
     assert.ok(r.warnings.some(w => w.code === 'output-protected'));
+  });
+
+  it('watch() discovers a config created after startup', async () => {
+    write('index.html', '<div layout="flex"></div>');
+    const results = [];
+    const watcher = await watch({ cwd: dir, output: false, debounceMs: 20 }, (result, error, meta) => {
+      results.push({ result, error, meta });
+    });
+    try {
+      await new Promise(resolve => setTimeout(resolve, 175));
+      write('senangstart.config.json', '{"safelist":["grid"]}');
+      const deadline = Date.now() + 4000;
+      while (results.length < 2 && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      assert.equal(results[1]?.meta.event, 'config');
+      assert.match(results[1]?.result?.css ?? '', /display: grid/);
+    } finally {
+      await watcher.close();
+    }
+  });
+
+  it('watch() uses fallback globs for empty content and does not loop on generated outputs', async () => {
+    write('index.html', '<div layout="flex"></div>');
+    write('senangstart.config.json', JSON.stringify({
+      content: [], preflight: false,
+      output: { css: './out.css', typescript: './types/senang.d.ts', aiContext: './ai.md' }
+    }));
+    const results = [];
+    const watcher = await watch({ cwd: dir, debounceMs: 20 }, (result, error, meta) => {
+      results.push({ result, error, meta });
+    });
+    try {
+      await new Promise(resolve => setTimeout(resolve, 175));
+      write('index.html', '<div layout="grid"></div>');
+      const deadline = Date.now() + 4000;
+      while (results.length < 2 && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      assert.match(results[1]?.result?.css ?? '', /display: grid/);
+      assert.ok(existsSync(join(dir, 'types/senang.d.ts')));
+      assert.deepEqual(results[1].result.files, [join(dir, 'index.html')]);
+      await new Promise(resolve => setTimeout(resolve, 325));
+      assert.equal(results.length, 2, 'generated output must not retrigger the watcher');
+    } finally {
+      await watcher.close();
+    }
   });
 
   it('watch() rebuilds on file change and config change, and close() stops it', async () => {

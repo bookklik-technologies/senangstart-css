@@ -21,28 +21,15 @@ layout="content:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div layout="flex wrap content:center">Centered rows</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Content Center
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="content:center"</code> - Center wrapped rows in multi-line container</p>
-<div layout="flex wrap content:center" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" style="height: 150px; max-width: 200px;">
-  <span space="p:small" visual="bg:primary text:white rounded:small">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">4</span>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`layout="content:center"` — Center wrapped rows in multi-line container
 
 ```html
 <div layout="flex wrap content:center" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" style="height: 150px; max-width: 200px;">
@@ -52,27 +39,10 @@ layout="content:[value]"
   <span space="p:small" visual="bg:primary text:white rounded:small">4</span>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Content Between
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="content:between"</code> - Space between wrapped rows</p>
-<div layout="flex wrap content:between" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" style="height: 150px; max-width: 200px;">
-  <span space="p:small" visual="bg:primary text:white rounded:small">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small">4</span>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`layout="content:between"` — Space between wrapped rows
 
 ```html
 <div layout="flex wrap content:between" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" style="height: 150px; max-width: 200px;">
@@ -82,7 +52,3 @@ layout="content:[value]"
   <span space="p:small" visual="bg:primary text:white rounded:small">4</span>
 </div>
 ```
-
-</details>
-
-</div>

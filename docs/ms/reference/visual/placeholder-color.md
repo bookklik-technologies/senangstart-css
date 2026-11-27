@@ -27,7 +27,7 @@ export default {
 
 ## Contoh
 
-```html
+```html no-preview
 <input type="text" placeholder="Masukkan nama anda">
 <input type="email" placeholder="anda@contoh.com">
 <textarea placeholder="Mesej anda..."></textarea>
@@ -35,33 +35,17 @@ export default {
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Warna Placeholder
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm">Warna teks placeholder digunakan secara automatik melalui Preflight</p>
-<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Masukkan nama anda" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <input type="email" placeholder="anda@contoh.com" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <textarea placeholder="Mesej anda..." space="p:small border:neutral-300 border-w:thin rounded:small"></textarea>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+Warna teks placeholder digunakan secara automatik melalui Preflight
 
 ```html
 <div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Masukkan nama anda" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <input type="email" placeholder="anda@contoh.com" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <textarea placeholder="Mesej anda..." space="p:small border:neutral-300 border-w:thin rounded:small"></textarea>
+  <input type="text" placeholder="Masukkan nama anda" space="p:small" visual="border:neutral-300 border-w:thin rounded:small">
+  <input type="email" placeholder="anda@contoh.com" space="p:small" visual="border:neutral-300 border-w:thin rounded:small">
+  <textarea placeholder="Mesej anda..." space="p:small" visual="border:neutral-300 border-w:thin rounded:small"></textarea>
 </div>
 ```
-
-</details>
-
-</div>
 
 ## Sokongan Mod Gelap
 

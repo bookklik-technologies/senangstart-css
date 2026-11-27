@@ -12,6 +12,11 @@
       "block",
       "inline",
       "inline-block",
+      "table",
+      "table-row",
+      "table-cell",
+      "list-item",
+      "contents",
       "hidden"
     ],
     "supportsArbitrary": false
@@ -89,7 +94,7 @@
       "none",
       "1-12"
     ],
-    "supportsArbitrary": false
+    "supportsArbitrary": true
   },
   {
     "name": "justify-content",
@@ -247,7 +252,7 @@
       "none",
       "subgrid"
     ],
-    "supportsArbitrary": false
+    "supportsArbitrary": true
   },
   {
     "name": "grid-rows",
@@ -399,10 +404,10 @@
       "left",
       "right",
       "none",
-      "clear-left",
-      "clear-right",
-      "clear-both",
-      "clear-none"
+      "left",
+      "right",
+      "both",
+      "none"
     ],
     "supportsArbitrary": false
   },
@@ -497,7 +502,7 @@
   {
     "name": "border-collapse",
     "property": "layout",
-    "syntax": "layout=\"border:[value]\"",
+    "syntax": "layout=\"[value]\"",
     "category": "layout",
     "values": [
       "collapse",
@@ -545,13 +550,13 @@
     "syntax": "space=\"p:[value]\" or space=\"p-{side}:[value]\"",
     "category": "space",
     "values": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "p",
+      "p-t",
+      "p-r",
+      "p-b",
+      "p-l",
+      "p-x",
+      "p-y"
     ],
     "supportsArbitrary": true
   },
@@ -561,13 +566,13 @@
     "syntax": "space=\"m:[value]\" or space=\"m-{side}:[value]\" or space=\"m-{side}:-[value]\"",
     "category": "space",
     "values": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "m",
+      "m-t",
+      "m-r",
+      "m-b",
+      "m-l",
+      "m-x",
+      "m-y"
     ],
     "supportsArbitrary": true
   },
@@ -577,9 +582,9 @@
     "syntax": "space=\"g:[value]\" or space=\"g-{axis}:[value]\"",
     "category": "space",
     "values": [
-      null,
-      null,
-      null
+      "g",
+      "g-x",
+      "g-y"
     ],
     "supportsArbitrary": true
   },
@@ -589,9 +594,9 @@
     "syntax": "space=\"w:[value]\"",
     "category": "space",
     "values": [
-      null,
-      null,
-      null
+      "w",
+      "min-w",
+      "max-w"
     ],
     "supportsArbitrary": true
   },
@@ -601,16 +606,26 @@
     "syntax": "space=\"h:[value]\"",
     "category": "space",
     "values": [
-      null,
-      null,
-      null
+      "h",
+      "min-h",
+      "max-h"
+    ],
+    "supportsArbitrary": true
+  },
+  {
+    "name": "size",
+    "property": "space",
+    "syntax": "space=\"size:[value]\"",
+    "category": "space",
+    "values": [
+      "size"
     ],
     "supportsArbitrary": true
   },
   {
     "name": "background-color",
     "property": "visual",
-    "syntax": "visual=\"bg:[color]\"",
+    "syntax": "visual=\"bg:[color]/[opacity]\"",
     "category": "visual",
     "values": [],
     "supportsArbitrary": true
@@ -618,7 +633,7 @@
   {
     "name": "text-color",
     "property": "visual",
-    "syntax": "visual=\"text:[color]\"",
+    "syntax": "visual=\"text:[color]/[opacity]\"",
     "category": "visual",
     "values": [],
     "supportsArbitrary": true
@@ -753,7 +768,7 @@
       "75",
       "100"
     ],
-    "supportsArbitrary": false
+    "supportsArbitrary": true
   },
   {
     "name": "filter-blur",
@@ -831,7 +846,7 @@
   {
     "name": "accent-color",
     "property": "visual",
-    "syntax": "visual=\"accent:[color]\"",
+    "syntax": "visual=\"accent:[color]/[opacity]\"",
     "category": "visual",
     "values": [],
     "supportsArbitrary": true
@@ -839,7 +854,7 @@
   {
     "name": "caret-color",
     "property": "visual",
-    "syntax": "visual=\"caret:[color]\"",
+    "syntax": "visual=\"caret:[color]/[opacity]\"",
     "category": "visual",
     "values": [],
     "supportsArbitrary": true
@@ -969,7 +984,7 @@
   {
     "name": "gradient-from",
     "property": "visual",
-    "syntax": "visual=\"from:[color]\"",
+    "syntax": "visual=\"from:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "primary",
@@ -980,7 +995,7 @@
   {
     "name": "gradient-via",
     "property": "visual",
-    "syntax": "visual=\"via:[color]\"",
+    "syntax": "visual=\"via:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "purple-500"
@@ -990,7 +1005,7 @@
   {
     "name": "gradient-to",
     "property": "visual",
-    "syntax": "visual=\"to:[color]\"",
+    "syntax": "visual=\"to:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "purple-500",
@@ -1310,6 +1325,25 @@
       "no-underline"
     ],
     "supportsArbitrary": false
+  },
+  {
+    "name": "text-decoration-color",
+    "property": "visual",
+    "syntax": "visual=\"decoration:[color]/[opacity]\"",
+    "category": "visual",
+    "values": [],
+    "supportsArbitrary": true
+  },
+  {
+    "name": "text-decoration-thickness",
+    "property": "visual",
+    "syntax": "visual=\"decoration-thickness:[value]\"",
+    "category": "visual",
+    "values": [
+      "auto",
+      "from-font"
+    ],
+    "supportsArbitrary": true
   },
   {
     "name": "text-overflow",
@@ -1929,7 +1963,7 @@
   {
     "name": "border",
     "property": "visual",
-    "syntax": "visual=\"border:[color]\" | visual=\"border-{t|b|l|r|x|y}:[color]\"",
+    "syntax": "visual=\"border:[color]/[opacity]\" | visual=\"border-{t|b|l|r|x|y}:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "primary",
@@ -1981,7 +2015,7 @@
   {
     "name": "outline",
     "property": "visual",
-    "syntax": "visual=\"outline:[color]\"",
+    "syntax": "visual=\"outline:[color]/[opacity]\"",
     "category": "visual",
     "values": [],
     "supportsArbitrary": true
@@ -2031,7 +2065,7 @@
   {
     "name": "ring-color",
     "property": "visual",
-    "syntax": "visual=\"ring-color:[color]\"",
+    "syntax": "visual=\"ring-color:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "primary",
@@ -2054,7 +2088,7 @@
   {
     "name": "divide",
     "property": "visual",
-    "syntax": "visual=\"divide:[color]\" | visual=\"divide-{x|y}:[color]\" | visual=\"divide-{x|y}:reverse\"",
+    "syntax": "visual=\"divide:[color]/[opacity]\" | visual=\"divide-{x|y}:[color]/[opacity]\" | visual=\"divide-{x|y}:reverse\"",
     "category": "visual",
     "values": [
       "primary",
@@ -2102,9 +2136,20 @@
     "supportsArbitrary": false
   },
   {
+    "name": "space-between",
+    "property": "visual",
+    "syntax": "visual=\"space-x:[value]\" or visual=\"space-y:[value]\"",
+    "category": "visual",
+    "values": [
+      "space-x",
+      "space-y"
+    ],
+    "supportsArbitrary": true
+  },
+  {
     "name": "fill",
     "property": "visual",
-    "syntax": "visual=\"fill:[color]\"",
+    "syntax": "visual=\"fill:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "none",
@@ -2115,7 +2160,7 @@
   {
     "name": "stroke",
     "property": "visual",
-    "syntax": "visual=\"stroke:[color]\"",
+    "syntax": "visual=\"stroke:[color]/[opacity]\"",
     "category": "visual",
     "values": [
       "none",

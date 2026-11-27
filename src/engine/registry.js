@@ -382,7 +382,8 @@ export const TRANSFORM_PROPERTIES = {
   '--ss-translate-x': '0', '--ss-translate-y': '0', '--ss-translate-z': '0',
   '--ss-scale-x': '1', '--ss-scale-y': '1',
   '--ss-rotate-x': null, '--ss-rotate-y': null, '--ss-rotate-z': null,
-  '--ss-skew-x': null, '--ss-skew-y': null
+  '--ss-skew-x': null, '--ss-skew-y': null,
+  '--ss-outline-style': 'solid'
 };
 
 function applyComposableTransforms(registry) {

@@ -16,8 +16,8 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 | `m-r` | `margin-right: var(--s-{value})` | Kanan |
 | `m-b` | `margin-bottom: var(--s-{value})` | Bawah |
 | `m-l` | `margin-left: var(--s-{value})` | Kiri |
-| `m-x` | `margin-left: var(--s-{value}) margin-right: var(--s-{value})` | Mendatar |
-| `m-y` | `margin-top: var(--s-{value}) margin-bottom: var(--s-{value})` | Menegak |
+| `m-x` | `margin-left: var(--s-{value}); margin-right: var(--s-{value})` | Mendatar |
+| `m-y` | `margin-top: var(--s-{value}); margin-bottom: var(--s-{value})` | Menegak |
 
 ## Nilai Skala
 
@@ -25,7 +25,7 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div space="m:medium">Margin all sides</div>
 <div space="m-x:auto">Centered horizontally</div>
 <div space="m-t:big">Top margin</div>
@@ -35,21 +35,9 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Skala Margin
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="m:medium"</code> - Saiz margin berbeza dari skala</p>
-<div layout="flex col" space="g:tiny p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="m:tiny" visual="bg:primary text:white rounded:small">m:tiny</div>
-  <div space="m:small" visual="bg:primary text:white rounded:small">m:small</div>
-  <div space="m:medium" visual="bg:primary text:white rounded:small">m:medium</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="m:medium"` — Saiz margin berbeza dari skala
 
 ```html
 <div layout="flex col" space="g:tiny p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -58,24 +46,10 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
   <div space="m:medium" visual="bg:primary text:white rounded:small">m:medium</div>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Tengah Automatik
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="m-x:auto"</code> - Guna m-x:auto untuk tengahkan mendatar</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="m-x:auto p:small" visual="bg:primary text:white rounded:small" style="width: fit-content;">m-x:auto</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="m-x:auto"` — Guna m-x:auto untuk tengahkan mendatar
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -83,16 +57,14 @@ space="m:[value]" or space="m-{side}:[value]" or space="m-{side}:-[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div space="margin:[custom-value]">Custom</div>
+```
+space="m:[value]"
+space="m-{side}:[value]"
+space="m-{side}:-[value]"
 ```
 
 ## Nota

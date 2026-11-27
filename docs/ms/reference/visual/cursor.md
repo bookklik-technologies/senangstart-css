@@ -23,27 +23,15 @@ visual="cursor:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <button visual="cursor:pointer">Clickable</button>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Kursor
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="cursor:pointer"</code> - Tukar kursor tetikus semasa hover</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small cursor:pointer">pointer</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small cursor:wait">wait</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small cursor:not-allowed">not-allowed</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="cursor:pointer"` — Tukar kursor tetikus semasa hover
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -52,7 +40,3 @@ visual="cursor:[value]"
   <div space="p:small" visual="bg:primary text:white rounded:small cursor:not-allowed">not-allowed</div>
 </div>
 ```
-
-</details>
-
-</div>

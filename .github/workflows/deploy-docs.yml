@@ -35,8 +35,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate documentation
-        run: npm run docs:generate
+      - name: Verify documentation matches definitions and defaults
+        run: npm run docs:sync-check
 
       - name: Build with VitePress
         run: npm run build

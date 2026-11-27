@@ -19,27 +19,15 @@ visual="backdrop-brightness:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="backdrop-brightness:dark">Darkened backdrop</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Backdrop Brightness
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="backdrop-brightness:dark"</code> - Dim or brighten the backdrop behind an overlay</p>
-<div layout="flex" space="g:medium p:medium" visual="bg-image:gradient-to-br from:orange-500 to:red-500 rounded:medium">
-  <div space="p:small" visual="backdrop-brightness:dim rounded:small text:white">dim (50%)</div>
-  <div space="p:small" visual="backdrop-brightness:normal rounded:small text:white">normal</div>
-  <div space="p:small" visual="backdrop-brightness:vivid rounded:small text:white">bright (150%)</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="backdrop-brightness:dark"` — Dim or brighten the backdrop behind an overlay
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg-image:gradient-to-br from:orange-500 to:red-500 rounded:medium">
@@ -49,14 +37,10 @@ visual="backdrop-brightness:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="backdrop:[custom-value]">Custom</div>
+```
+visual="backdrop-brightness:[value]"
 ```

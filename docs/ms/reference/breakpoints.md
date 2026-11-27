@@ -73,7 +73,7 @@ SenangStart menyokong titik henti (breakpoint) lalai Tailwind CSS menggunakan pr
 ### Tipografi Responsif
 
 ```html
-<h1 visual="text-size:big tab:text-size:giant lap:text-size:vast">
+<h1 visual="text-size:big tab:text-size:giant lap:text-size:mount">
   Tajuk responsif
 </h1>
 ```
@@ -81,11 +81,13 @@ SenangStart menyokong titik henti (breakpoint) lalai Tailwind CSS menggunakan pr
 ### Gaya Cetakan
 
 ```html
-<div space="hidden print:block p:medium bg:white">
+<p layout="print:hidden" visual="text:grey">Visible on screen, removed from the printout</p>
+
+<div layout="hidden print:block" space="p:medium" visual="bg:white">
   Kandungan yang dicetak sahaja
 </div>
 
-<button visual="hidden print:inline border:w-thin border:dark">
+<button layout="print:hidden" space="p-x:medium p-y:small" visual="border-w:thin border:dark rounded:small">
   Cetak halaman ini
 </button>
 ```
@@ -128,7 +130,7 @@ export default {
 
 Guna breakpoint tersuai:
 
-```html
+```html no-preview
 <div space="desk:p:big wide:p:giant ultra:p:vast">
   Padding skrin besar
 </div>

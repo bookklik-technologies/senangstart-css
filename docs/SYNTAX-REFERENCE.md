@@ -1,7 +1,7 @@
 # SenangStart CSS - Syntax Reference
 
-> Auto-generated on 2026-05-16
-> Total definitions: 165
+> Generated from the utility definitions by `npm run docs:syntax`.
+> Total definitions: 169
 
 This document provides a complete reference of all utility syntax patterns in SenangStart CSS.
 
@@ -12,9 +12,9 @@ This document provides a complete reference of all utility syntax patterns in Se
 | Category | Count |
 |----------|-------|
 | Layout | 41 |
-| Space | 5 |
-| Visual | 119 |
-| **Total** | **165** |
+| Space | 6 |
+| Visual | 122 |
+| **Total** | **169** |
 
 ---
 
@@ -26,7 +26,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | align-items | `items:[value]` | Align items along the cross axis |
 | align-self | `self:[value]` | Override alignment for a single item |
 | aspect-ratio | `aspect:[value]` | Set element aspect ratio |
-| border-collapse | `border:[value]` | Control table border collapse |
+| border-collapse | `[value]` | Control table border collapse |
 | border-spacing | `border-spacing:[value]` | Control spacing between table borders |
 | box-sizing | `box:[value]` | Control how width and height are calculated |
 | caption-side | `caption:[value]` | Control table caption position |
@@ -74,6 +74,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | height | `h:[value]` | Set element height |
 | margin | `m:[value]` or `m-{side}:[value]` or `m-{side}:-[value]` | Add margin to elements (prefix value with - for negative) |
 | padding | `p:[value]` or `p-{side}:[value]` | Add padding to elements |
+| size | `size:[value]` | Set width and height simultaneously |
 | width | `w:[value]` | Set element width |
 
 ---
@@ -82,7 +83,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Name | Syntax | Description |
 |------|--------|-------------|
-| accent-color | `accent:[color]` | Set accent color for form controls |
+| accent-color | `accent:[color]/[opacity]` | Set accent color for form controls |
 | animation-builtin | `animate:[value]` | Apply built-in animations |
 | animation-delay | `animation-delay:[value]` | Set animation delay |
 | animation-direction | `animation-direction:[value]` | Set animation direction |
@@ -103,29 +104,29 @@ This document provides a complete reference of all utility syntax patterns in Se
 | background-attachment | `bg-attachment:[value]` | Set background attachment behavior |
 | background-blend-mode | `bg-blend:[value]` | Set background blend mode |
 | background-clip | `bg-clip:[value]` | Set background clipping area |
-| background-color | `bg:[color]` | Set background color |
+| background-color | `bg:[color]/[opacity]` | Set background color |
 | background-image | `bg-image:[value]` | Set background image or gradient |
 | background-origin | `bg-origin:[value]` | Set background positioning origin |
 | background-position | `bg-pos:[value]` | Set background position |
 | background-repeat | `bg-repeat:[value]` | Set background repeat behavior |
 | background-size | `bg-size:[value]` | Set background size |
 | blend-modes | `mix-blend:[value]` | Set mix blend mode |
-| border | `border:[color]` | `border-{t|b|l|r|x|y}:[color]` | Set border color for all sides or specific sides |
-| border-radius | `rounded:[value]` | `rounded-{t|b|l|r|tl|tr|bl|br}:[value]` | Set border radius for all corners or specific corners |
+| border | `border:[color]/[opacity]` \| `border-{t\|b\|l\|r\|x\|y}:[color]/[opacity]` | Set border color for all sides or specific sides |
+| border-radius | `rounded:[value]` \| `rounded-{t\|b\|l\|r\|tl\|tr\|bl\|br}:[value]` | Set border radius for all corners or specific corners |
 | border-style | `border-style:[value]` | Set border style |
-| border-width | `border-w:[value]` | `border-{t|b|l|r|x|y}-w:[value]` | Set border width for all sides or specific sides |
+| border-width | `border-w:[value]` \| `border-{t\|b\|l\|r\|x\|y}-w:[value]` | Set border width for all sides or specific sides |
 | box-shadow | `shadow:[value]` | Add box shadow |
-| caret-color | `caret:[color]` | Set text input caret color |
+| caret-color | `caret:[color]/[opacity]` | Set text input caret color |
 | color-scheme | `color-scheme:[value]` | Set preferred color scheme |
 | contain | `contain:[value]` | Isolate element rendering for performance |
 | content-visibility | `content-visibility:[value]` | Optimize rendering by skipping off-screen content |
 | cursor | `cursor:[value]` | Set cursor style |
-| divide | `divide:[color]` | `divide-{x|y}:[color]` | `divide-{x|y}:reverse` | Add borders between child elements |
-| divide-reverse | `divide-{x|y}:reverse` | Reverse border side for flex-reverse |
+| divide | `divide:[color]/[opacity]` \| `divide-{x\|y}:[color]/[opacity]` \| `divide-{x\|y}:reverse` | Add borders between child elements |
+| divide-reverse | `divide-{x\|y}:reverse` | Reverse border side for flex-reverse |
 | divide-style | `divide-style:[value]` | Set divider style |
-| divide-width | `divide-w:[value]` | `divide-{x|y}-w:[value]` | Set divider width |
+| divide-width | `divide-w:[value]` \| `divide-{x\|y}-w:[value]` | Set divider width |
 | field-sizing | `field-sizing:[value]` | Control form field sizing |
-| fill | `fill:[color]` | Set SVG fill color |
+| fill | `fill:[color]/[opacity]` | Set SVG fill color |
 | filter-blur | `blur:[value]` | Apply blur filter |
 | filter-brightness | `brightness:[value]` | Adjust brightness |
 | filter-contrast | `contrast:[value]` | Adjust contrast |
@@ -141,9 +142,9 @@ This document provides a complete reference of all utility syntax patterns in Se
 | font-variant-numeric | `[variant-value]` | Control numeric font variants |
 | font-weight | `font:[weight]` | Set font weight |
 | forced-color-adjust | `forced-color:[value]` | Control forced colors mode behavior |
-| gradient-from | `from:[color]` | Set gradient start color |
-| gradient-to | `to:[color]` | Set gradient end color |
-| gradient-via | `via:[color]` | Set gradient middle color |
+| gradient-from | `from:[color]/[opacity]` | Set gradient start color |
+| gradient-to | `to:[color]/[opacity]` | Set gradient end color |
+| gradient-via | `via:[color]/[opacity]` | Set gradient middle color |
 | hyphens | `hyphens:[value]` | Control hyphenation |
 | letter-spacing | `tracking:[value]` | Set letter spacing |
 | line-clamp | `line-clamp:[value]` | Limit text to specific lines |
@@ -151,14 +152,14 @@ This document provides a complete reference of all utility syntax patterns in Se
 | list-style | `list:[value]` | Set list style |
 | mask | `mask:[value]` | Apply mask to element |
 | opacity | `opacity:[value]` | Set element opacity (0-100) |
-| outline | `outline:[color]` | Set outline color |
+| outline | `outline:[color]/[opacity]` | Set outline color |
 | outline-offset | `outline-offset:[value]` | Set outline offset (gap between outline and element) |
 | outline-style | `outline-style:[value]` | Set outline style |
-| outline-w | `outline-w:[value]` | Set outline width |
+| outline-w | `outline-w:[value]` | Set outline width (draws a solid outline unless outline-style is set) |
 | pointer-events | `pointer-events:[value]` | Control pointer events |
 | resize | `resize:[value]` | Control element resizing |
 | ring | `ring:[size]` | Add focus ring around element using box-shadow |
-| ring-color | `ring-color:[color]` | Set ring color |
+| ring-color | `ring-color:[color]/[opacity]` | Set ring color |
 | ring-offset | `ring-offset:[size]` | Add gap between ring and element |
 | scroll-behavior | `scroll-behavior:[value]` | Set scroll behavior |
 | scroll-margin | `scroll-m:[value]` | Set scroll margin for snap |
@@ -166,12 +167,15 @@ This document provides a complete reference of all utility syntax patterns in Se
 | scroll-snap-align | `snap-align:[value]` | Set scroll snap alignment |
 | scroll-snap-stop | `snap-stop:[value]` | Control scroll snap stop behavior |
 | scroll-snap-type | `snap-type:[value]` | Set scroll snap type |
+| space-between | `space-x:[value]` or `space-y:[value]` | Add space between direct children (margin on every child after the first), like Tailwind space-x/space-y |
 | state-prefixes | `hover:... focus:... active:...` | Apply styles on specific states |
-| stroke | `stroke:[color]` | Set SVG stroke color |
+| stroke | `stroke:[color]/[opacity]` | Set SVG stroke color |
 | stroke-width | `stroke-w:[value]` | Set SVG stroke width |
 | text-alignment | `text:[alignment]` | Set text alignment |
-| text-color | `text:[color]` | Set text color |
+| text-color | `text:[color]/[opacity]` | Set text color |
 | text-decoration | `[decoration-value]` | Set text decoration |
+| text-decoration-color | `decoration:[color]/[opacity]` | Set text decoration color |
+| text-decoration-thickness | `decoration-thickness:[value]` | Set text decoration thickness |
 | text-indent | `indent:[value]` | Set text indentation |
 | text-overflow | `[overflow-value]` | Handle text overflow |
 | text-shadow | `text-shadow:[value]` | Add text shadow |
@@ -302,6 +306,11 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `block` | `display: block;` |
 | `inline` | `display: inline;` |
 | `inline-block` | `display: inline-block;` |
+| `table` | `display: table;` |
+| `table-row` | `display: table-row;` |
+| `table-cell` | `display: table-cell;` |
+| `list-item` | `display: list-item;` |
+| `contents` | `display: contents;` |
 | `hidden` | `display: none;` |
 
 #### flex
@@ -353,10 +362,10 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `left` | `float: left;` |
 | `right` | `float: right;` |
 | `none` | `float: none;` |
-| `clear-left` | `clear: left;` |
-| `clear-right` | `clear: right;` |
-| `clear-both` | `clear: both;` |
-| `clear-none` | `clear: none;` |
+| `left` | `clear: left;` |
+| `right` | `clear: right;` |
+| `both` | `clear: both;` |
+| `none` | `clear: none;` |
 
 #### grid-auto-flow
 
@@ -590,49 +599,55 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Value | CSS Output |
 |-------|------------|
-| `undefined` | `gap: var(--s-{value});` |
-| `undefined` | `column-gap: var(--s-{value});` |
-| `undefined` | `row-gap: var(--s-{value});` |
+| `g` | `gap: var(--s-{value});` |
+| `g-x` | `column-gap: var(--s-{value});` |
+| `g-y` | `row-gap: var(--s-{value});` |
 
 #### height
 
 | Value | CSS Output |
 |-------|------------|
-| `undefined` | `height: var(--s-{value});` |
-| `undefined` | `min-height: var(--s-{value});` |
-| `undefined` | `max-height: var(--s-{value});` |
+| `h` | `height: var(--s-{value});` |
+| `min-h` | `min-height: var(--s-{value});` |
+| `max-h` | `max-height: var(--s-{value});` |
 
 #### margin
 
 | Value | CSS Output |
 |-------|------------|
-| `undefined` | `margin: var(--s-{value});` |
-| `undefined` | `margin-top: var(--s-{value});` |
-| `undefined` | `margin-right: var(--s-{value});` |
-| `undefined` | `margin-bottom: var(--s-{value});` |
-| `undefined` | `margin-left: var(--s-{value});` |
-| `undefined` | `margin-left: var(--s-{value}); margin-right: var(--s-{value});` |
-| `undefined` | `margin-top: var(--s-{value}); margin-bottom: var(--s-{value});` |
+| `m` | `margin: var(--s-{value});` |
+| `m-t` | `margin-top: var(--s-{value});` |
+| `m-r` | `margin-right: var(--s-{value});` |
+| `m-b` | `margin-bottom: var(--s-{value});` |
+| `m-l` | `margin-left: var(--s-{value});` |
+| `m-x` | `margin-left: var(--s-{value}); margin-right: var(--s-{value});` |
+| `m-y` | `margin-top: var(--s-{value}); margin-bottom: var(--s-{value});` |
 
 #### padding
 
 | Value | CSS Output |
 |-------|------------|
-| `undefined` | `padding: var(--s-{value});` |
-| `undefined` | `padding-top: var(--s-{value});` |
-| `undefined` | `padding-right: var(--s-{value});` |
-| `undefined` | `padding-bottom: var(--s-{value});` |
-| `undefined` | `padding-left: var(--s-{value});` |
-| `undefined` | `padding-left: var(--s-{value}); padding-right: var(--s-{value});` |
-| `undefined` | `padding-top: var(--s-{value}); padding-bottom: var(--s-{value});` |
+| `p` | `padding: var(--s-{value});` |
+| `p-t` | `padding-top: var(--s-{value});` |
+| `p-r` | `padding-right: var(--s-{value});` |
+| `p-b` | `padding-bottom: var(--s-{value});` |
+| `p-l` | `padding-left: var(--s-{value});` |
+| `p-x` | `padding-left: var(--s-{value}); padding-right: var(--s-{value});` |
+| `p-y` | `padding-top: var(--s-{value}); padding-bottom: var(--s-{value});` |
+
+#### size
+
+| Value | CSS Output |
+|-------|------------|
+| `size` | `width: var(--s-{value}); height: var(--s-{value});` |
 
 #### width
 
 | Value | CSS Output |
 |-------|------------|
-| `undefined` | `width: var(--s-{value});` |
-| `undefined` | `min-width: var(--s-{value});` |
-| `undefined` | `max-width: var(--s-{value});` |
+| `w` | `width: var(--s-{value});` |
+| `min-w` | `min-width: var(--s-{value});` |
+| `max-w` | `max-width: var(--s-{value});` |
 
 ### Visual Values
 
@@ -1251,20 +1266,20 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Value | CSS Output |
 |-------|------------|
-| `solid` | `outline-style: solid;` |
-| `dashed` | `outline-style: dashed;` |
-| `dotted` | `outline-style: dotted;` |
-| `double` | `outline-style: double;` |
-| `none` | `outline-style: none;` |
+| `solid` | `--ss-outline-style: solid; outline-style: solid;` |
+| `dashed` | `--ss-outline-style: dashed; outline-style: dashed;` |
+| `dotted` | `--ss-outline-style: dotted; outline-style: dotted;` |
+| `double` | `--ss-outline-style: double; outline-style: double;` |
+| `none` | `--ss-outline-style: none; outline-style: none;` |
 
 #### outline-w
 
 | Value | CSS Output |
 |-------|------------|
-| `none` | `outline-width: var(--s-none);` |
-| `thin` | `outline-width: var(--s-thin);` |
-| `regular` | `outline-width: var(--s-regular);` |
-| `thick` | `outline-width: var(--s-thick);` |
+| `none` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none);` |
+| `thin` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin);` |
+| `regular` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular);` |
+| `thick` | `outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick);` |
 
 #### pointer-events
 
@@ -1319,21 +1334,21 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Value | CSS Output |
 |-------|------------|
-| `scroll-m` | `scroll-margin: var(--s-medium);` |
-| `scroll-m-t` | `scroll-margin-top: var(--s-medium);` |
-| `scroll-m-r` | `scroll-margin-right: var(--s-medium);` |
-| `scroll-m-b` | `scroll-margin-bottom: var(--s-medium);` |
-| `scroll-m-l` | `scroll-margin-left: var(--s-medium);` |
+| `scroll-m` | `scroll-margin: var(--s-{value});` |
+| `scroll-m-t` | `scroll-margin-top: var(--s-{value});` |
+| `scroll-m-r` | `scroll-margin-right: var(--s-{value});` |
+| `scroll-m-b` | `scroll-margin-bottom: var(--s-{value});` |
+| `scroll-m-l` | `scroll-margin-left: var(--s-{value});` |
 
 #### scroll-padding
 
 | Value | CSS Output |
 |-------|------------|
-| `scroll-p` | `scroll-padding: var(--s-big);` |
-| `scroll-p-t` | `scroll-padding-top: var(--s-big);` |
-| `scroll-p-r` | `scroll-padding-right: var(--s-big);` |
-| `scroll-p-b` | `scroll-padding-bottom: var(--s-big);` |
-| `scroll-p-l` | `scroll-padding-left: var(--s-big);` |
+| `scroll-p` | `scroll-padding: var(--s-{value});` |
+| `scroll-p-t` | `scroll-padding-top: var(--s-{value});` |
+| `scroll-p-r` | `scroll-padding-right: var(--s-{value});` |
+| `scroll-p-b` | `scroll-padding-bottom: var(--s-{value});` |
+| `scroll-p-l` | `scroll-padding-left: var(--s-{value});` |
 
 #### scroll-snap-align
 
@@ -1361,6 +1376,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `both` | `scroll-snap-type: both mandatory;` |
 | `x-proximity` | `scroll-snap-type: x proximity;` |
 | `y-proximity` | `scroll-snap-type: y proximity;` |
+
+#### space-between
+
+| Value | CSS Output |
+|-------|------------|
+| `space-x` | `margin-left: var(--s-{value});` |
+| `space-y` | `margin-top: var(--s-{value});` |
 
 #### state-prefixes
 
@@ -1408,6 +1430,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `overline` | `text-decoration-line: overline;` |
 | `line-through` | `text-decoration-line: line-through;` |
 | `no-underline` | `text-decoration-line: none;` |
+
+#### text-decoration-thickness
+
+| Value | CSS Output |
+|-------|------------|
+| `auto` | `text-decoration-thickness: auto;` |
+| `from-font` | `text-decoration-thickness: from-font;` |
 
 #### text-indent
 

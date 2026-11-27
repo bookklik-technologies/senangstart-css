@@ -7915,23 +7915,23 @@
         },
         {
           "name": "outline-w:big",
-          "description": "Set outline width (big)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (big)"
         },
         {
           "name": "outline-w:giant",
-          "description": "Set outline width (giant)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (giant)"
         },
         {
           "name": "outline-w:large",
-          "description": "Set outline width (large)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (large)"
         },
         {
           "name": "outline-w:large-3x",
-          "description": "Set outline width (large-3x)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (large-3x)"
         },
         {
           "name": "outline-w:medium",
-          "description": "Set outline width (medium)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (medium)"
         },
         {
           "name": "outline-w:none",
@@ -7943,7 +7943,7 @@
         },
         {
           "name": "outline-w:small",
-          "description": "Set outline width (small)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (small)"
         },
         {
           "name": "outline-w:thick",
@@ -7955,23 +7955,23 @@
         },
         {
           "name": "outline-w:tiny",
-          "description": "Set outline width (tiny)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (tiny)"
         },
         {
           "name": "outline-w:tiny-2x",
-          "description": "Set outline width (tiny-2x)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (tiny-2x)"
         },
         {
           "name": "outline-w:vast",
-          "description": "Set outline width (vast)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (vast)"
         },
         {
           "name": "outline-w:vast-10x",
-          "description": "Set outline width (vast-10x)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (vast-10x)"
         },
         {
           "name": "outline-w:vast-2x",
-          "description": "Set outline width (vast-2x)"
+          "description": "Set outline width (draws a solid outline unless outline-style is set) (vast-2x)"
         },
         {
           "name": "outline:black",
@@ -9216,6 +9216,62 @@
         {
           "name": "snap-type:y-proximity",
           "description": "Vertical proximity"
+        },
+        {
+          "name": "space-x:big",
+          "description": "Horizontal space between children (big)"
+        },
+        {
+          "name": "space-x:giant",
+          "description": "Horizontal space between children (giant)"
+        },
+        {
+          "name": "space-x:large",
+          "description": "Horizontal space between children (large)"
+        },
+        {
+          "name": "space-x:medium",
+          "description": "Horizontal space between children (medium)"
+        },
+        {
+          "name": "space-x:none",
+          "description": "Horizontal space between children (none)"
+        },
+        {
+          "name": "space-x:small",
+          "description": "Horizontal space between children (small)"
+        },
+        {
+          "name": "space-x:tiny",
+          "description": "Horizontal space between children (tiny)"
+        },
+        {
+          "name": "space-y:big",
+          "description": "Vertical space between children (big)"
+        },
+        {
+          "name": "space-y:giant",
+          "description": "Vertical space between children (giant)"
+        },
+        {
+          "name": "space-y:large",
+          "description": "Vertical space between children (large)"
+        },
+        {
+          "name": "space-y:medium",
+          "description": "Vertical space between children (medium)"
+        },
+        {
+          "name": "space-y:none",
+          "description": "Vertical space between children (none)"
+        },
+        {
+          "name": "space-y:small",
+          "description": "Vertical space between children (small)"
+        },
+        {
+          "name": "space-y:tiny",
+          "description": "Vertical space between children (tiny)"
         },
         {
           "name": "stroke-w:0",

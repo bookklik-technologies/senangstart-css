@@ -18,27 +18,15 @@ visual="rotate:[degrees]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="rotate:45">Rotated 45 degrees</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Rotate Transform
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="rotate:45"</code> - Rotate elements by degrees</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:0">0°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:45">45°</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small rotate:90">90°</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="rotate:45"` — Rotate elements by degrees
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -48,14 +36,10 @@ visual="rotate:[degrees]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="rotate:[degrees]"
 ```

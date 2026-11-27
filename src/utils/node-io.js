@@ -141,7 +141,7 @@ export async function ensureDir(filePath) {
 }
 
 /**
- * Write a generated file, refusing to overwrite a pre-existing file that does
+ * Write a generated file unless its contents are already current. Refuse to overwrite a file that does
  * NOT carry the generated marker (i.e. a user-owned file).
  *
  * @param {string} filePath - Absolute output path
@@ -171,9 +171,11 @@ export async function writeGeneratedFile(filePath, content, options = {}) {
     };
   }
 
-  await ensureDir(filePath);
   const body = content.startsWith(marker) ? content : `${marker}\n${content}`;
-  await fsPromises.writeFile(filePath, body, 'utf-8');
+  if (existing !== body) {
+    await ensureDir(filePath);
+    await fsPromises.writeFile(filePath, body, 'utf-8');
+  }
   return { written: true, skipped: false, path: filePath };
 }
 

@@ -19,40 +19,32 @@ visual="scroll-p:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="scroll-p:big">Scroll padding</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Scroll Padding
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="scroll-p:big"</code> - Padding for scroll snap container</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-p:big</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="scroll-p:big"` — Snapped slides keep a gap from the track edge
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">scroll-p:big</div>
+<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p space="m:none" visual="text-size:mini text:neutral-600 dark:text:neutral-400">scroll-p:big — snapped slides start 48px in</p>
+  <div layout="flex overflow-x:auto" space="g:small p:small" visual="snap-type:x scroll-p:big bg:white dark:bg:neutral-800 rounded:small">
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:success text:white rounded:small">2</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:warning text:white rounded:small">3</div>
+    <div layout="shrink-0 flex center" space="w:[70%] h:[72px]" visual="snap-align:start bg:danger text:white rounded:small">4</div>
+  </div>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="scroll:[custom-value]">Custom</div>
+```
+visual="scroll-p:[value]"
 ```

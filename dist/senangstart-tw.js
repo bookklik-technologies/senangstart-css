@@ -1,4 +1,4 @@
-/* SenangStart CSS - Tailwind Converter v0.4.2 | MIT License */
+/* SenangStart CSS - Tailwind Converter v0.4.3 | MIT License */
 (() => {
   // src/converter/base.js
   var spacingScale = {
@@ -79,8 +79,9 @@
   var radiusScale = {
     none: "none",
     // 0px → none
+    xs: "[0.125rem]",
     sm: "small",
-    // 2px → small (closest to 4px)
+    // 4px → small
     "": "small",
     // 4px → small (Tailwind DEFAULT)
     md: "small",
@@ -93,9 +94,31 @@
     // 16px → big
     "3xl": "big",
     // 24px → big (closest to 16px)
+    "4xl": "[2rem]",
     full: "round"
     // 9999px → round
   };
+  var exactRadiusOverrides = { "": "tw-DEFAULT", xs: "tw-sm", sm: "tw-DEFAULT", "4xl": "[2rem]" };
+  var logicalCorners = {
+    s: ["start-start", "end-start"],
+    e: ["start-end", "end-end"],
+    ss: ["start-start"],
+    se: ["start-end"],
+    es: ["end-start"],
+    ee: ["end-end"]
+  };
+  function convertRadius(base, exact) {
+    const m = /^rounded(?:-(tl|tr|bl|br|t|b|l|r|ss|se|es|ee|s|e))?(?:-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full|\[.+\]))?$/.exec(base);
+    if (!m) return null;
+    const [, side, size = ""] = m;
+    if (size.startsWith("[") && (/^\[[a-z-]+:/i.test(size) || size.includes("\\") || /--[\w-]*_/.test(size))) return null;
+    const token = size.startsWith("[") ? size : exact ? exactRadiusOverrides[size] ?? `tw-${size}` : radiusScale[size];
+    if (logicalCorners[side]) {
+      const css = token.startsWith("[") ? token.slice(1, -1) : `var(--r-${token})`;
+      return { cat: "visual", val: logicalCorners[side].map((c) => `[border-${c}-radius:${css}]`).join(" ") };
+    }
+    return { cat: "visual", val: `${side ? `rounded-${side}` : "rounded"}:${token}` };
+  }
   var shadowScale = {
     none: "none",
     // none → none
@@ -539,12 +562,7 @@
       const val = specialSizeVals[rawVal] || getSpacing(rawVal, exact);
       return attachExtra({ cat: "space", val: prefix + "size:" + val });
     }
-    const roundedMatch = baseClass.match(/^rounded(?:-(.+))?$/);
-    if (roundedMatch) {
-      const size = roundedMatch[1] || "";
-      const scale = exact ? size === "" ? "tw-DEFAULT" : `tw-${size}` : radiusScale[size] || "medium";
-      return attachExtra({ cat: "visual", val: prefix + "rounded:" + scale });
-    }
+    if (baseClass === "rounded" || baseClass.startsWith("rounded-")) return convertRadius(baseClass, exact);
     const shadowMatch = baseClass.match(/^shadow(?:-(.+))?$/);
     if (shadowMatch) {
       const size = shadowMatch[1] || "";
@@ -1010,12 +1028,9 @@
 
   // src/converter/extra.js
   var NUM = /^\d+(\.\d+)?$/;
-  var exactMode = false;
-  var radiusToken = (size) => size.startsWith("[") ? size : exactMode ? `tw-${size === "DEFAULT" ? "base" : size}` : radiusScale[size === "DEFAULT" ? "" : size] || size;
   var FRACTIONS = { "1/2": "half", "2/4": "half", "1/3": "third", "2/3": "third-2x", "1/4": "quarter", "3/4": "quarter-3x" };
   var asArb = (v) => /^\[.+\]$/.test(v) ? v : null;
   function convertExtra(base, exact) {
-    exactMode = !!exact;
     if (/^\[(?:--)?[a-zA-Z][\w-]*:.+\]$/.test(base)) return { cat: "visual", val: base };
     let m;
     if (m = /^(-?)rotate(?:-([xyz]))?-(\d+|\[.+\])$/.exec(base)) {
@@ -1054,11 +1069,6 @@
     }
     if (m = /^(w|h|min-w|max-w|min-h|max-h|size|basis)-(full|min|max|fit|\d\/\d)$/.exec(base)) {
       return { cat: m[1] === "basis" ? "layout" : "space", val: `${m[1]}:${FRACTIONS[m[2]] || m[2]}` };
-    }
-    if (m = /^rounded-(t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee)(?:-(none|sm|md|lg|xl|2xl|3xl|full|\[.+\]))?$/.exec(base)) {
-      const side = { s: "l", e: "r", ss: "tl", se: "tr", es: "bl", ee: "br" }[m[1]] || m[1];
-      const size = m[2] === void 0 ? "DEFAULT" : m[2];
-      return { cat: "visual", val: `rounded-${side}:${radiusToken(size)}` };
     }
     if (m = /^(-?)translate-z-(\d+(?:\.\d+)?|px|\[.+\])$/.exec(base)) {
       const v = m[2].startsWith("[") ? m[2] : getSpacing(m[2], exact);
@@ -1132,7 +1142,6 @@
     flex: ["layout", "flex"],
     "grid-cols": ["layout", "grid-cols"],
     "grid-rows": ["layout", "grid-rows"],
-    rounded: ["visual", "rounded"],
     shadow: ["visual", "shadow"],
     opacity: ["visual", "opacity"],
     leading: ["visual", "leading"],

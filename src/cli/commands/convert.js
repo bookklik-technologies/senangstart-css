@@ -6,14 +6,26 @@
  */
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { glob } from 'tinyglobby';
+import { isUtf8 } from 'node:buffer';
 import { convertHTML, rewriteClassAttributes } from '../../converter/index.js';
 import { logger } from '../../utils/logger.js';
-import { splitPatterns } from '../lib/files.js';
+import { findFiles } from '../lib/files.js';
 
 export async function convert(inputs, opts = {}) {
   const options = { exact: !!opts.exact, prefix: opts.prefix || '', keepClass: !!opts.keepClass };
+  if (opts.check && (opts.write || opts.output || opts.string !== undefined)) {
+    logger.error('--check is read-only and accepts file inputs only; do not combine it with --write, --output, or --string.');
+    return 1;
+  }
+  if (opts.write && opts.output) {
+    logger.error('--write and --output cannot be used together.');
+    return 1;
+  }
   if (opts.string !== undefined) {
+    if (inputs.length || opts.write || opts.output) {
+      logger.error('--string cannot be combined with input files, --write, or --output.');
+      return 1;
+    }
     if (opts.string === true || opts.string === '') {
       logger.error('Error: --string requires an HTML string argument');
       return 1;
@@ -22,35 +34,55 @@ export async function convert(inputs, opts = {}) {
     return 0;
   }
   const cwd = resolve(opts.cwd || process.cwd());
-  const { include, literals } = inputs.length ? splitPatterns(inputs, cwd) : { include: [], literals: [] };
-  const files = new Set(literals);
-  if (include.length) {
-    const matches = await glob(include, { cwd, absolute: true, onlyFiles: true });
-    for (const match of matches) files.add(resolve(match));
-  }
-  if (files.size === 0) {
+  // Never fall back to the compiler's default content globs for a rewrite.
+  const files = inputs.length ? await findFiles(inputs, { cwd }) : [];
+  if (!files.length) {
     logger.error('Error: Input file required (pass file paths/globs, or --string <html>)');
     return 1;
   }
-  if (files.size > 1 && opts.output) {
+  if (files.length > 1 && opts.output) {
     logger.error('-o/--output only works with a single input file; use --write for many files.');
     return 1;
   }
+  if (files.length > 1 && !opts.write && !opts.check) {
+    logger.error('Multiple input files require --write.');
+    return 1;
+  }
+  const stdoutOnly = !opts.write && !opts.output && !opts.check;
+  let wouldChange = false;
+  let invalidInput = false;
   const unknownTotal = new Map();
-  for (const file of [...files].sort()) {
-    const src = readFileSync(file, 'utf8');
+  for (const file of files) {
+    const bytes = readFileSync(file);
+    if (bytes.includes(0) || !isUtf8(bytes)) {
+      logger.error(`${file}: not UTF-8 text; left untouched`);
+      invalidInput = true;
+      continue;
+    }
+    const src = bytes.toString('utf8');
     const { html, converted, unknown } = rewriteClassAttributes(src, options);
     for (const [k, n] of unknown) unknownTotal.set(k, (unknownTotal.get(k) || 0) + n);
-    if (opts.write) writeFileSync(file, html);
+    if (opts.check) {
+      if (src !== html) {
+        wouldChange = true;
+        process.stdout.write(`${file}\n`);
+      }
+      continue;
+    }
+    if (opts.write) {
+      if (src !== html) writeFileSync(file, html);
+    }
     else if (opts.output) writeFileSync(resolve(cwd, opts.output), html);
-    else if (files.size === 1) process.stdout.write(html);
-    logger.info(`${file}: ${converted} class attribute(s) converted${unknown.size ? `, ${unknown.size} unknown class(es) kept` : ''}`);
+    else if (files.length === 1) process.stdout.write(html);
+    if (!stdoutOnly) {
+      logger.info(`${file}: ${converted} class attribute(s) converted${unknown.size ? `, ${unknown.size} unknown class(es) kept` : ''}`);
+    }
   }
   if (unknownTotal.size) {
     const list = [...unknownTotal.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, n]) => `${k} (×${n})`).join(', ');
     logger.warn(`Unconverted Tailwind classes kept in class="": ${list}`);
   }
-  return 0;
+  return invalidInput || wouldChange ? 1 : 0;
 }
 
 export default { convert };

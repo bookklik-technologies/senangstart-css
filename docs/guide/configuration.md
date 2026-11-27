@@ -1,6 +1,8 @@
 # Configuration
 
-Customize SenangStart CSS with `senangstart.config.mjs` (ESM), `.js`, `.cjs` (CommonJS), or `.json`.
+Customize SenangStart CSS with `senangstart.config.mjs` (ESM), `.js`, `.cjs` (CommonJS), or `.json`. On Node with native TypeScript support, `.ts` and `.mts` are also auto-discovered; `.cts` must be selected explicitly.
+
+Discovery checks the project working directory in this order: `.js`, `.mjs`, `.cjs`, `.json`, then `.ts` and `.mts` when supported. If no config is found, the defaults apply. A missing explicit path or an invalid config is an error.
 
 ## Creating a Config File
 
@@ -76,6 +78,8 @@ Side outputs only overwrite files carrying the SenangStart generated-file marker
 | Option | Default | Description |
 |--------|---------|-------------|
 | `build.ignoreInvalid` | `false` | When `false` (default), the build **fails with exit code 1** if invalid tokens are found. Set `true` (or pass `--ignore-invalid`) to log warnings instead — useful during migration. |
+
+The top-level `ignoreInvalid` alias is also accepted. If both are set, `build.ignoreInvalid` takes precedence. The `$schema` field in JSON configs is editor metadata, not a runtime option.
 
 ## Preflight
 
@@ -194,7 +198,7 @@ export default {
 
 After configuring, use your custom scales:
 
-```html
+```html no-preview
 <div space="p:huge">Custom huge padding</div>
 <div visual="bg:brand text:accent">Custom colors</div>
 <div space="tab:p:big wide:p:huge">Custom breakpoint</div>

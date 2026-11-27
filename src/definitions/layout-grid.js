@@ -33,12 +33,12 @@ export const gridColumns = {
       description: 'Equal width columns with grid-cols:3',
       descriptionMs: 'Lajur lebar sama dengan grid-cols:3',
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: 'grid-cols:3'
     },
@@ -48,10 +48,10 @@ export const gridColumns = {
       description: 'Four equal columns layout',
       descriptionMs: 'Susun atur empat lajur sama',
       html: `<div layout="grid grid-cols:4" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: 'grid-cols:4'
     }
@@ -86,12 +86,12 @@ export const gridRows = {
       description: 'Define explicit row tracks in a grid',
       descriptionMs: 'Tentukan trek baris eksplisit dalam grid',
       html: `<div layout="grid grid-rows:3 grid-cols:2" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: 'grid-rows:3'
     }
@@ -126,11 +126,11 @@ export const gridColSpan = {
       description: 'Item spanning multiple columns',
       descriptionMs: 'Item merentangi berbilang lajur',
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="col-span:2 text:center" space="p:small" visual="bg:primary text:white rounded:small">col-span:2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
+  <span layout="col-span:2" space="p:small" visual="bg:primary text:white rounded:small text:center">col-span:2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
 </div>`,
       highlightValue: 'col-span:2'
     },
@@ -140,10 +140,10 @@ export const gridColSpan = {
       description: 'Item spanning all columns',
       descriptionMs: 'Item merentangi semua lajur',
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">3</span>
-  <span layout="col-span:full text:center" space="p:small" visual="bg:primary text:white rounded:small">col-span:full</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">3</span>
+  <span layout="col-span:full" space="p:small" visual="bg:primary text:white rounded:small text:center">col-span:full</span>
 </div>`,
       highlightValue: 'col-span:full'
     }
@@ -178,10 +178,10 @@ export const gridRowSpan = {
       descriptionMs: 'Item merentangi berbilang baris',
       html: `<div layout="grid grid-cols:3 grid-rows:2" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <span layout="row-span:2 flex center" space="p:small" visual="bg:primary text:white rounded:small">row-span:2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small text:center">4</span>
 </div>`,
       highlightValue: 'row-span:2'
     }
@@ -216,10 +216,10 @@ export const gridAutoFlow = {
       description: 'Items flow by row (default)',
       descriptionMs: 'Item mengalir mengikut baris (lalai)',
       html: `<div layout="grid grid-cols:3 grid-flow:row" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: 'grid-flow:row'
     },
@@ -229,10 +229,10 @@ export const gridAutoFlow = {
       description: 'Items flow by column',
       descriptionMs: 'Item mengalir mengikut lajur',
       html: `<div layout="grid grid-rows:2 grid-flow:col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
 </div>`,
       highlightValue: 'grid-flow:col'
     }
@@ -268,9 +268,9 @@ export const gridAutoSizing = {
       description: 'Automatically sized column tracks',
       descriptionMs: 'Trek lajur bersaiz automatik',
       html: `<div layout="grid grid-flow:col auto-cols:fr" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">Auto 3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">Auto 3</span>
 </div>`,
       highlightValue: 'auto-cols:fr'
     }

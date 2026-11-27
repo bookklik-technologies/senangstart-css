@@ -17,6 +17,8 @@
  */
 
 import { resolve } from 'path';
+import { createBuildWatch } from './build-watch.js';
+import { ConfigError } from '../node.js';
 import {
   PLUGIN_NAME,
   VIRTUAL_ID,
@@ -45,6 +47,10 @@ export function senangstart(options = {}) {
   /** @type {import('vite').ViteDevServer|null} */
   let server = null;
   let logger = null;
+  let outDirs = [];
+  let buildWatch = null;
+  let watchClosed = false;
+  const buildEntries = new Set();
 
   /** @type {import('../node.js').BuildResult|null} */
   let result = null;
@@ -52,6 +58,7 @@ export function senangstart(options = {}) {
   let dirty = true;
   let freshNext = true; // first build cache-busts (dev-server restarts reuse the process)
   let fileSet = new Set();
+  let configPath = null;
   let watchTargets = { dirs: [], files: [] };
   /** CSS module ids (directive files + the virtual module) that depend on our output. */
   const dependents = new Set();
@@ -68,13 +75,15 @@ export function senangstart(options = {}) {
     dirty = false;
     inflight = (async () => {
       try {
-        const r = await runBuild(toBuildOptions(options, {
+        const buildOptions = toBuildOptions(options, {
           cwd: cwd(),
           fresh,
           // Vite minifies CSS itself in build; never double-minify by default.
           minify: false
-        }));
+        });
+        const r = await (buildWatch ? buildWatch.build(buildOptions) : runBuild(buildOptions));
         result = r;
+        configPath = r.configPath;
         reported = false;
         fileSet = new Set(r.files);
         watchTargets = contentWatchTargets(r.config && r.config.content, cwd());
@@ -82,6 +91,15 @@ export function senangstart(options = {}) {
         return r;
       } catch (e) {
         dirty = true; // retry next time
+        if (e instanceof ConfigError) {
+          // Failed modules can still be in Node’s module cache. Keep watching
+          // their paths even when there has never been a successful build.
+          freshNext = true;
+          if (e.path) {
+            configPath = e.path;
+            server?.watcher.add(configPath);
+          }
+        }
         throw e;
       } finally {
         inflight = null;
@@ -93,7 +111,7 @@ export function senangstart(options = {}) {
   function syncDevWatcher() {
     if (!server || !result) return;
     const targets = [...result.files];
-    if (result.configPath) targets.push(result.configPath);
+    if (configPath) targets.push(configPath);
     // Vite already watches its root; add glob bases that live outside it.
     for (const { dir } of watchTargets.dirs) if (!isInside(root, dir)) targets.push(dir);
     if (targets.length) server.watcher.add(targets);
@@ -119,13 +137,24 @@ export function senangstart(options = {}) {
     for (const l of lines) ctx.warn(l);
   }
 
-  async function cssFor(ctx) {
-    const r = await generate();
-    report(ctx, r);
+  async function cssFor(ctx, id) {
+    if (isBuild && !watchClosed && ctx.meta.watchMode) {
+      buildWatch ??= createBuildWatch(cwd(), outDirs, message => logger.warn(`[senangstart] ${message}`));
+      buildEntries.add(id);
+      ctx.addWatchFile(buildWatch.signal);
+    }
+    let r;
+    try {
+      r = await generate();
+    } catch (error) {
+      if (isBuild && error instanceof ConfigError && error.path) ctx.addWatchFile(error.path);
+      throw error;
+    }
     if (isBuild) {
       for (const f of r.files) ctx.addWatchFile(f);
       if (r.configPath) ctx.addWatchFile(r.configPath);
     }
+    report(ctx, r);
     return r.css;
   }
 
@@ -194,7 +223,7 @@ export function senangstart(options = {}) {
 
   function onWatchEvent(event, path) {
     const file = resolve(path);
-    if (result && result.configPath && file === resolve(result.configPath)) {
+    if (configPath && file === resolve(configPath)) {
       schedule(true);
       return;
     }
@@ -214,6 +243,12 @@ export function senangstart(options = {}) {
       root = config.root;
       isBuild = config.command === 'build';
       logger = config.logger;
+      watchClosed = false;
+      if (isBuild) {
+        const output = config.build.rollupOptions?.output;
+        const outputs = Array.isArray(output) ? output : [output];
+        outDirs = [...new Set(outputs.map(o => o?.dir ? resolve(o.dir) : resolve(root, config.build.outDir)))];
+      }
     },
 
     configureServer(devServer) {
@@ -232,11 +267,26 @@ export function senangstart(options = {}) {
       }
     },
 
+    buildEnd(error) {
+      // If all CSS entries were removed, there is no consumer to invalidate.
+      if (!error && buildWatch) {
+        for (const id of buildEntries) if (!this.getModuleInfo(id)) buildEntries.delete(id);
+        if (!buildEntries.size) buildWatch.pause();
+      }
+    },
+
+    closeWatcher() {
+      watchClosed = true;
+      buildWatch?.close();
+      buildWatch = null;
+      buildEntries.clear();
+    },
+
     watchChange(id) {
       // `vite build --watch`
       if (!isBuild) return;
       const file = resolve(id);
-      if (result && result.configPath && file === resolve(result.configPath)) freshNext = true;
+      if (configPath && file === resolve(configPath)) freshNext = true;
     },
 
     resolveId(id) {
@@ -247,16 +297,19 @@ export function senangstart(options = {}) {
     async load(id) {
       if (id !== RESOLVED_VIRTUAL_ID && !id.startsWith(RESOLVED_VIRTUAL_ID + '?')) return null;
       dependents.add(RESOLVED_VIRTUAL_ID);
-      const css = await cssFor(this);
+      const css = await cssFor(this, id);
       return { code: css, map: null };
     },
 
     async transform(code, id) {
       if (id.startsWith(RESOLVED_VIRTUAL_ID)) return null;
       if (!CSS_LANG_RE.test(id) || SKIP_QUERY_RE.test(id)) return null;
-      if (!hasDirective(code)) return null;
+      if (!hasDirective(code)) {
+        buildEntries.delete(id);
+        return null;
+      }
       dependents.add(id.split('?')[0]);
-      const css = await cssFor(this);
+      const css = await cssFor(this, id);
       return { code: replaceDirectives(code, css), map: null };
     }
   };

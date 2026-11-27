@@ -14,26 +14,25 @@ export const PLUGIN_NAME = 'senangstart';
 export const VIRTUAL_ID = 'virtual:senangstart.css';
 
 /**
- * Matches the CSS directives the integrations replace with generated CSS:
- *   @senangstart;   @import "senangstart";   @import 'senangstart';
- * (also tolerates `@import url(senangstart);` and a missing trailing `;` at EOF)
+ * Consume comments and quoted strings before looking for actual CSS directives.
+ * This preserves examples in comments and literal content such as "@senangstart;".
+ * Supported directives: @senangstart; and @import "senangstart"; (including url()).
  */
-export const DIRECTIVE_RE = /@senangstart\s*(?:;|$)|@import\s+(?:url\(\s*)?(['"]?)senangstart\1\s*\)?\s*(?:;|$)/gm;
+const CSS_DIRECTIVE_PATTERN = /\/\*[\s\S]*?(?:\*\/|(?![\s\S]))|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|(@senangstart\s*(?:;|$)|@import\s+(?:url\(\s*)?(['"]?)senangstart\2\s*\)?\s*(?:;|$))/gm;
 
-/** Quick pre-check before running the (global) regex. */
 export function hasDirective(code) {
-  return typeof code === 'string' && code.includes('senangstart') && new RegExp(DIRECTIVE_RE.source, 'm').test(code);
+  if (typeof code !== 'string' || !code.includes('senangstart')) return false;
+  for (const match of code.matchAll(CSS_DIRECTIVE_PATTERN)) {
+    if (match[1]) return true;
+  }
+  return false;
 }
 
-/**
- * Replace the first directive with `css` and drop any further directives.
- * @param {string} code
- * @param {string} css
- * @returns {string}
- */
+/** Replace the first real directive with generated CSS and remove duplicates. */
 export function replaceDirectives(code, css) {
   let first = true;
-  return code.replace(new RegExp(DIRECTIVE_RE.source, 'gm'), () => {
+  return code.replace(CSS_DIRECTIVE_PATTERN, (match, directive) => {
+    if (!directive) return match;
     if (!first) return '';
     first = false;
     return css;

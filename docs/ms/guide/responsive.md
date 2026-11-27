@@ -61,8 +61,11 @@ Tambah prefiks breakpoint kepada mana-mana nilai space atau layout:
 ### Sembunyi pada Mudah Alih
 
 ```html
-<nav layout="hidden tab:flex">
-  <!-- Tersembunyi pada mudah alih, flex pada tablet+ -->
+<!-- Tersembunyi pada mudah alih, flex pada tablet+ -->
+<nav layout="hidden tab:flex" space="g:medium">
+  <a>Laman Utama</a>
+  <a>Harga</a>
+  <a>Dokumentasi</a>
 </nav>
 ```
 
@@ -85,7 +88,7 @@ Tambah prefiks breakpoint kepada mana-mana nilai space atau layout:
 ```html
 <div
   layout="flex col lap:row"
-  space="p:medium tab:p:big gap:medium tab:gap:big"
+  space="p:medium tab:p:big g:medium tab:g:big"
 >
   <!-- Sidebar -->
   <aside
@@ -122,7 +125,7 @@ export default {
 
 Guna breakpoint tersuai anda:
 
-```html
+```html no-preview
 <div space="p:big wide:p:giant">
   Padding extra besar pada skrin lebar
 </div>

@@ -18,44 +18,28 @@ visual="outline-offset:[value]"
 
 ## Contoh
 
-```html
-<button visual="outline:primary outline-offset:small">Offset outline</button>
+```html no-preview
+<button visual="outline-w:regular outline:primary outline-offset:small">Offset outline</button>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Offset Garis Luar
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="outline-offset:small"</code> - Offset mewujudkan ruang antara garis luar dan elemen</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="outline:primary outline-offset:none rounded:small">none</div>
-  <div space="p:medium" visual="outline:primary outline-offset:small rounded:small">small</div>
-  <div space="p:medium" visual="outline:primary outline-offset:medium rounded:small">medium</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="outline-offset:small"` — Offset mewujudkan ruang antara garis luar dan elemen
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="outline:primary outline-offset:none rounded:small">none</div>
-  <div space="p:medium" visual="outline:primary outline-offset:small rounded:small">small</div>
-  <div space="p:medium" visual="outline:primary outline-offset:medium rounded:small">medium</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:none rounded:small">none</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:small rounded:small">small</div>
+  <div space="p:medium" visual="outline:primary outline-w:regular outline-offset:medium rounded:small">medium</div>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="outline:[custom-value]">Custom</div>
+```
+visual="outline-offset:[value]"
 ```

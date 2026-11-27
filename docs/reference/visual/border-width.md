@@ -18,7 +18,7 @@ visual="border-w:[value]" | visual="border-{t|b|l|r|x|y}-w:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="border:gray-300 border-w:thin">Thin 1px border</div>
 <div visual="border:gray-300 border-w:regular">Standard 2px border</div>
 <div visual="border:gray-300 border-w:thick">Thick 3px border</div>
@@ -28,21 +28,9 @@ visual="border-w:[value]" | visual="border-{t|b|l|r|x|y}-w:[value]"
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Border Widths
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="border-w:regular"</code> - Different border width options</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:medium" visual="border:neutral-500 border-w:thin rounded:small bg:white dark:bg:neutral-800">thin</div>
-  <div space="p:medium" visual="border:neutral-500 border-w:regular rounded:small bg:white dark:bg:neutral-800">regular</div>
-  <div space="p:medium" visual="border:neutral-500 border-w:thick rounded:small bg:white dark:bg:neutral-800">thick</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="border-w:regular"` — Different border width options
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -52,14 +40,11 @@ visual="border-w:[value]" | visual="border-{t|b|l|r|x|y}-w:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="border:[custom-value]">Custom</div>
+```
+visual="border-w:[value]"
+visual="border-{t|b|l|r|x|y}-w:[value]"
 ```

@@ -13,7 +13,7 @@ Contoh komponen sedia guna dibina dengan SenangStart CSS.
 
 Semua contoh menggunakan CDN SenangStart untuk penggunaan tanpa konfigurasi:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -71,7 +71,7 @@ Semua contoh menggunakan CDN SenangStart untuk penggunaan tanpa konfigurasi:
   space="p:giant min-h:[80vh]"
   visual="bg:dark text:white"
 >
-  <h1 visual="text-size:vast font:bold text:center">
+  <h1 visual="text-size:mount font:bold text:center">
     Selamat Datang
   </h1>
   <p space="m-t:medium max-w:[600px]" visual="text:light text:center text-size:big">

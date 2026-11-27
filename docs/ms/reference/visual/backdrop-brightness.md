@@ -19,27 +19,15 @@ visual="backdrop-brightness:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="backdrop-brightness:dark">Darkened backdrop</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Kecerahan Latar Belakang
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="backdrop-brightness:dark"</code> - Redupkan atau cerahkan latar belakang di sebalik tindanan</p>
-<div layout="flex" space="g:medium p:medium" visual="bg-image:gradient-to-br from:orange-500 to:red-500 rounded:medium">
-  <div space="p:small" visual="backdrop-brightness:dim rounded:small text:white">dim (50%)</div>
-  <div space="p:small" visual="backdrop-brightness:normal rounded:small text:white">normal</div>
-  <div space="p:small" visual="backdrop-brightness:vivid rounded:small text:white">bright (150%)</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="backdrop-brightness:dark"` — Redupkan atau cerahkan latar belakang di sebalik tindanan
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg-image:gradient-to-br from:orange-500 to:red-500 rounded:medium">
@@ -49,14 +37,10 @@ visual="backdrop-brightness:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="backdrop:[custom-value]">Custom</div>
+```
+visual="backdrop-brightness:[value]"
 ```

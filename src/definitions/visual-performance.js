@@ -26,16 +26,25 @@ export const contentVisibility = {
   ],
   preview: [
     {
-      title: 'Content Visibility',
-      titleMs: 'Ketampakan Kandungan',
-      description: 'Performance optimization for off-screen content',
-      descriptionMs: 'Pengoptimuman prestasi untuk kandungan luar skrin',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">visible</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">hidden</div>
- </div>`,
-      highlightValue: 'content-visibility:auto'
+      title: "Content Visibility",
+      titleMs: "Keterlihatan Kandungan",
+      description: "Hidden content is skipped entirely; auto renders it when needed",
+      descriptionMs: "Kandungan tersembunyi dilangkau sepenuhnya; auto memaparkannya apabila perlu",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:visible bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:visible</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:auto bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:auto</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[128px] h:[64px] p:small" visual="content-visibility:hidden bg:primary text:white rounded:small">Rendered content</div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">content-visibility:hidden</figcaption>
+  </figure>
+</div>`,
+      highlightValue: "content-visibility:hidden"
     }
   ]
 };
@@ -67,16 +76,25 @@ export const contain = {
   ],
   preview: [
     {
-      title: 'Contain',
-      titleMs: 'Mengandung',
-      description: 'Isolate element from rest of page for performance',
-      descriptionMs: 'Pencil elemen dari halaman lain untuk prestasi',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">content</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">strict</div>
- </div>`,
-      highlightValue: 'contain:strict'
+      title: "Contain",
+      titleMs: "Pembendungan",
+      description: "Paint containment clips a child that is pushed outside the box",
+      descriptionMs: "Pembendungan cat memotong anak yang ditolak keluar dari kotak",
+      html: `<div layout="flex wrap" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[120px] h:[64px] p:small" visual="contain:none bg:white dark:bg:neutral-800 border-w:thin border:neutral-400 rounded:small">
+      <div space="w:[96px] p:tiny" visual="translate-x:[40px] bg:primary text:white text-size:mini rounded:small">Pushed outside</div>
+    </div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">contain:none</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="w:[120px] h:[64px] p:small" visual="contain:paint bg:white dark:bg:neutral-800 border-w:thin border:neutral-400 rounded:small">
+      <div space="w:[96px] p:tiny" visual="translate-x:[40px] bg:primary text:white text-size:mini rounded:small">Pushed outside</div>
+    </div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">contain:paint</figcaption>
+  </figure>
+</div>`,
+      highlightValue: "contain:paint"
     }
   ]
 };
@@ -106,15 +124,16 @@ export const writingMode = {
   ],
   preview: [
     {
-      title: 'Writing Mode',
-      titleMs: 'Mod Penulisan',
-      description: 'Control text direction and orientation',
-      descriptionMs: 'Kawal arah dan orientasi teks',
-      html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-   <div space="p:small" visual="bg:primary text:white rounded:small">horizontal-tb</div>
-   <div space="p:small" visual="bg:primary text:white rounded:small">vertical-rl</div>
- </div>`,
-      highlightValue: 'writing-mode:vertical-rl'
+      title: "Writing Mode",
+      titleMs: "Mod Penulisan",
+      description: "Lay text out horizontally or in vertical lines",
+      descriptionMs: "Susun teks secara mendatar atau dalam baris menegak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="writing-mode:horizontal-tb bg:primary text:white rounded:small">writing-mode:horizontal-tb</div>
+  <div space="p:small" visual="writing-mode:vertical-rl bg:primary text:white rounded:small">writing-mode:vertical-rl</div>
+  <div space="p:small" visual="writing-mode:vertical-lr bg:primary text:white rounded:small">writing-mode:vertical-lr</div>
+</div>`,
+      highlightValue: "writing-mode:vertical-rl"
     }
   ]
 };

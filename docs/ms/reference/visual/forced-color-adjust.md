@@ -16,34 +16,19 @@ visual="forced-color:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="forced-color:none">Preserve colors in high contrast</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
+### Pelarasan Warna Paksa
 
-### Penyesuaian Warna Paksa
-
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="forced-color:none"</code> - Kawal mod kontras tinggi</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="forced-color:none"` — Perbezaan kelihatan dalam mod warna paksa seperti tema kontras Windows
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small">auto</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">none</div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="forced-color:auto bg:primary text:white rounded:small">forced-color:auto</div>
+  <div space="p:small" visual="forced-color:none bg:primary text:white rounded:small">forced-color:none</div>
 </div>
 ```
-
-</details>
-
-</div>

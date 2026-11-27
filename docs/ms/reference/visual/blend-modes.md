@@ -20,34 +20,19 @@ visual="mix-blend:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="mix-blend:multiply">Multiply blend</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Mod Campuran
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="mix-blend:multiply"</code> - Campurkan elemen dengan kandungan di belakangnya</p>
-<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg:gradient-red-orange">
-  <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:multiply">multiply</div>
-  <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:screen">screen</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="mix-blend:multiply"` — Campurkan elemen dengan kandungan di belakangnya
 
 ```html
-<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg:gradient-red-orange">
+<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg-image:gradient-to-r from:red-500 to:orange-500">
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:multiply">multiply</div>
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:screen">screen</div>
 </div>
 ```
-
-</details>
-
-</div>

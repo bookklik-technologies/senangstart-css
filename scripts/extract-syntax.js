@@ -7,7 +7,7 @@
  */
 
 import { getAllDefinitions } from '../src/definitions/index.js';
-import { writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -36,7 +36,7 @@ function extractSyntax() {
   // Build markdown output
   let output = `# SenangStart CSS - Syntax Reference
 
-> Auto-generated on ${new Date().toISOString().split('T')[0]}
+> Generated from the utility definitions by \`npm run docs:syntax\`.
 > Total definitions: ${definitions.length}
 
 This document provides a complete reference of all utility syntax patterns in SenangStart CSS.
@@ -61,7 +61,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 `;
 
   for (const def of grouped.layout.sort((a, b) => a.name.localeCompare(b.name))) {
-    const syntax = def.syntax.replace(/"/g, '`').replace(/layout=/g, '');
+    const syntax = def.syntax.replace(/"/g, '`').replace(/layout=/g, '').replace(/\|/g, '\\|');
     output += `| ${def.name} | ${syntax} | ${def.description} |\n`;
   }
 
@@ -75,7 +75,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 `;
 
   for (const def of grouped.space.sort((a, b) => a.name.localeCompare(b.name))) {
-    const syntax = def.syntax.replace(/"/g, '`').replace(/space=/g, '');
+    const syntax = def.syntax.replace(/"/g, '`').replace(/space=/g, '').replace(/\|/g, '\\|');
     output += `| ${def.name} | ${syntax} | ${def.description} |\n`;
   }
 
@@ -89,7 +89,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 `;
 
   for (const def of grouped.visual.sort((a, b) => a.name.localeCompare(b.name))) {
-    const syntax = def.syntax.replace(/"/g, '`').replace(/visual=/g, '');
+    const syntax = def.syntax.replace(/"/g, '`').replace(/visual=/g, '').replace(/\|/g, '\\|');
     output += `| ${def.name} | ${syntax} | ${def.description} |\n`;
   }
 
@@ -111,42 +111,36 @@ This document provides a complete reference of all utility syntax patterns in Se
         
         for (const v of def.values) {
           const css = v.css.replace(/\|/g, '\\|');
-          output += `| \`${v.value}\` | \`${css}\` |\n`;
+          output += `| \`${v.property ?? v.value}\` | \`${css}\` |\n`;
         }
         output += '\n';
       }
     }
   }
 
-  return output;
+  return `${output.trimEnd()}\n`;
 }
 
-// Main execution
-console.log('\n📋 SenangStart CSS Syntax Extractor\n');
-
-try {
-  const markdown = extractSyntax();
-  const outputPath = join(__dirname, '..', 'docs', 'SYNTAX-REFERENCE.md');
-  
-  writeFileSync(outputPath, markdown);
-  console.log(`✅ Extracted syntax to: ${outputPath}`);
-  
-  // Also output a JSON version for programmatic access
-  const definitions = getAllDefinitions();
-  const jsonData = definitions.map(def => ({
-    name: def.name,
-    property: def.property,
-    syntax: def.syntax,
-    category: def.category,
-    values: (def.values || []).map(v => v.value),
-    supportsArbitrary: def.supportsArbitrary || false
-  }));
-  
-  const jsonPath = join(__dirname, '..', 'docs', 'syntax-reference.json');
-  writeFileSync(jsonPath, JSON.stringify(jsonData, null, 2));
-  console.log(`✅ Extracted JSON to: ${jsonPath}`);
-  
-} catch (error) {
-  console.error('❌ Error:', error.message);
-  process.exit(1);
+const jsonData = getAllDefinitions().map(def => ({
+  name: def.name,
+  property: def.property,
+  syntax: def.syntax,
+  category: def.category,
+  values: (def.values || []).map(v => v.property ?? v.value),
+  supportsArbitrary: def.supportsArbitrary || false
+}));
+const outputs = {
+  'SYNTAX-REFERENCE.md': extractSyntax(),
+  'syntax-reference.json': JSON.stringify(jsonData, null, 2)
+};
+for (const [name, generated] of Object.entries(outputs)) {
+  const path = join(__dirname, '..', 'docs', name);
+  if (process.argv.includes('--check')) {
+    if (!existsSync(path) || readFileSync(path, 'utf8').replace(/\r\n/g, '\n') !== generated) {
+      console.error(`docs/${name} is missing or out of date. Run npm run docs:syntax.`);
+      process.exitCode = 1;
+    }
+  } else {
+    writeFileSync(path, generated);
+  }
 }

@@ -6,7 +6,7 @@ Falsafah di sebalik pendekatan adjektif semula jadi SenangStart.
 
 Rangka kerja utiliti tradisional menggunakan skala nombor abstrak:
 
-```html
+```html no-preview
 <!-- Apa maksud nombor-nombor ini? -->
 <div class="p-4 m-8 gap-2 text-xl">
 ```
@@ -24,7 +24,9 @@ SenangStart menggunakan perkataan yang anda sudah faham:
 
 ```html
 <!-- Terus jelas -->
-<div space="p:medium m:big g:small" visual="text-size:big">
+<div layout="flex col" space="p:medium m:big g:small" visual="text-size:big bg:neutral-100 rounded:medium">
+  Padding sederhana, margin besar, jurang kecil — mudah difahami sekali pandang.
+</div>
 ```
 
 Tiada rujukan diperlukan. Anda *tahu* bahawa:
@@ -78,11 +80,15 @@ Dengan SenangStart, anda boleh bercakap secara semula jadi:
 Tiga atribusi memastikan kod anda teratur:
 
 ```html
+<!-- layout = struktur · space = saiz · visual = penampilan -->
 <div
-  layout="flex col center"   <!-- Struktur -->
-  space="p:medium g:small"   <!-- Saiz -->
-  visual="bg:white rounded:big"  <!-- Penampilan -->
+  layout="flex col center"
+  space="p:medium g:small"
+  visual="bg:white rounded:big shadow:medium"
 >
+  <strong>Kad yang teratur</strong>
+  <span visual="text:grey">Setiap tanggungjawab berada dalam atributnya sendiri.</span>
+</div>
 ```
 
 Sesiapa yang baca kod ini terus tahu:
@@ -98,6 +104,6 @@ Berhenti fikir dalam pixel. Mula terangkan niat.
 |-------------|----------|
 | "Saya perlukan 16px padding" | "Saya perlukan medium padding" |
 | "Tambah 8px gap" | "Tambah small gap" |
-| "Buat 32px margin" | "Bagi big margin" |
+| "Buat 48px margin" | "Bagi big margin" |
 
 **Kod anda menjadi swadokumentasi.**

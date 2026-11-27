@@ -43,7 +43,7 @@ import { generateCSSWithErrors, minifyCSS } from './compiler/generators/css.js';
 import { generateAIContext } from './compiler/generators/ai-context.js';
 import { getMemoryUsage } from './utils/common.js';
 import { readMultipleFilesWithTimeout, ensureDir, writeGeneratedFile } from './utils/node-io.js';
-import { loadConfig as loadConfigInternal, ConfigError } from './cli/lib/config-loader.js';
+import { loadConfig as loadConfigInternal, ConfigError, configCandidates, resolveConfigPath } from './cli/lib/config-loader.js';
 import { findFiles, DEFAULT_CONTENT, DEFAULT_IGNORE } from './cli/lib/files.js';
 import { normalizeDiagnostics } from './cli/lib/diagnostics.js';
 import { expandSafelist, emptyTokenSets } from './cli/lib/safelist.js';
@@ -118,6 +118,15 @@ function applyOverrides(config, options) {
   return config;
 }
 
+/** Paths this build owns or reserves as output, never treat them as inputs. */
+function getOutputPaths(options, config, cwd) {
+  if (options.output === false) return [];
+  const output = config?.output || {};
+  return [output.css, output.aiContext, output.typescript]
+    .filter(path => typeof path === 'string' && path.length > 0)
+    .map(path => resolve(cwd, path));
+}
+
 /**
  * Build CSS once.
  * @param {BuildOptions} [options]
@@ -138,7 +147,8 @@ export async function build(options = {}) {
   const ignoreInvalid = config.build?.ignoreInvalid === true;
 
   // 2. Source files
-  const files = await findFiles(config.content, { cwd });
+  const outputPaths = new Set(getOutputPaths(options, config, cwd));
+  const files = (await findFiles(config.content, { cwd })).filter(file => !outputPaths.has(file));
   const safelistSets = expandSafelist(config.safelist, {
     onInvalid: (msg) => warnings.push({ raw: '', attrType: undefined, code: 'safelist', message: msg, level: 'warning' })
   });
@@ -323,7 +333,16 @@ export async function watch(options = {}, onResult = () => {}) {
   let pending = null; // { event, path }
   let timer = null;
   let watchedContent = null;
-  let watchedConfig = null;
+  const explicitConfig = typeof options.config === 'string' && options.config.length > 0;
+  const inlineConfig = options.config !== null && typeof options.config === 'object';
+  const autoDiscover = !explicitConfig && !inlineConfig;
+  const candidateNames = autoDiscover ? configCandidates() : [];
+  const watchedConfigs = new Set(explicitConfig
+    ? [resolveConfigPath(options.config, cwd)]
+    : candidateNames.map(name => resolve(cwd, name)));
+  // Chokidar does not reliably pick up a missing literal; a glob watches its parent.
+  const configTargets = autoDiscover ? [`{${candidateNames.join(',')}}`] : [...watchedConfigs];
+  let watchedOutputs = new Set();
 
   const emit = (result, error, meta) => {
     try {
@@ -337,10 +356,10 @@ export async function watch(options = {}, onResult = () => {}) {
     building = true;
     try {
       const result = await build({ ...options, fresh: true });
-      await syncWatcher(result.config.content, result.configPath);
+      await syncWatcher(result.config);
       emit(result, undefined, meta);
     } catch (error) {
-      if (error.config) await syncWatcher(error.config.content, error.configPath);
+      if (error.config) await syncWatcher(error.config);
       emit(null, error, meta);
     } finally {
       building = false;
@@ -379,9 +398,11 @@ export async function watch(options = {}, onResult = () => {}) {
     return { paths, ignored };
   }
 
-  async function syncWatcher(content, configPath) {
-    const contentKey = JSON.stringify(content || []);
-    if (watcher && contentKey === watchedContent && configPath === watchedConfig) return;
+  async function syncWatcher(config) {
+    const content = config?.content?.length ? config.content : DEFAULT_CONTENT;
+    watchedOutputs = new Set(getOutputPaths(options, config, cwd));
+    const contentKey = JSON.stringify(content);
+    if (watcher && contentKey === watchedContent) return;
 
     if (watcher) {
       await watcher.close().catch(() => {});
@@ -390,11 +411,9 @@ export async function watch(options = {}, onResult = () => {}) {
     if (closed) return;
 
     const { paths, ignored } = toWatchPaths(content);
-    const targets = [...paths];
-    if (configPath) targets.push(configPath);
+    const targets = [...paths, ...configTargets];
 
     watchedContent = contentKey;
-    watchedConfig = configPath;
 
     watcher = chokidar.watch(targets, {
       cwd,
@@ -407,7 +426,8 @@ export async function watch(options = {}, onResult = () => {}) {
 
     const onEvent = (event) => (path) => {
       const abs = resolve(cwd, path);
-      const isConfig = configPath && abs === resolve(configPath);
+      const isConfig = watchedConfigs.has(abs);
+      if (!isConfig && watchedOutputs.has(abs)) return;
       schedule({ event: isConfig ? 'config' : event, path: abs });
     };
     watcher
@@ -422,19 +442,12 @@ export async function watch(options = {}, onResult = () => {}) {
   // can fix it without restarting.
   try {
     const result = await build({ ...options, fresh: true });
-    await syncWatcher(result.config.content, result.configPath);
+    await syncWatcher(result.config);
     emit(result, undefined, { event: 'initial' });
   } catch (error) {
     emit(null, error, { event: 'initial' });
-    const fallbackContent = error.config?.content || (Array.isArray(options.content) ? options.content : [...DEFAULT_CONTENT]);
-    let configPath = error.configPath || null;
-    try {
-      const { resolveConfigPath, discoverConfig } = await import('./cli/lib/config-loader.js');
-      configPath = typeof options.config === 'string' ? resolveConfigPath(options.config, cwd) : discoverConfig(cwd);
-    } catch {
-      // ignore
-    }
-    await syncWatcher(fallbackContent, configPath);
+    const fallbackConfig = error.config || { content: options.content };
+    await syncWatcher(fallbackConfig);
   }
 
   return {

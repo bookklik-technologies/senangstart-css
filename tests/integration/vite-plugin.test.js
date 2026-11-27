@@ -72,12 +72,137 @@ describe('vite plugin', () => {
     assert.ok(!css.includes('senangstart"'), 'directive removed');
   });
 
+  it('build: comments and quoted content cannot consume the real CSS directive', async () => {
+    const root = makeProject({
+      ...baseFiles('<div layout="grid">x</div>'),
+      'main.js': "import './src/app.css';",
+      'src/app.css': `/* @senangstart; */
+        .sample::after { content: "@senangstart;" }
+        @import url('senangstart');
+        @senangstart;`
+    });
+    dirs.push(root);
+    const css = await buildProject(root);
+    assert.equal((css.match(/display:grid/g) || []).length, 1);
+    assert.match(css, /content:["']@senangstart;["']/);
+  });
+
+  it('build: commented-out directives do not trigger a build', async () => {
+    const root = makeProject({
+      ...baseFiles('<div space="p:definitely-not-a-size">x</div>'),
+      'main.js': "import './src/app.css';",
+      'src/app.css': '/* @import "senangstart"; */ .sample { color: red }'
+    });
+    dirs.push(root);
+    const css = await buildProject(root);
+    assert.match(css, /\.sample\{color:red}/);
+  });
+
   it('build: an invalid token fails the build; ignoreInvalid downgrades it', async () => {
     const root = makeProject(baseFiles('<div space="p:definitely-not-a-size">x</div><p layout="flex"></p>'));
     dirs.push(root);
     await assert.rejects(() => buildProject(root), /invalid token|definitely-not-a-size/);
     const css = await buildProject(root, { ignoreInvalid: true });
     assert.ok(css.includes('display:flex'));
+  });
+
+  it('build --watch: watches scanned files even if an invalid token fails the first build', async () => {
+    const root = makeProject({
+      ...baseFiles(''),
+      'views/page.html': '<main space="p:definitely-not-a-size"></main>',
+      'senangstart.config.json': '{"content":["./views/**/*.html"],"preflight":false}'
+    });
+    dirs.push(root);
+    const watcher = await viteBuild({
+      root, configFile: false, logLevel: 'silent', plugins: [senangstart()],
+      build: { watch: {}, write: false }
+    });
+    try {
+      await new Promise((resolve, reject) => {
+        let fixed = false;
+        const timer = setTimeout(() => reject(new Error('no rebuild after correcting the scan-only file')), 4000);
+        watcher.on('event', event => {
+          if (event.code === 'ERROR') {
+            if (fixed || !/invalid token/.test(event.error.message)) {
+              clearTimeout(timer);
+              reject(event.error);
+            } else {
+              fixed = true;
+              setTimeout(() => writeFileSync(join(root, 'views/page.html'), '<main layout="grid"></main>'), 150);
+            }
+          } else if (event.code === 'BUNDLE_END') {
+            clearTimeout(timer);
+            event.result.close().then(() => fixed ? resolve() : reject(new Error('expected initial failure')), reject);
+          }
+        });
+      });
+    } finally {
+      await watcher.close();
+    }
+  });
+
+  it('dev: content rebuilds retain the most recently loaded ESM config', async () => {
+    const root = makeProject({
+      'index.html': '<main layout="block"></main>',
+      'senangstart.config.mjs': 'export default { preflight: false, safelist: ["flex"] };'
+    });
+    dirs.push(root);
+    const server = await createServer({
+      root, configFile: false, logLevel: 'silent', plugins: [senangstart()],
+      server: { middlewareMode: true, ws: false }, appType: 'custom',
+      optimizeDeps: { noDiscovery: true, include: [] }
+    });
+    try {
+      const css = async () => (await server.transformRequest('/__senangstart.css')).code;
+      const waitFor = async pattern => {
+        const deadline = Date.now() + 4000;
+        let code;
+        do {
+          code = await css();
+          if (pattern.test(code)) return code;
+          await new Promise(resolve => setTimeout(resolve, 25));
+        } while (Date.now() < deadline);
+        assert.match(code, pattern);
+      };
+      assert.match(await css(), /display: flex/);
+      writeFileSync(join(root, 'index.html'), '<main layout="inline-block"></main>');
+      // This builds once with the cached module before the config edit.
+      await waitFor(/display: inline-block/);
+      writeFileSync(join(root, 'senangstart.config.mjs'), 'export default { preflight: false, safelist: ["grid"] };');
+      await waitFor(/display: grid/);
+      writeFileSync(join(root, 'index.html'), '<main layout="inline-flex"></main>');
+      const final = await waitFor(/display: inline-flex/);
+      assert.match(final, /display: grid/);
+      assert.doesNotMatch(final, /display: flex;/);
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('dev: recovers without a restart when an initially throwing ESM config factory is fixed', async () => {
+    const root = makeProject({
+      'index.html': '<main layout="grid"></main>',
+      'senangstart.config.mjs': 'export default () => { throw Error("unfinished config"); };'
+    });
+    dirs.push(root);
+    const server = await createServer({
+      root,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [senangstart()],
+      server: { middlewareMode: true, ws: false },
+      appType: 'custom',
+      optimizeDeps: { noDiscovery: true, include: [] }
+    });
+    try {
+      await assert.rejects(() => server.transformRequest('/__senangstart.css'), /unfinished config/);
+      await assert.rejects(() => server.transformRequest('/__senangstart.css'), /unfinished config/);
+      writeFileSync(join(root, 'senangstart.config.mjs'), 'export default { content: ["./index.html"], preflight: false };');
+      const { code } = await server.transformRequest('/__senangstart.css');
+      assert.match(code, /display: grid/);
+    } finally {
+      await server.close();
+    }
   });
 
   it('dev: config edits rebuild a project that initially has no matching sources', async () => {

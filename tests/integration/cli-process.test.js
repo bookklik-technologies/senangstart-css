@@ -246,6 +246,66 @@ describe('CLI (child_process)', () => {
     assert.ok(!existsSync(join(dir, 'public')), 'importing must not build anything');
   });
 
+  it('convert prints only converted markup to stdout for a single file', () => {
+    write('input.html', '<div class="flex p-4 vendor-unknown">Hi</div>');
+    const r = run(['convert', 'input.html'], dir);
+    assert.equal(r.code, 0, r.stderr);
+    assert.match(r.stdout, /^<div[^>]+>Hi<\/div>$/);
+    assert.match(r.stdout, /layout="flex"/);
+    assert.match(r.stdout, /class="vendor-unknown"/);
+    assert.match(r.stderr, /Unconverted Tailwind classes/);
+  });
+
+  it('convert --check and --write honor negations, including explicit literal inputs', () => {
+    const src = '<div class="p-4">Hi</div>';
+    write('src/page.html', src);
+    write('src/legacy/keep.html', src);
+    write('node_modules/example/template.html', src);
+    const args = ['convert', '**/*.html', 'src/legacy/keep.html', '!src/legacy/**'];
+    const check = run([...args, '--check'], dir);
+    assert.equal(check.code, 1, check.stderr);
+    assert.equal(check.stdout.trim(), join(dir, 'src/page.html'));
+    assert.equal(readFileSync(join(dir, 'src/page.html'), 'utf8'), src);
+    assert.equal(run([...args, '--write'], dir).code, 0);
+    assert.match(readFileSync(join(dir, 'src/page.html'), 'utf8'), /space="p:medium"/);
+    assert.equal(readFileSync(join(dir, 'src/legacy/keep.html'), 'utf8'), src);
+    assert.equal(readFileSync(join(dir, 'node_modules/example/template.html'), 'utf8'), src);
+    const clean = run([...args, '--check'], dir);
+    assert.equal(clean.code, 0);
+    assert.equal(clean.stdout, '');
+  });
+
+  it('convert refuses non-text input without corrupting bytes, and --check cannot write', () => {
+    const bytes = Buffer.from([0xff, 0xfd, 0x00]);
+    write('binary.html', bytes);
+    const r = run(['convert', 'binary.html', '--write'], dir);
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /not UTF-8/);
+    assert.deepEqual(readFileSync(join(dir, 'binary.html')), bytes);
+    write('page.html', '<div class="flex"></div>');
+    assert.equal(run(['convert', 'page.html', '--check', '--write'], dir).code, 1);
+    assert.equal(readFileSync(join(dir, 'page.html'), 'utf8'), '<div class="flex"></div>');
+  });
+
+  it('convert rejects ambiguous output options without modifying inputs', () => {
+    const original = '<div class="flex">Hi</div>';
+    write('a.html', original);
+    write('b.html', original);
+    for (const [args, expected] of [
+      [['*.html'], /Multiple input files require --write/],
+      [['a.html', '--write', '--output', 'out.html'], /cannot be used together/],
+      [['a.html', '--string', original], /cannot be combined/]
+    ]) {
+      const r = run(['convert', ...args], dir);
+      assert.equal(r.code, 1);
+      assert.match(r.stderr, expected);
+      assert.equal(r.stdout, '');
+    }
+    assert.equal(readFileSync(join(dir, 'a.html'), 'utf8'), original);
+    assert.equal(readFileSync(join(dir, 'b.html'), 'utf8'), original);
+    assert.ok(!existsSync(join(dir, 'out.html')));
+  });
+
   it('--version prints the package version', () => {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'));
     const r = run(['--version'], dir);

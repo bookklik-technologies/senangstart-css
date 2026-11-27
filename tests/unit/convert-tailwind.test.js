@@ -10,6 +10,7 @@ import { convertClass, convertClasses, convertHTML, spacingScale } from '../help
 import { execSync } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
+import { tmpdir } from 'node:os';
 
 const SCRIPT_PATH = path.join(process.cwd(), 'scripts', 'convert-tailwind.js');
 
@@ -482,23 +483,18 @@ describe('convert-tailwind CLI', () => {
     }
   });
 
-  it('should handle file input/output', () => {
-    const inputFile = path.join(process.cwd(), 'tests', 'fixtures', 'test-input.html');
-    const outputFile = path.join(process.cwd(), 'tests', 'fixtures', 'test-output.html');
-
-    fs.mkdirSync(path.dirname(inputFile), { recursive: true });
-
-    const content = '<div class="p-4 flex"></div>';
-    fs.writeFileSync(inputFile, content);
+  it('should handle file input/output', (t) => {
+    const dir = fs.mkdtempSync(path.join(tmpdir(), 'sscss-convert-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const inputFile = path.join(dir, 'input.html');
+    const outputFile = path.join(dir, 'output.html');
+    fs.writeFileSync(inputFile, '<div class="p-4 flex"></div>');
 
     execSync(`node "${SCRIPT_PATH}" "${inputFile}" -o "${outputFile}"`);
 
     const result = fs.readFileSync(outputFile, 'utf-8');
     assert.match(result, /layout="flex"/);
     assert.match(result, /space="p:medium"/);
-
-    fs.unlinkSync(inputFile);
-    fs.unlinkSync(outputFile);
   });
 
   it('should fail on invalid file paths', () => {

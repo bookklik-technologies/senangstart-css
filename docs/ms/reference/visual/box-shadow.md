@@ -19,27 +19,15 @@ visual="shadow:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="shadow:medium">Card with shadow</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Bayang Kotak
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="shadow:medium"</code> - Tambah ketinggian dengan bayang dari halus hingga dramatik</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:white dark:bg:neutral-800 rounded:small shadow:small">small</div>
-  <div space="p:small" visual="bg:white dark:bg:neutral-800 rounded:small shadow:medium">medium</div>
-  <div space="p:small" visual="bg:white dark:bg:neutral-800 rounded:small shadow:big">big</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="shadow:medium"` — Tambah ketinggian dengan bayang dari halus hingga dramatik
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -48,10 +36,6 @@ visual="shadow:[value]"
   <div space="p:small" visual="bg:white dark:bg:neutral-800 rounded:small shadow:big">big</div>
 </div>
 ```
-
-</details>
-
-</div>
 
 ## Nota
 

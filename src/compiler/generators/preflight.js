@@ -42,7 +42,7 @@ function generateContainerCSS(config) {
  * @returns {string} - Preflight CSS string
  */
 export function generatePreflight(config) {
-  const css = `/* 
+  const css = `/*
  * SenangStart Preflight v1.0
  * An opinionated set of base styles for SenangStart CSS projects
  * Based on modern-normalize and Tailwind CSS Preflight

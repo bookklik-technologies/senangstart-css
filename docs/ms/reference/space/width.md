@@ -21,7 +21,7 @@ space="w:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div space="w:full">Full width</div>
 <div space="w:half">Half width</div>
 <div space="w:third">Third width</div>
@@ -32,21 +32,9 @@ space="w:[value]"
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Kawal Lebar
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="w:full"</code> - Tetapkan lebar tetap atau peratusan</p>
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="w:full p:small" visual="bg:primary text:white rounded:small">w:full</div>
-  <div space="w:quarter-3x p:small" visual="bg:primary text:white rounded:small">w:quarter-3x</div>
-  <div space="w:half p:small" visual="bg:primary text:white rounded:small">w:half</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="w:full"` — Tetapkan lebar tetap atau peratusan
 
 ```html
 <div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -55,26 +43,10 @@ space="w:[value]"
   <div space="w:half p:small" visual="bg:primary text:white rounded:small">w:half</div>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Saiz Berdasarkan Kandungan
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="w:max"</code> - Guna min, max, atau fit untuk saiz berdasarkan kandungan</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="w:min p:small m-b:small" visual="bg:primary text:white rounded:small">w:min shrinks to minimum</div>
-  <div space="w:max p:small m-b:small" visual="bg:pink-600 text:white rounded:small">w:max expands to fit all content without wrapping</div>
-  <div space="w:fit p:small" visual="bg:green-600 text:white rounded:small">w:fit adapts to available space while respecting content</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="w:max"` — Guna min, max, atau fit untuk saiz berdasarkan kandungan
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -83,26 +55,10 @@ space="w:[value]"
   <div space="w:fit p:small" visual="bg:green-600 text:white rounded:small">w:fit adapts to available space while respecting content</div>
 </div>
 ```
-
-</details>
-
-</div>
-
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
 
 ### Lebar Maksimum dengan Nilai Kandungan
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="max-w:min"</code> - Hadkan lebar maksimum menggunakan nilai kandungan</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="max-w:min p:small m-b:small" visual="bg:primary text:white rounded:small">max-w:min - Text will wrap to minimum width needed</div>
-  <div space="max-w:max p:small m-b:small" visual="bg:pink-600 text:white rounded:small">max-w:max - Expands to content</div>
-  <div space="max-w:[200px] p:small" visual="bg:green-600 text:white rounded:small">max-w:[200px] - Fixed max</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="max-w:min"` — Hadkan lebar maksimum menggunakan nilai kandungan
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -112,16 +68,12 @@ space="w:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div space="width:[custom-value]">Custom</div>
+```
+space="w:[value]"
 ```
 
 ## Nota

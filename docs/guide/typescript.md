@@ -1,10 +1,10 @@
 # TypeScript Integration
 
-SenangStart CSS generates TypeScript type definitions for JSX attribute validation.
+SenangStart CSS generates TypeScript type definitions for JSX attribute completions. For strict validation of literal token strings, use the `ss` helpers from `@bookklik/senangstart-css/typed`; see [Editor Support](/guide/editor-support#strict-validation-with-ss).
 
 ## Generated Types
 
-When you run `npx senangstart build` (or `npm run build`), a `types/senang.d.ts` file is generated automatically if configured:
+`npx senangstart build` writes a project-specific declaration file only when `output.typescript` is set:
 
 ```js
 // senangstart.config.js
@@ -19,7 +19,10 @@ The generated file provides JSX attribute type augmentation for:
 
 - **React** — `React.HTMLAttributes` interface extension
 - **Vue** — `HTMLAttributes` interface extension
-- **Svelte** — `svelteHTML.IntrinsicElements` declaration
+- **Svelte** — `svelteHTML.HTMLAttributes` declaration
+- **Solid, Preact, and Astro** — framework JSX attribute augmentation
+
+For default-theme completions without generating a file, use the [shipped framework-specific type entries](/guide/editor-support#framework-attribute-types).
 
 ### What Gets Typed
 
@@ -40,7 +43,7 @@ The generated file provides JSX attribute type augmentation for:
 </div>
 ```
 
-TypeScript will validate these attributes against the generated union types and provide autocomplete in supported editors.
+Supported editors offer completion for known tokens. Plain attributes accept arbitrary strings so you can use multiple tokens or dynamic values. The compiler remains the authoritative validation step.
 
 ### Vue
 
@@ -54,13 +57,11 @@ TypeScript will validate these attributes against the generated union types and 
 
 ### Configuring the Output Path
 
-By default, types are written to `./types/senang.d.ts`. Include this directory in your `tsconfig.json`:
+No declaration file is written by default. If you configured `./types/senang.d.ts` outside the paths already included by TypeScript, include the file along with your source paths:
 
 ```json
 {
-  "compilerOptions": {
-    "types": ["./types/senang.d.ts"]
-  }
+  "include": ["src", "types/senang.d.ts"]
 }
 ```
 
@@ -77,3 +78,19 @@ export default {
 ## Custom Theme Types
 
 When you customize your theme (colors, spacing, breakpoints), the generated types automatically reflect your custom values. Re-run `npx senangstart build` after any theme changes to update the type definitions.
+
+## Typed builds and extensions
+
+`compileSource(html)` and `compileMultiple(files)` use the default theme. Both also accept a partial config, including custom spacing, colors, and screens together; you do not need to call `mergeConfig` first. `SenangStartConfig` types the shipped `hex` and `oklch` palettes, presets, declarative utilities, variants, and plugin callbacks.
+
+```ts
+import { compileSource, type SenangStartConfig } from '@bookklik/senangstart-css';
+
+const config = {
+  presets: ['prose'],
+  theme: { palette: 'oklch', spacing: { roomy: '22px' } },
+  plugins: [({ addUtility }) => addUtility('glass', { attr: 'visual', css: 'opacity: .9;' })]
+} satisfies SenangStartConfig;
+
+const result = compileSource('<article space="p:roomy" visual="prose glass"></article>', config);
+```

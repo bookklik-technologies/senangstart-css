@@ -20,27 +20,16 @@ visual="ring:[size]"
 
 ## Examples
 
-```html
+```html no-preview
 <button visual="focus-visible:ring:small ring-color:primary">Focus me</button>
 <input visual="focus:ring:regular ring-color:blue-500">
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Focus Ring
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="focus-visible:ring:small"</code> - Ring appears on keyboard focus (try Tab key)</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <button space="p:small p-x:medium" visual="bg:primary text:white rounded:small focus-visible:ring:small ring-color:blue-300">Tab to me</button>
-  <button space="p:small p-x:medium" visual="bg:white dark:bg:neutral-800 border:neutral-300 border-w:thin rounded:small focus-visible:ring:small ring-color:primary">Or me</button>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="focus-visible:ring:small"` — Ring appears on keyboard focus (try Tab key)
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -49,14 +38,10 @@ visual="ring:[size]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="ring:[custom-value]">Custom</div>
+```
+visual="ring:[size]"
 ```

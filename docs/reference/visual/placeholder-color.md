@@ -27,7 +27,7 @@ export default {
 
 ## Examples
 
-```html
+```html no-preview
 <input type="text" placeholder="Enter your name">
 <input type="email" placeholder="you@example.com">
 <textarea placeholder="Your message..."></textarea>
@@ -35,33 +35,17 @@ export default {
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Placeholder Color
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm">Placeholder text color is automatically applied via Preflight</p>
-<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Enter your name" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <input type="email" placeholder="you@example.com" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <textarea placeholder="Your message..." space="p:small border:neutral-300 border-w:thin rounded:small"></textarea>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+Placeholder text color is automatically applied via Preflight
 
 ```html
 <div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Enter your name" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <input type="email" placeholder="you@example.com" space="p:small border:neutral-300 border-w:thin rounded:small">
-  <textarea placeholder="Your message..." space="p:small border:neutral-300 border-w:thin rounded:small"></textarea>
+  <input type="text" placeholder="Enter your name" space="p:small" visual="border:neutral-300 border-w:thin rounded:small">
+  <input type="email" placeholder="you@example.com" space="p:small" visual="border:neutral-300 border-w:thin rounded:small">
+  <textarea placeholder="Your message..." space="p:small" visual="border:neutral-300 border-w:thin rounded:small"></textarea>
 </div>
 ```
-
-</details>
-
-</div>
 
 ## Dark Mode Support
 

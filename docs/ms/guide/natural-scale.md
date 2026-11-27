@@ -12,9 +12,10 @@ Daripada nombor arbitrari, fikirkan **objek fizikal**:
 | `tiny` | 4px | 🪨 **Batu** — Sempadan, offset kecil |
 | `small` | 8px | 📦 **Kotak mancis** — Kumpulkan item berkaitan |
 | `medium` | 16px | 📱 **Telefon pintar** — Lalai standard |
-| `big` | 32px | 💻 **Komputer riba** — Pisahkan seksyen |
-| `giant` | 64px | 🚪 **Pintu** — Bahagian layout |
-| `vast` | 128px | 🏠 **Rumah** — Seksyen hero |
+| `large` | 32px | Jarak tambahan antara komponen |
+| `big` | 48px | 💻 **Komputer riba** — Pisahkan seksyen |
+| `giant` | 96px | 🚪 **Pintu** — Bahagian layout |
+| `vast` | 160px | 🏠 **Rumah** — Seksyen hero |
 
 ## Menggunakan Skala
 
@@ -54,7 +55,7 @@ Daripada nombor arbitrari, fikirkan **objek fizikal**:
 </div>
 ```
 
-**`big` (32px)** — Untuk memisahkan seksyen berbeza
+**`big` (48px)** — Untuk memisahkan seksyen berbeza
 - Antara header dan kandungan
 - Antara kumpulan borang
 - Antara blok UI utama
@@ -64,7 +65,7 @@ Daripada nombor arbitrari, fikirkan **objek fizikal**:
 <main>Kandungan dipisahkan dari header</main>
 ```
 
-**`giant` (64px)** — Untuk bahagian layout
+**`giant` (96px)** — Untuk bahagian layout
 - Antara seksyen halaman
 - Pemisahan struktur utama
 - Padding navigasi desktop
@@ -75,14 +76,14 @@ Daripada nombor arbitrari, fikirkan **objek fizikal**:
 </section>
 ```
 
-**`vast` (128px)** — Untuk seksyen hero dan jarak besar
+**`vast` (160px)** — Untuk seksyen hero dan jarak besar
 - Padding seksyen hero
 - Jarak hiasan besar
 - Seksyen full-bleed
 
 ```html
-<section space="p:vast" visual="bg:dark">
-  <h1>Selamat Datang ke Aplikasi</h1>
+<section space="p:vast" visual="bg:dark text:white rounded:medium">
+  <h1 space="m:none">Selamat Datang ke Aplikasi</h1>
 </section>
 ```
 
@@ -117,7 +118,9 @@ export default {
 
 Guna skala tersuai anda:
 
-```html
+```html no-preview
 <section space="p:huge">Padding huge</section>
 <div space="m-b:massive">Margin massive</div>
 ```
+
+Lihat [rujukan skala penuh](/ms/reference/spacing) untuk semua nilai lalai.

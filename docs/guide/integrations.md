@@ -2,7 +2,7 @@
 
 ::: v-pre
 
-SenangStart generates CSS by [scanning your content files](/guide/content-scanning) for `layout`, `space` and `visual` attributes. Pick the integration that matches your toolchain — they all share the same config file (`senangstart.config.{js,mjs,cjs,json,ts}`) and the same engine.
+SenangStart generates CSS by [scanning your content files](/guide/content-scanning) for `layout`, `space` and `visual` attributes. Pick the integration that matches your toolchain — the build-time tools share the same config file (`senangstart.config.{js,mjs,cjs,json}`, also `.ts`/`.mts` with native Node TypeScript support) and the same engine. The browser JIT reads [inline JSON configuration](/guide/cdn), not a file on disk.
 
 | Toolchain | Use | Entry point |
 |-----------|-----|-------------|
@@ -45,7 +45,7 @@ import 'virtual:senangstart.css';
 .my-own-styles { /* … */ }
 ```
 
-The directive line is replaced with the generated CSS; everything else in the file stays. Only the first directive in a file is expanded.
+The directive line is replaced with the generated CSS; everything else in the file stays. Only the first directive in a file is expanded. Comments and quoted CSS strings are not directives. Put any other top-level CSS `@import` rules before the SenangStart directive; the generated CSS contains rules that would make later imports invalid.
 
 For TypeScript, declare the virtual module once (e.g. in `src/vite-env.d.ts`):
 
@@ -58,11 +58,13 @@ declare module 'virtual:senangstart.css';
 | | `vite` (dev) | `vite build` |
 |---|---|---|
 | Generation | in memory, on demand | once per build |
-| Content / config changes | HMR CSS update — no full page reload | `vite build --watch` re-runs when a scanned file or the config changes |
+| Content / config changes | HMR CSS update — no full page reload | `vite build --watch` rebuilds on config edits and matching template additions, edits and removals |
 | Minification | none | Vite's CSS minifier (`build.cssMinify`) |
 | Invalid tokens | logged as warnings | **fail the build** (unless `ignoreInvalid: true`) |
 
-Edits to files matched by `content` (and files newly created inside a content glob) regenerate the CSS and push an HMR update for the virtual module and for every CSS file containing the directive. Editing the config file reloads it (cache-busted) before regenerating.
+In dev, edits to files matched by `content` (and files newly created inside a content glob) regenerate the CSS and push an HMR update for the virtual module and for every CSS file containing the directive. Editing the config file reloads it before regenerating, including when the config failed to load at startup.
+
+In production watch mode, Rollup watches known files for edits. The plugin also checks the names matched by `content` roughly once per second (less often for large trees), so the first matching template can be discovered even when its directory does not exist at startup. Negated globs and Vite's output directories are excluded. Use a dedicated `build.outDir` rather than writing into the content root itself. If you set Rollup’s `build.watch.include` or `exclude`, allow the `senangstart-watch-*/membership` dependency under the system temporary directory as well as your source files.
 
 ### Options
 
@@ -78,9 +80,9 @@ senangstart({
 })
 ```
 
-The plugin never writes files (`output.css`, `output.aiContext` and `output.typescript` are ignored); use the CLI for side outputs.
+The plugin does not write CSS or side outputs itself (`output.css`, `output.aiContext` and `output.typescript` are ignored); use the CLI for side outputs. Production watch mode uses one temporary dependency file, removed when the watcher closes.
 
-A runnable example lives in [`examples/vite-vanilla`](https://github.com/bookklik-technologies/senangstart-css/tree/main/examples/vite-vanilla).
+A runnable example lives in [`examples/vite-vanilla`](https://github.com/bookklik-technologies/senangstart-css/tree/master/examples/vite-vanilla).
 
 ## Laravel + Vite
 
@@ -132,7 +134,7 @@ With `refresh: true`, Blade edits trigger a page refresh; SenangStart marks its 
 
 Blade interpolation is understood — `visual="rounded:medium {{ $active ? 'bg:primary' : 'bg:white' }}"` yields all three tokens. Fully dynamic values (`visual="{{ $classes }}"`) can't be seen; list those tokens in `safelist` or a `{{-- senang: visual="bg:danger" --}}` hint. See [Content Scanning](/guide/content-scanning).
 
-Full layout: [`examples/laravel-vite`](https://github.com/bookklik-technologies/senangstart-css/tree/main/examples/laravel-vite).
+Full layout: [`examples/laravel-vite`](https://github.com/bookklik-technologies/senangstart-css/tree/master/examples/laravel-vite).
 
 ## PostCSS
 
@@ -162,21 +164,21 @@ export default {
 Options: `config`, `cwd` (default `process.cwd()`), `content`, `safelist`, `preflight`, `minify`, `ignoreInvalid` — same meaning as for Vite — plus `fresh` (default `true`: reload the config on every run, including CommonJS `.cjs` / `.js` configs; set `false` to reuse the cached config). Imported helper modules are not recursively refreshed.
 
 ::: tip Using Vite?
-Prefer the Vite plugin: it gives HMR CSS updates and dev-only warnings. If you already use the PostCSS plugin inside Vite, it works too (Vite reads the dependency messages).
+Prefer the Vite plugin: it gives HMR CSS updates and dev-only warnings. If you run the PostCSS plugin inside Vite, use `@senangstart;` rather than `@import "senangstart";` so Vite’s import resolver does not try to resolve it as a file. Vite reads the dependency messages.
 :::
 
 ## Programmatic API
 
-For custom build scripts, other bundlers, or server-side rendering:
+Use `@bookklik/senangstart-css/node` for filesystem-oriented builds and watch mode. To compile strings already in memory, use `compileSource` or `compileMultiple` from the root package instead.
 
 ```js
-import { build, watch, loadConfig, defineConfig } from '@bookklik/senangstart-css/node';
+import { build, watch } from '@bookklik/senangstart-css/node';
 
 const result = await build({
   cwd: process.cwd(),
   config: 'senangstart.config.mjs', // path or config object; omit to auto-discover
   content: ['./src/**/*.html'],     // optional override
-  output: false,                    // false = return CSS only; string = write to this path
+  output: false,                    // suppress CSS and side-output writes
   minify: true,
   safelist: ['flex'],
   ignoreInvalid: false
@@ -187,23 +189,25 @@ result.ok;       // errors.length === 0
 result.errors;   // [{ raw, attrType, code, message, suggestion?, file?, line?, level }]
 result.warnings;
 result.files;    // absolute paths that were scanned — use them as watch dependencies
+result.configPath; // config path, or null when defaults or an inline config are used
 
 const watcher = await watch({ cwd: process.cwd(), output: 'public/app.css' }, (res, err, meta) => {
   if (err) console.error(err.message);
   else console.log(`${meta.event}: ${res.tokenCount} tokens in ${res.durationMs}ms`);
 });
+// await watcher.rebuild(); // request a manual rebuild when needed
 await watcher.close();
 ```
 
-`build()` throws `ConfigError` for a missing/invalid config and `BuildError` (with `.code`, e.g. `NO_SOURCES`) for unrecoverable failures; invalid tokens are reported in `result.errors`, not thrown. Types ship with the package (`@bookklik/senangstart-css/node`).
+`build()` throws `ConfigError` for a missing explicitly requested config or an invalid config and `BuildError` (with `.code`, e.g. `NO_SOURCES`) for unrecoverable failures; invalid tokens are reported in `result.errors`, not thrown. Types ship with the package (`@bookklik/senangstart-css/node`).
 
-`NO_SOURCES` errors include the resolved `config` and `configPath`, allowing integrations to retain watch dependencies before any markup exists. `watch()` also keeps these patterns after a failed empty build. Diagnostic file and line numbers come from the extractor's first matching attribute/token location, not from mentions in comments, text, or another attribute.
+`NO_SOURCES` is thrown only when no files match and no safelist tokens expand. These errors include the resolved `config` and `configPath`, allowing integrations to retain watch dependencies before any markup exists. `watch()` also keeps these patterns after a failed empty build. Diagnostic file and line numbers come from the extractor's first matching attribute/token location, not from mentions in comments, text, or another attribute.
 
 ## CDN
 
 No bundler at all? The JIT runtime scans the live DOM in the browser:
 
-```html
+```html no-preview
 <script src="https://unpkg.com/@bookklik/senangstart-css/dist/senangstart-css.min.js"></script>
 ```
 

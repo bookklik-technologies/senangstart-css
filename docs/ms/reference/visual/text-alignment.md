@@ -18,27 +18,15 @@ visual="text:[alignment]"
 
 ## Contoh
 
-```html
+```html no-preview
 <p visual="text:center">Centered text</p>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Penjajaran Teks
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="text:center"</code> - Jajarkan teks dalam bekas</p>
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div visual="text:left bg:primary text:white rounded:small" space="p:small">left</div>
-  <div visual="text:center bg:primary text:white rounded:small" space="p:small">center</div>
-  <div visual="text:right bg:primary text:white rounded:small" space="p:small">right</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="text:center"` — Jajarkan teks dalam bekas
 
 ```html
 <div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -47,7 +35,3 @@ visual="text:[alignment]"
   <div visual="text:right bg:primary text:white rounded:small" space="p:small">right</div>
 </div>
 ```
-
-</details>
-
-</div>

@@ -6,7 +6,7 @@ The fastest way to use SenangStart CSS — no build step required.
 
 Add a single script tag to your HTML:
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -40,7 +40,7 @@ The CDN JIT (Just-In-Time) runtime:
 
 Override default theme values with inline config:
 
-```html
+```html no-preview
 <script type="senangstart/config">
 {
   "theme": {
@@ -59,7 +59,7 @@ Override default theme values with inline config:
 
 Now you can use your custom values:
 
-```html
+```html no-preview
 <div visual="bg:brand text:accent">Custom colors!</div>
 <div space="p:huge">Huge padding!</div>
 ```
@@ -72,7 +72,7 @@ For local development without a CDN, install the package and point to the bundle
 npm i @bookklik/senangstart-css
 ```
 
-```html
+```html no-preview
 <script src="./node_modules/@bookklik/senangstart-css/dist/senangstart-css.min.js"></script>
 ```
 
@@ -106,7 +106,7 @@ For production applications, consider the [CLI build](/guide/cli) for:
 - **Shadow DOM.** Open and declarative shadow roots are scanned and share the
   same stylesheet; roots attached later (custom elements upgrading, including
   closed roots) are picked up automatically.
-- **~34 KB gzipped.** The CDN bundle contains only the engine-relevant parts of
+- **40 KB gzip budget.** CI checks the minified JIT bundle size. The bundle contains only the engine-relevant parts of
   the utility definitions.
 
 ### Runtime API

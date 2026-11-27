@@ -22,7 +22,7 @@ Create a configuration file:
 senangstart init
 ```
 
-This creates `senangstart.config.mjs` in your project root, or `senangstart.config.js` when your project's `package.json` declares `"type": "module"`. Use `--js` to explicitly request the `.js` filename.
+Use `-f` / `--force` to replace an existing config. This creates `senangstart.config.mjs` in your project root, or `senangstart.config.js` when your project's `package.json` declares `"type": "module"`. Use `--js` to explicitly request the `.js` filename.
 
 ### `senangstart build`
 
@@ -37,8 +37,11 @@ senangstart build
 | Option | Description |
 |--------|-------------|
 | `--minify` | Minify the output CSS |
-| `--config <path>` | Path to config file |
+| `-c, --config <path>` | Path to config file |
 | `-o, --output <path>` | Override the output CSS file path |
+| `--cwd <dir>` | Set the project root |
+| `--content <glob...>` | Override configured content globs |
+| `--safelist <token...>` | Append tokens to always generate |
 | `--no-preflight` | Exclude Preflight base styles |
 | `--ignore-invalid` | Warn instead of failing on invalid tokens |
 
@@ -57,13 +60,11 @@ senangstart build -o ./dist/styles.css
 
 By default, the build **fails with exit code 1** when invalid tokens are found (e.g. unknown utilities or malformed values). Each invalid token is listed with its attribute type:
 
-```bash
-$ senangstart build
-✖ 1 error(s) found in source:
-  • invalid_layout_token (rule_generation): No rule generated
-...
-✖ Build failed: 1 invalid token(s). Fix the errors above or pass --ignore-invalid.
+```text
+pages/bad.html:3 totally_bogus (layout) → No rule generated
 ```
+
+The build may still write CSS for valid tokens before exiting with code 1. With `--json`, diagnostics are included in the JSON on stdout.
 
 To keep building despite errors (useful during migration), either pass the flag:
 
@@ -94,7 +95,15 @@ senangstart dev
 
 This watches your source files and rebuilds automatically on changes.
 
-Config edits are reloaded for both ESM and CommonJS files. If no source files match yet, the watcher keeps the configured content patterns and rebuilds when the first matching file is added.
+Config edits are reloaded for both ESM and CommonJS files; watch mode also detects a new auto-discovered config file. If no source files match and no safelist tokens expand, the watcher reports `NO_SOURCES`, leaves the last stylesheet in place if one exists, and rebuilds when a matching file appears.
+
+`dev` accepts `--cwd`, `-c/--config`, `-o/--output`, `--content`, `--no-preflight`, and `--ignore-invalid`. Global flags `-q/--quiet`, `--verbose`, and `--no-color` control logging; `--json` is for `build` only.
+
+### `senangstart convert`
+
+Preview a migration without writing: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. It lists files that would change. Exit 0 means no changes; exit 1 means pending changes or an input error. Unknown classes alone are not a failure. Use the same patterns with `--write` after reviewing the selection.
+
+Convert Tailwind markup with the installed CLI; no repository checkout is necessary. See the [migration guide](/guide/migration#automated-conversion) for inputs, output modes, and options.
 
 ## Output Files
 
@@ -121,7 +130,7 @@ npx senangstart init
 
 ### 2. Add HTML
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -168,7 +177,7 @@ Add these scripts to your `package.json`:
 
 ### Vite / React / Vue
 
-Add to your build process:
+Prefer the [native Vite plugin](/guide/integrations#vite). If you deliberately want a separate CLI watcher, install `concurrently` as a dev dependency and add these scripts:
 
 ```json
 {
@@ -210,6 +219,6 @@ Add to your build pipeline:
 | Setup | Zero config | Requires npm |
 | Build Step | None | Required |
 | Performance | Runtime overhead | Pre-compiled |
-| File Size | ~333KB JS (60KB gzipped) | Only CSS used |
+| File Size | Minified JavaScript runtime | Only CSS used |
 | Use Case | Prototyping | Production |
 | Dynamic Content | ✅ Automatic | Requires rebuild |

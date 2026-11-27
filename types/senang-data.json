@@ -3442,7 +3442,7 @@
         {
           "name": "outline-w",
           "group": "outline-w",
-          "description": "Set outline width",
+          "description": "Set outline width (draws a solid outline unless outline-style is set)",
           "syntax": "visual=\"outline-w:[value]\"",
           "color": false,
           "arbitrary": true,
@@ -3923,6 +3923,40 @@
             "x-proximity",
             "y",
             "y-proximity"
+          ]
+        },
+        {
+          "name": "space-x",
+          "group": "space-between",
+          "description": "Add space between direct children (margin on every child after the first), like Tailwind space-x/space-y",
+          "syntax": "visual=\"space-x:[value]\" or visual=\"space-y:[value]\"",
+          "color": false,
+          "arbitrary": true,
+          "values": [
+            "big",
+            "giant",
+            "large",
+            "medium",
+            "none",
+            "small",
+            "tiny"
+          ]
+        },
+        {
+          "name": "space-y",
+          "group": "space-between",
+          "description": "Add space between direct children (margin on every child after the first), like Tailwind space-x/space-y",
+          "syntax": "visual=\"space-x:[value]\" or visual=\"space-y:[value]\"",
+          "color": false,
+          "arbitrary": true,
+          "values": [
+            "big",
+            "giant",
+            "large",
+            "medium",
+            "none",
+            "small",
+            "tiny"
           ]
         },
         {

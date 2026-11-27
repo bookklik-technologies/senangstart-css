@@ -73,7 +73,7 @@ SenangStart supports Tailwind CSS default breakpoints using the `tw-` prefix.
 ### Responsive Typography
 
 ```html
-<h1 visual="text-size:big tab:text-size:giant lap:text-size:vast">
+<h1 visual="text-size:big tab:text-size:giant lap:text-size:mount">
   Responsive heading
 </h1>
 ```
@@ -81,11 +81,13 @@ SenangStart supports Tailwind CSS default breakpoints using the `tw-` prefix.
 ### Print Styles
 
 ```html
-<div space="hidden print:block p:medium bg:white">
+<p layout="print:hidden" visual="text:grey">Visible on screen, removed from the printout</p>
+
+<div layout="hidden print:block" space="p:medium" visual="bg:white">
   Printed only content
 </div>
 
-<button visual="hidden print:inline border:w-thin border:dark">
+<button layout="print:hidden" space="p-x:medium p-y:small" visual="border-w:thin border:dark rounded:small">
   Print this page
 </button>
 ```
@@ -128,7 +130,7 @@ export default {
 
 Use custom breakpoints:
 
-```html
+```html no-preview
 <div space="desk:p:big wide:p:giant ultra:p:vast">
   Extra-large screen padding
 </div>

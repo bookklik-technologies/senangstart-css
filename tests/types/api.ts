@@ -50,10 +50,16 @@ const emptyBuildPath: string | null | undefined = buildError.configPath;
 const silent: ResolvedConfig = mergeConfig(config, { silent: true });
 const spacing: Record<string, string> = resolved.theme.spacing ?? {};
 
-// compileSource REQUIRES a config
+// Both in-memory entry points accept the defaults or a partial theme.
 const result: CompileResult = compileSource('<div space="p:big"></div>', defaultConfig);
-// @ts-expect-error config is required (the engine throws without one)
 compileSource('<div></div>');
+compileMultiple([]);
+compileSource('<div visual="prose hocus:glass"></div>', {
+  presets: { prose: { maxWidth: '70ch' }, forms: true },
+  theme: { palette: 'oklch', textShadow: { soft: '0 1px 2px black' } },
+  variants: { hocus: '&:hover, &:focus' },
+  plugins: [({ addUtility }) => addUtility('glass', { attr: 'visual', css: 'opacity: .9;' })]
+});
 
 const multi = compileMultiple([{ path: 'a.html', content: '<div layout="flex"></div>' }], resolved);
 const css: string = multi.css + result.css;

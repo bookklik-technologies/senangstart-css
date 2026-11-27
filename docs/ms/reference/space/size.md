@@ -11,7 +11,7 @@ space="size:[value]"
 
 | Properti | CSS Output | Huraian |
 |--------|------------|-------------|
-| `size` | `width: var(--s-{value}) height: var(--s-{value})` | Saiz (lebar + tinggi) |
+| `size` | `width: var(--s-{value}); height: var(--s-{value})` | Saiz (lebar + tinggi) |
 
 ## Nilai Skala
 
@@ -19,7 +19,7 @@ space="size:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div space="size:medium">Square element</div>
 <div space="size:full">Full width and height</div>
 <div space="size:[200px]">Custom square size</div>
@@ -27,38 +27,33 @@ space="size:[value]"
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
+### Saiz
 
-### Singkatan Saiz
-
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>space="size:medium"</code> - Tetapkan lebar dan tinggi dengan satu properti</p>
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="size:medium p:small" visual="bg:primary text:white rounded:small" layout="flex items:center justify:center">size:medium</div>
-  <div space="size:big p:small" visual="bg:pink-600 text:white rounded:small" layout="flex items:center justify:center">size:big</div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`space="size:big"` — Tetapkan lebar dan tinggi serentak
 
 ```html
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="size:medium p:small" visual="bg:primary text:white rounded:small" layout="flex items:center justify:center">size:medium</div>
-  <div space="size:big p:small" visual="bg:pink-600 text:white rounded:small" layout="flex items:center justify:center">size:big</div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:medium" visual="bg:primary rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:medium</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:big" visual="bg:pink-600 rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:big</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:giant" visual="bg:success rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:giant</figcaption>
+  </figure>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div space="size:[custom-value]">Custom</div>
+```
+space="size:[value]"
 ```
 
 ## Nota

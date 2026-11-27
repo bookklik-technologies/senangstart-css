@@ -19,27 +19,15 @@ visual="saturate:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <img visual="saturate:vivid">Vivid colors</img>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Saturate Filter
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="saturate:vivid"</code> - Adjust color saturation</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small saturate:none">none</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small">normal</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small saturate:vivid">vivid</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="saturate:vivid"` — Adjust color saturation
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -49,14 +37,10 @@ visual="saturate:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="filter:[custom-value]">Custom</div>
+```
+visual="saturate:[value]"
 ```

@@ -109,7 +109,7 @@ export const boxSizing = {
       description: 'Padding and border included in width',
       descriptionMs: 'Padding dan sempadan termasuk dalam lebar',
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div layout="box:border" space="p:medium" visual="bg:primary text:white border:4 border:white rounded:small" style="width: 100px;">box:border<br>100px</div>
+  <div layout="box:border" space="p:medium" visual="bg:primary text:white border-w:[4px] border:white rounded:small" style="width: 100px;">box:border<br>100px</div>
 </div>`,
       highlightValue: 'box:border'
     }
@@ -182,7 +182,7 @@ export const aspectRatio = {
       titleMs: 'Nisbah Aspek Segi Empat',
       description: '1:1 aspect ratio',
       descriptionMs: 'Nisbah aspek 1:1',
-      html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+      html: `<div layout="flex items:start" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="aspect:square flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">1:1</div>
   <div layout="aspect:video flex center" visual="bg:primary text:white rounded:small" style="width: 80px;">16:9</div>
 </div>`,
@@ -271,16 +271,25 @@ export const objectPosition = {
   ],
   preview: [
     {
-      title: 'Object Position',
-      titleMs: 'Kedudukan Objek',
-      description: 'Control where media is positioned within container',
-      descriptionMs: 'Kawal di mana media diletakkan dalam bekas',
-      html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:start justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">top</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex center"><span space="p:tiny" visual="bg:primary text:white rounded:small">center</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:end justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">bottom</span></div>
+      title: "Object Position",
+      titleMs: "Kedudukan Objek",
+      description: "Choose which part of a cropped image stays visible",
+      descriptionMs: "Pilih bahagian imej terpotong yang kekal kelihatan",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:left" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:left</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:center" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:center</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:right" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:right</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'object-pos:center'
+      highlightValue: "object-pos:left"
     }
   ]
 };
@@ -318,7 +327,7 @@ export const container = {
       description: 'Centered container with max-width',
       descriptionMs: 'Bekas berpusat dengan lebar maksimum',
       html: `<div visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium" space="p:small">
-  <div layout="container text:center" space="p:medium" visual="bg:primary text:white rounded:small">Centered Container</div>
+  <div layout="container" space="p:medium" visual="bg:primary text:white rounded:small text:center">Centered Container</div>
 </div>`,
       highlightValue: 'container'
     }

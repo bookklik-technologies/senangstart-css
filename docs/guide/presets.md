@@ -17,11 +17,11 @@ export default {
 Readable defaults for rendered Markdown or CMS content: headings, paragraphs, links,
 lists, blockquotes, code, tables, images and horizontal rules, all driven by theme tokens.
 
-```html
+```html no-preview
 <article visual="prose">…rendered markdown…</article>
 <article visual="prose prose-lg">larger body text</article>
 <article visual="prose prose-sm">smaller</article>
-<article visual="prose prose-invert" dark:bg:gray-900>on dark backgrounds</article>
+<article visual="prose prose-invert dark:bg:gray-900">on dark backgrounds</article>
 ```
 
 Element rules use `:where()`, so they have zero specificity: a utility on a child

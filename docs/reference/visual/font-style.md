@@ -16,26 +16,15 @@ visual="[style-value]"
 
 ## Examples
 
-```html
+```html no-preview
 <em visual="not-italic">Normal style emphasis</em>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Font Style
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="italic"</code> - Italic or normal text</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small italic">italic</span>
-  <span space="p:small" visual="bg:success text:white rounded:small not-italic">not-italic</span>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="italic"` — Italic or normal text
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -43,7 +32,3 @@ visual="[style-value]"
   <span space="p:small" visual="bg:success text:white rounded:small not-italic">not-italic</span>
 </div>
 ```
-
-</details>
-
-</div>

@@ -20,15 +20,42 @@ visual="space-x:[value]" or visual="space-y:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <ul visual="space-y:small"><li>a</li><li>b</li></ul>
 <nav layout="flex" visual="space-x:medium">…</nav>
 ```
 
-## Arbitrary Values
+## Preview
 
-Supports custom values using bracket syntax:
+### Vertical Space Between
+
+`visual="space-y:small"` — Every child after the first gets a top margin
 
 ```html
-<div visual="space:[custom-value]">Custom</div>
+<div visual="space-y:small" space="p:medium">
+  <div space="p:small" visual="bg:primary text:white rounded:small">First</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Second</div>
+  <div space="p:small" visual="bg:primary text:white rounded:small">Third</div>
+</div>
+```
+
+### Horizontal Space Between
+
+`visual="space-x:medium"` — Space inline children without using gap
+
+```html
+<div layout="flex" visual="space-x:medium">
+  <span space="p:small" visual="bg:success text:white rounded:small">One</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Two</span>
+  <span space="p:small" visual="bg:success text:white rounded:small">Three</span>
+</div>
+```
+
+## Arbitrary Values
+
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
+
+```
+visual="space-x:[value]"
+visual="space-y:[value]"
 ```

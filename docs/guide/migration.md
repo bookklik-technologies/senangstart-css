@@ -8,17 +8,22 @@ SenangStart provides a [Tailwind conversion engine](https://unpkg.com/@bookklik/
 
 ### Automated Conversion
 
-**Option A — Node script (from the SenangStart repository):**
+Preview a migration without writing: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. It lists files that would change. Exit 0 means no changes; exit 1 means pending changes or an input error. Unknown classes alone are not a failure. Use the same patterns with `--write` after reviewing the selection.
+
+**Option A — npm CLI:**
 
 ```bash
-git clone https://github.com/bookklik-technologies/senangstart-css.git
-cd senangstart-css
-npx senangstart convert /path/to/input.html -o /path/to/output.html   # add --exact for pixel-identical output
+npm install -D @bookklik/senangstart-css
+npx senangstart convert input.html -o output.html
+npx senangstart convert --string '<div class="flex p-4">Hi</div>'
+npx senangstart convert "src/**/*.html" --write
 ```
+
+A single file without an output flag prints only converted HTML to stdout. `-o` / `--output` writes one output file; `-w` / `--write` rewrites the inputs in place and is required for multiple files. `-s` / `--string` prints inline HTML to stdout and cannot be combined with file inputs or output flags. Use `--cwd` to set the project root, `--prefix ss` to match `config.prefix`, and `--keep-class` to retain the original class attribute. Unconverted classes stay in `class` and are reported as warnings.
 
 **Option B — Browser (anywhere, via CDN):**
 
-```html
+```html no-preview
 <script src="https://unpkg.com/@bookklik/senangstart-css/dist/senangstart-tw.min.js"></script>
 <script>
   const html = document.documentElement.outerHTML;
@@ -29,13 +34,7 @@ npx senangstart convert /path/to/input.html -o /path/to/output.html   # add --ex
 
 `window.SenangStartTW` exposes `convertHTML(html)`, `convertClass(twClass)` and `convertClasses(classString)`.
 
-> **Note:** The converter is not part of the `senangstart` CLI (`senangstart --help` shows `init`, `build`, `dev`). Use the Node script from the repository or the browser bundle above.
-
-For single strings (Node script):
-
-```bash
-node scripts/convert-tailwind.js --string '<div class="flex p-4 bg-blue-500 text-white rounded-lg">'
-```
+**Option C — JavaScript API:** import `convertHTML`, `convertClasses`, or `convertClass` from `@bookklik/senangstart-css/converter`.
 
 ### Manual Mapping
 
@@ -49,25 +48,25 @@ node scripts/convert-tailwind.js --string '<div class="flex p-4 bg-blue-500 text
 | `p-4` | `space="p:medium"` |
 | `m-2` | `space="m:small"` |
 | `gap-4` | `space="g:medium"` |
-| `w-full` | `space="w:[100%]"` |
+| `w-full` | `space="w:full"` |
 | `bg-blue-500` | `visual="bg:blue-500"` |
 | `text-white` | `visual="text:white"` |
-| `rounded-lg` | `visual="rounded:big"` |
+| `rounded-lg` | `visual="rounded:medium"` |
 | `shadow-md` | `visual="shadow:medium"` |
 | `font-bold` | `visual="font:bold"` |
 | `hover:bg-blue-700` | `visual="hover:bg:blue-700"` |
 | `dark:bg-gray-800` | `visual="dark:bg:gray-800"` |
-| `md:flex-row` | `layout="tab:row"` |
+| `md:flex-row` | `layout="tw-md:row"` |
 
 ### Exact Mode (TW Prefix)
 
 For projects that need Tailwind scale fidelity without semantic mapping:
 
 ```bash
-node scripts/convert-tailwind.js --exact /path/to/input.html -o /path/to/output.html
+npx senangstart convert --exact input.html -o output.html
 ```
 
-This preserves Tailwind numeric values using the `tw-` prefix (`space="p:tw-4"`).
+This preserves supported Tailwind numeric scales using the `tw-` prefix (`space="p:tw-4"`). It is not a guarantee of identical rendering for every Tailwind project: review unconverted classes, custom theme values, and reset or cascade differences.
 
 ## From Bootstrap
 
@@ -93,7 +92,7 @@ export default {
 
 ## Upgrading Between SenangStart Versions
 
-SenangStart is pre-1.0, meaning breaking changes may occur between minor versions. Check the [CHANGELOG](https://github.com/bookklik/senangstart-css/blob/main/CHANGELOG.md) before upgrading.
+SenangStart is pre-1.0, meaning breaking changes may occur between minor versions. Check the [CHANGELOG](https://github.com/bookklik-technologies/senangstart-css/blob/master/CHANGELOG.md) before upgrading.
 
 ### v0.2.x → v0.3.0
 

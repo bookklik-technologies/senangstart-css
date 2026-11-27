@@ -1,0 +1,12 @@
+<!-- The four physical corners expose both the v4 scale and logical writing direction. -->
+<section dir="rtl">
+  <div class="rounded-xs" data-probe="xs|border-top-left-radius">xs</div>
+  <div class="rounded-sm" data-probe="sm|border-top-left-radius">sm</div>
+  <div class="rounded-4xl" data-probe="4xl|border-top-left-radius">4xl</div>
+  <div class="rounded-[20%_/_10%]" data-probe="ellipse|border-top-left-radius,border-bottom-right-radius">ellipse</div>
+  <div class="rounded-t" data-probe="top|border-top-left-radius,border-top-right-radius,border-bottom-right-radius">top</div>
+  <div class="md:rounded-s-lg" data-probe="rtl-start|border-top-left-radius,border-top-right-radius,border-bottom-left-radius,border-bottom-right-radius">start</div>
+  <div class="rounded-ee-[12px]" data-probe="rtl-end-end|border-bottom-right-radius,border-bottom-left-radius">end-end</div>
+</section>
+<div dir="ltr" style="writing-mode:vertical-rl" class="rounded-e-sm" data-probe="vertical-end|border-top-left-radius,border-top-right-radius,border-bottom-left-radius,border-bottom-right-radius">vertical</div>
+<div dir="rtl" class="rounded-lg rounded-s-none" data-probe="combined|border-top-left-radius,border-top-right-radius,border-bottom-left-radius,border-bottom-right-radius">combined</div>

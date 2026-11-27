@@ -329,9 +329,9 @@ export const lineHeight = {
       description: 'Control vertical spacing between lines',
       descriptionMs: 'Kawal jarak menegak antara baris',
       html: `<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
+  <p space="m:none" visual="leading:tight">Tight leading<br>for headings</p>
+  <p space="m:none" visual="leading:normal">Normal leading<br>for body text</p>
+  <p space="m:none" visual="leading:loose">Loose leading<br>for readability</p>
 </div>`,
       highlightValue: 'leading:relaxed'
     }
@@ -669,7 +669,7 @@ export const mixBlendMode = {
       titleMs: 'Mod Campuran',
       description: 'Blend element with content behind it',
       descriptionMs: 'Campurkan elemen dengan kandungan di belakangnya',
-      html: `<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg:gradient-red-orange">
+      html: `<div layout="flex" space="g:medium p:medium" visual="rounded:medium bg-image:gradient-to-r from:red-500 to:orange-500">
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:multiply">multiply</div>
   <div space="p:small" visual="bg:blue-500 text:white rounded:small mix-blend:screen">screen</div>
 </div>`,
@@ -704,9 +704,9 @@ export const accentColor = {
       description: 'Style native form controls (checkboxes, radios, range)',
       descriptionMs: 'Gaya kawalan borang asli (kotak semak, radio, julat)',
       html: `<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="checkbox" checked visual="accent:primary w:[20px] h:[20px]">
-  <input type="radio" checked visual="accent:success w:[20px] h:[20px]">
-  <input type="range" visual="accent:secondary w:[100px]">
+  <input type="checkbox" checked visual="accent:primary" space="w:[20px] h:[20px]">
+  <input type="radio" checked visual="accent:success" space="w:[20px] h:[20px]">
+  <input type="range" visual="accent:secondary" space="w:[100px]">
 </div>`,
       highlightValue: 'accent:primary'
     }

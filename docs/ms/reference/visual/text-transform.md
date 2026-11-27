@@ -18,27 +18,15 @@ visual="[transform-value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <span visual="uppercase">Uppercase text</span>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Ubah Kes Teks
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="uppercase"</code> - Ubah kes teks</p>
-<div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small uppercase">upper</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small lowercase">LOWER</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small capitalize">capitalize me</span>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="uppercase"` — Ubah kes teks
 
 ```html
 <div layout="flex" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -47,7 +35,3 @@ visual="[transform-value]"
   <span space="p:small" visual="bg:primary text:white rounded:small capitalize">capitalize me</span>
 </div>
 ```
-
-</details>
-
-</div>

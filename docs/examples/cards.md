@@ -56,7 +56,7 @@ Beautiful card components built with SenangStart CSS.
 >
   <h3 visual="font:bold text-size:big text:dark">Pro Plan</h3>
   <div space="m-t:small m-b:medium">
-    <span visual="text-size:vast font:bold text:dark">$29</span>
+    <span visual="text-size:mount font:bold text:dark">$29</span>
     <span visual="text:grey">/month</span>
   </div>
   <div layout="flex col" space="g:small" visual="text:grey text:left">

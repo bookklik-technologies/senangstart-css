@@ -23,44 +23,37 @@ layout="object-pos:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <img layout="object:cover object-pos:top">Top positioned</img>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Object Position
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="object-pos:center"</code> - Control where media is positioned within container</p>
-<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:start justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">top</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex center"><span space="p:tiny" visual="bg:primary text:white rounded:small">center</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:end justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">bottom</span></div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`layout="object-pos:left"` — Choose which part of a cropped image stays visible
 
 ```html
-<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:start justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">top</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex center"><span space="p:tiny" visual="bg:primary text:white rounded:small">center</span></div>
-  <div style="height: 50px;" visual="bg:neutral-300 rounded:small" layout="flex items:end justify:center"><span space="p:tiny" visual="bg:primary text:white rounded:small">bottom</span></div>
+<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:left" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:left</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:center" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:center</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <img src="/senangstart-css/assets/preview/landscape.svg" alt="" layout="object:cover object-pos:right" space="w:[96px] h:[96px]" visual="rounded:small">
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">object-pos:right</figcaption>
+  </figure>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div layout="object:[custom-value]">Custom</div>
+```
+layout="object-pos:[value]"
 ```

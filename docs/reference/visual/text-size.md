@@ -27,30 +27,16 @@ visual="text-size:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="text-size:big">Large text</div>
 <div visual="text-size:[24px]">24px text</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Font Size
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="text-size:big"</code> - Scale text size with paired line-height</p>
-<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span visual="text-size:mini">mini (0.75rem / 1rem)</span>
-  <span visual="text-size:small">small (0.875rem / 1.25rem)</span>
-  <span visual="text-size:base">base (1rem / 1.5rem)</span>
-  <span visual="text-size:big">big (1.25rem / 1.75rem)</span>
-  <span visual="text-size:giant">giant (2.25rem / 2.5rem)</span>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="text-size:big"` — Scale text size with paired line-height
 
 ```html
 <div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -62,16 +48,12 @@ visual="text-size:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="text:[custom-value]">Custom</div>
+```
+visual="text-size:[value]"
 ```
 
 ## Notes

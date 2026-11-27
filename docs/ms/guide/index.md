@@ -6,7 +6,7 @@ SenangStart CSS ialah rangka kerja CSS utility-first yang menggantikan konvensye
 
 Rangka kerja utiliti tradisional memaksa anda menghafal skala arbitrari:
 
-```html
+```html no-preview
 <!-- Apa maksud px-4? -->
 <div class="px-4 py-8 mt-16 mb-32">...</div>
 ```
@@ -19,7 +19,7 @@ SenangStart menggunakan perkataan yang anda sudah faham:
 
 ```html
 <!-- Terus difahami -->
-<div space="p-x:small p-y:medium m-t:big m-b:giant">...</div>
+<div space="p-x:small p-y:medium m-t:big m-b:giant" visual="bg:neutral-100 rounded:small">Padding mendatar kecil dan menegak sederhana, margin atas besar dan bawah giant</div>
 ```
 
 **Tiada kiraan mental. Tiada jadual rujukan. Hanya terangkan apa yang anda mahu.**
@@ -30,12 +30,12 @@ SenangStart menggunakan perkataan yang anda sudah faham:
 
 | Daripada... | Guna... |
 |-------------|---------|
-| `px-4` | `tiny` |
-| `px-8` | `small` |
-| `px-16` | `medium` |
-| `px-32` | `big` |
-| `px-64` | `giant` |
-| `px-128` | `vast` |
+| `4px` | `tiny` |
+| `8px` | `small` |
+| `16px` | `medium` |
+| `32px` | `large` |
+| `64px` | `big-3x` |
+| `128px` | `giant-3x` |
 
 ### 2. Pengasingan Tanggungjawab
 
@@ -62,3 +62,4 @@ SenangStart menghasilkan fail konteks yang membantu pembantu AI memahami sistem 
 - [Bermula](/ms/guide/getting-started) — Pasang dan guna SenangStart
 - [Skala Semula Jadi](/ms/guide/natural-scale) — Fahami falsafah jarak
 - [Sintaksis Tri-Atribusi](/ms/guide/tri-attribute) — Pelajari layout, space, dan visual
+- [Integrasi](/ms/guide/integrations) — Gunakan Vite, Laravel, PostCSS atau API Node

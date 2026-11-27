@@ -7,17 +7,14 @@
  * convertBase returned null.
  */
 
-import { radiusScale, getSpacing } from './base.js';
+import { getSpacing } from './base.js';
 
 const NUM = /^\d+(\.\d+)?$/;
-let exactMode = false;
-const radiusToken = (size) => (size.startsWith('[') ? size : exactMode ? `tw-${size === 'DEFAULT' ? 'base' : size}` : (radiusScale[size === 'DEFAULT' ? '' : size] || size));
 const FRACTIONS = { '1/2': 'half', '2/4': 'half', '1/3': 'third', '2/3': 'third-2x', '1/4': 'quarter', '3/4': 'quarter-3x' };
 const asArb = (v) => (/^\[.+\]$/.test(v) ? v : null);
 
 /** @returns {{cat:string,val:string}|Array|null|undefined} */
 export function convertExtra(base, exact) {
-  exactMode = !!exact;
   // Arbitrary property: [mask-type:luminance] / [--x:1px]
   if (/^\[(?:--)?[a-zA-Z][\w-]*:.+\]$/.test(base)) return { cat: 'visual', val: base };
 
@@ -68,13 +65,6 @@ export function convertExtra(base, exact) {
   // Sizing keywords the engine turned into arbitrary values (w-full → w:full, h-min → h:min, w-1/2 → w:1/2)
   if ((m = /^(w|h|min-w|max-w|min-h|max-h|size|basis)-(full|min|max|fit|\d\/\d)$/.exec(base))) {
     return { cat: m[1] === 'basis' ? 'layout' : 'space', val: `${m[1]}:${FRACTIONS[m[2]] || m[2]}` };
-  }
-
-  // Directional radius: rounded-t-lg → rounded-t:medium (the engine dropped the side)
-  if ((m = /^rounded-(t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee)(?:-(none|sm|md|lg|xl|2xl|3xl|full|\[.+\]))?$/.exec(base))) {
-    const side = { s: 'l', e: 'r', ss: 'tl', se: 'tr', es: 'bl', ee: 'br' }[m[1]] || m[1];
-    const size = m[2] === undefined ? 'DEFAULT' : m[2];
-    return { cat: 'visual', val: `rounded-${side}:${radiusToken(size)}` };
   }
 
   // translate-z (spacing scale) — the base mappings only cover x/y
@@ -131,7 +121,7 @@ const ARB_PREFIX = {
   w: ['space', 'w'], h: ['space', 'h'], 'min-w': ['space', 'min-w'], 'max-w': ['space', 'max-w'], 'min-h': ['space', 'min-h'], 'max-h': ['space', 'max-h'], size: ['space', 'size'],
   top: ['layout', 'top'], right: ['layout', 'right'], bottom: ['layout', 'bottom'], left: ['layout', 'left'], inset: ['layout', 'inset'], 'inset-x': ['layout', 'inset-x'], 'inset-y': ['layout', 'inset-y'],
   z: ['layout', 'z'], order: ['layout', 'order'], basis: ['layout', 'basis'], flex: ['layout', 'flex'], 'grid-cols': ['layout', 'grid-cols'], 'grid-rows': ['layout', 'grid-rows'],
-  rounded: ['visual', 'rounded'], shadow: ['visual', 'shadow'], opacity: ['visual', 'opacity'], leading: ['visual', 'leading'], tracking: ['visual', 'tracking'],
+  shadow: ['visual', 'shadow'], opacity: ['visual', 'opacity'], leading: ['visual', 'leading'], tracking: ['visual', 'tracking'],
   duration: ['visual', 'duration'], delay: ['visual', 'delay'], ring: ['visual', 'ring'], 'ring-offset': ['visual', 'ring-offset'], outline: ['visual', 'outline-w'],
   'translate-x': ['visual', 'translate-x'], 'translate-y': ['visual', 'translate-y'], indent: ['visual', 'indent'],
   content: ['visual', 'content'], fill: ['visual', 'fill'], stroke: ['visual', 'stroke'], accent: ['visual', 'accent'], caret: ['visual', 'caret'], decoration: ['visual', 'decoration'],

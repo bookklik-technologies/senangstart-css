@@ -6,7 +6,7 @@ SenangStart CSS is a utility-first CSS framework that replaces abstract naming c
 
 Traditional utility frameworks make you memorize arbitrary scales:
 
-```html
+```html no-preview
 <!-- What does px-4 even mean? -->
 <div class="px-4 py-8 mt-16 mb-32">...</div>
 ```
@@ -19,7 +19,7 @@ SenangStart uses words you already understand:
 
 ```html
 <!-- Instantly understandable -->
-<div space="p-x:small p-y:medium m-t:big m-b:giant">...</div>
+<div space="p-x:small p-y:medium m-t:big m-b:giant" visual="bg:neutral-100 rounded:small">Small horizontal and medium vertical padding, big top and giant bottom margins</div>
 ```
 
 **No mental math. No lookup tables. Just describe what you want.**
@@ -30,12 +30,12 @@ SenangStart uses words you already understand:
 
 | Instead of... | Use... |
 |---------------|--------|
-| `px-4` | `tiny` |
-| `px-8` | `small` |
-| `px-16` | `medium` |
-| `px-32` | `big` |
-| `px-64` | `giant` |
-| `px-128` | `vast` |
+| `4px` | `tiny` |
+| `8px` | `small` |
+| `16px` | `medium` |
+| `32px` | `large` |
+| `64px` | `big-3x` |
+| `128px` | `giant-3x` |
 
 ### 2. Separation of Concerns
 

@@ -20,6 +20,28 @@ function posOf(css, needle) {
 
 describe('Compiler Integration', () => {
 
+  it('merges partial themes even when spacing, colors and screens are all supplied', () => {
+    const config = { theme: { spacing: { roomy: '22px' }, colors: { brand: '#123456' }, screens: { wide: '900px' } } };
+    const html = '<main space="p:roomy" visual="bg:brand wide:rounded:medium"></main>';
+    for (const r of [compileSource(html, config), compileMultiple([{ path: 'a.html', content: html }], config)]) {
+      assert.equal(r.errors, null);
+      assert.match(r.css, /--s-roomy: 22px/);
+      assert.match(r.css, /--c-brand: #123456/);
+      assert.match(r.css, /--r-medium:/);
+      assert.match(r.css, /min-width: 900px/);
+    }
+  });
+
+  it('outline-w draws a solid outline by default and respects outline-style (Tailwind v4 parity)', () => {
+    const { css, errors } = compileSource('<a visual="outline-w:regular outline-w:[5px]"></a><b visual="outline-style:dashed"></b>', { preflight: false });
+    assert.equal(errors, null);
+    assert.match(css, /\[visual~="outline-w:regular"\] \{ outline-style: var\(--ss-outline-style, solid\); outline-width: var\(--s-regular\); \}/);
+    assert.match(css, /outline-style: var\(--ss-outline-style, solid\); outline-width: 5px;/);
+    assert.match(css, /--ss-outline-style: dashed; outline-style: dashed;/);
+    // The style choice must not leak to descendants.
+    assert.match(css, /@property --ss-outline-style \{ syntax: "\*"; inherits: false; initial-value: solid; \}/);
+  });
+
   describe('compileSource', () => {
 
     it('compiles simple HTML to CSS', () => {

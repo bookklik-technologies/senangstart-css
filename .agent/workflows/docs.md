@@ -62,8 +62,9 @@ npm run build
 This runs:
 1. `npm run build:dist` - Build distribution files
 2. `npm run docs:generate` - Generate reference docs
-3. `vitepress build docs` - Build VitePress site
-4. `npm run docs:llms` - Generate LLM file
+3. `npm run docs:syntax` - Generate the syntax snapshots
+4. `npm run docs:llms` - Generate the LLM file before VitePress copies `docs/public`
+5. `npm run docs:build` - Build the VitePress site
 
 ## Documentation Structure
 

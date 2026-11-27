@@ -19,27 +19,15 @@ layout="justify-self:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div layout="justify-self:end">End aligned</div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Jajar Kendiri
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>layout="justify-self:center"</code> - Ganti penjajaran mendatar untuk satu item grid</p>
-<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">Default</span>
-  <span layout="justify-self:center" space="p:small" visual="bg:primary text:white rounded:small">center</span>
-  <span layout="justify-self:end" space="p:small" visual="bg:primary text:white rounded:small">end</span>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`layout="justify-self:center"` — Ganti penjajaran mendatar untuk satu item grid
 
 ```html
 <div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -48,7 +36,3 @@ layout="justify-self:[value]"
   <span layout="justify-self:end" space="p:small" visual="bg:primary text:white rounded:small">end</span>
 </div>
 ```
-
-</details>
-
-</div>

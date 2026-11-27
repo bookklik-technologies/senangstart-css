@@ -12,9 +12,10 @@ Instead of arbitrary numbers, think of **physical objects**:
 | `tiny` | 4px | 🪨 **Pebble** — Borders, small offsets |
 | `small` | 8px | 📦 **Matchbox** — Group related items |
 | `medium` | 16px | 📱 **Smartphone** — Standard default |
-| `big` | 32px | 💻 **Laptop** — Separate sections |
-| `giant` | 64px | 🚪 **Door** — Layout divisions |
-| `vast` | 128px | 🏠 **House** — Hero sections |
+| `large` | 32px | Extra space between components |
+| `big` | 48px | 💻 **Laptop** — Separate sections |
+| `giant` | 96px | 🚪 **Door** — Layout divisions |
+| `vast` | 160px | 🏠 **House** — Hero sections |
 
 ## Using the Scale
 
@@ -54,7 +55,7 @@ Instead of arbitrary numbers, think of **physical objects**:
 </div>
 ```
 
-**`big` (32px)** — For separating distinct sections
+**`big` (48px)** — For separating distinct sections
 - Between header and content
 - Between form groups
 - Between major UI blocks
@@ -64,7 +65,7 @@ Instead of arbitrary numbers, think of **physical objects**:
 <main>Content separated from header</main>
 ```
 
-**`giant` (64px)** — For layout divisions
+**`giant` (96px)** — For layout divisions
 - Between page sections
 - Major structural breaks
 - Desktop navigation padding
@@ -75,14 +76,14 @@ Instead of arbitrary numbers, think of **physical objects**:
 </section>
 ```
 
-**`vast` (128px)** — For hero sections and major spacing
+**`vast` (160px)** — For hero sections and major spacing
 - Hero section padding
 - Large decorative spacing
 - Full-bleed sections
 
 ```html
-<section space="p:vast" visual="bg:dark">
-  <h1>Welcome to the App</h1>
+<section space="p:vast" visual="bg:dark text:white rounded:medium">
+  <h1 space="m:none">Welcome to the App</h1>
 </section>
 ```
 
@@ -117,7 +118,9 @@ export default {
 
 Use your custom scales:
 
-```html
+```html no-preview
 <section space="p:huge">Huge padding</section>
 <div space="m-b:massive">Massive margin</div>
 ```
+
+See the [full spacing reference](/reference/spacing) for every default value.

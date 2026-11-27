@@ -20,27 +20,15 @@ visual="drop-shadow:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <img visual="drop-shadow:medium">Shadow on image</img>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Drop Shadow
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="drop-shadow:medium"</code> - Add shadow to elements</p>
-<div layout="flex" space="g:medium p:big" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="p:small" visual="bg:primary text:white rounded:small drop-shadow:small">small</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small drop-shadow:medium">medium</div>
-  <div space="p:small" visual="bg:primary text:white rounded:small drop-shadow:big">big</div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="drop-shadow:medium"` — Add shadow to elements
 
 ```html
 <div layout="flex" space="g:medium p:big" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -50,14 +38,10 @@ visual="drop-shadow:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="filter:[custom-value]">Custom</div>
+```
+visual="drop-shadow:[value]"
 ```

@@ -23,59 +23,32 @@ visual="perspective-origin:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="perspective:normal perspective-origin:top">Top origin</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Perspective Origin
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="perspective-origin:center"</code> - Set vanishing point location for 3D transforms</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">left</span>
-    <div space="p:medium" visual="perspective:normal perspective-origin:left">
-      <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:30">3D</div>
-    </div>
-  </div>
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">center</span>
-    <div space="p:medium" visual="perspective:normal perspective-origin:center">
-      <div space="p:small" visual="bg:success text:white rounded:small rotate-y:30">3D</div>
-    </div>
-  </div>
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">right</span>
-    <div space="p:medium" visual="perspective:normal perspective-origin:right">
-      <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:30">3D</div>
-    </div>
-  </div>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="perspective-origin:center"` — Set vanishing point location for 3D transforms
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">left</span>
+    <span visual="text:neutral-500 text-size:mini">left</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:left">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">center</span>
+    <span visual="text:neutral-500 text-size:mini">center</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:center">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:30">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">right</span>
+    <span visual="text:neutral-500 text-size:mini">right</span>
     <div space="p:medium" visual="perspective:normal perspective-origin:right">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:30">3D</div>
     </div>
@@ -83,14 +56,10 @@ visual="perspective-origin:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="perspective-origin:[value]"
 ```

@@ -22,7 +22,7 @@ Cipta fail konfigurasi:
 senangstart init
 ```
 
-Ini mencipta `senangstart.config.mjs` dalam root projek anda, atau `senangstart.config.js` apabila `package.json` projek menetapkan `"type": "module"`. Guna `--js` untuk memilih nama fail `.js` secara eksplisit.
+Guna `-f` / `--force` untuk menggantikan konfigurasi sedia ada. Arahan ini mencipta `senangstart.config.mjs` dalam root projek anda, atau `senangstart.config.js` apabila `package.json` projek menetapkan `"type": "module"`. Guna `--js` untuk memilih nama fail `.js` secara eksplisit.
 
 ### `senangstart build`
 
@@ -37,8 +37,11 @@ senangstart build
 | Pilihan | Penerangan |
 |---------|------------|
 | `--minify` | Minify output CSS |
-| `--config <path>` | Laluan ke fail config |
+| `-c, --config <path>` | Laluan ke fail config |
 | `-o, --output <path>` | Override laluan fail CSS output |
+| `--cwd <dir>` | Tetapkan direktori akar projek |
+| `--content <glob...>` | Gantikan corak kandungan dalam konfigurasi |
+| `--safelist <token...>` | Tambah token yang perlu sentiasa dijana |
 | `--no-preflight` | Kecualikan gaya asas Preflight |
 | `--ignore-invalid` | Amaran sahaja (jangan gagalkan build) untuk token tidak sah |
 
@@ -57,13 +60,11 @@ senangstart build -o ./dist/styles.css
 
 Secara lalai, build akan **gagal dengan exit code 1** apabila token tidak sah ditemui (contohnya utiliti yang tidak diketahui atau nilai yang tidak sah). Setiap token tidak disenaraikan bersama jenis atributnya:
 
-```bash
-$ senangstart build
-✖ 1 error(s) found in source:
-  • invalid_layout_token (rule_generation): No rule generated
-...
-✖ Build failed: 1 invalid token(s). Fix the errors above or pass --ignore-invalid.
+```text
+pages/bad.html:3 totally_bogus (layout) → No rule generated
 ```
+
+Bina boleh menulis CSS untuk token yang sah tetapi masih tamat dengan kod 1. Dengan `--json`, diagnostik terkandung dalam JSON pada stdout.
 
 Untuk terus membina walaupun terdapat ralat (berguna semasa migrasi), sama ada guna flag:
 
@@ -94,7 +95,22 @@ senangstart dev
 
 Ini memantau fail sumber anda dan membina semula secara automatik apabila ada perubahan.
 
-Perubahan konfigurasi dimuat semula untuk fail ESM dan CommonJS. Jika belum ada fail sumber yang sepadan, pemantau mengekalkan corak kandungan yang dikonfigurasi dan membina semula apabila fail pertama yang sepadan ditambah.
+Pemantau memuat semula perubahan pada konfigurasi ESM dan CommonJS serta mengesan fail konfigurasi baharu dengan nama lalai. Jika tiada fail sepadan dan tiada token `safelist`, pemantau melaporkan `NO_SOURCES`, mengekalkan helaian gaya terakhir jika ada, dan membina semula apabila fail yang sepadan muncul.
+
+`dev` menyokong `--cwd`, `-c/--config`, `-o/--output`, `--content`, `--no-preflight` dan `--ignore-invalid`. Bendera global `-q/--quiet`, `--verbose` dan `--no-color` mengawal log; `--json` hanya untuk `build`.
+
+### `senangstart convert`
+
+Semak dahulu tanpa menulis: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. Kod keluar 1 bermaksud ada fail yang akan berubah atau ralat input; 0 bermaksud tiada perubahan diperlukan. Kelas yang tidak dikenali sahaja tidak menggagalkan semakan.
+
+Tukar kelas Tailwind tanpa mengklon repositori:
+
+```bash
+npx senangstart convert input.html -o output.html
+npx senangstart convert 'src/**/*.html' --write
+```
+
+Tanpa pilihan output, satu fail input dihantar sebagai HTML ke stdout. Gunakan `--write` untuk mengubah beberapa fail secara terus dan `--exact` untuk mengekalkan skala Tailwind. Lihat [panduan migrasi (bahasa Inggeris)](/guide/migration#automated-conversion) untuk pilihan lain.
 
 ## Fail Output
 
@@ -121,7 +137,7 @@ npx senangstart init
 
 ### 2. Tambah HTML
 
-```html
+```html no-preview
 <!DOCTYPE html>
 <html>
 <head>
@@ -168,7 +184,7 @@ Tambah skrip ini ke `package.json` anda:
 
 ### Vite / React / Vue
 
-Tambah ke proses bina anda:
+Utamakan [pemalam Vite](/ms/guide/integrations#vite). Jika anda mahu pemantau CLI yang berasingan, pasang `concurrently` sebagai kebergantungan pembangunan dan tambah skrip berikut:
 
 ```json
 {
@@ -210,6 +226,6 @@ Tambah ke pipeline bina anda:
 | Persediaan | Tanpa config | Memerlukan npm |
 | Langkah Bina | Tiada | Diperlukan |
 | Prestasi | Overhead runtime | Pra-kompil |
-| Saiz Fail | ~333KB JS (60KB digzip) | Hanya CSS yang digunakan |
+| Saiz Fail | Runtime JavaScript minified | Hanya CSS yang digunakan |
 | Kes Penggunaan | Prototaip | Produksi |
 | Kandungan Dinamik | ✅ Automatik | Perlu rebuild |

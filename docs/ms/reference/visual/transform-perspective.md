@@ -21,59 +21,32 @@ visual="perspective:[value]"
 
 ## Contoh
 
-```html
+```html no-preview
 <div visual="perspective:normal"><div visual="rotate-y:45">3D rotated</div></div>
 ```
 
 ## Pratonton
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Perspektif 3D
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="perspective:normal"</code> - Kawal persepsi kedalaman 3D - terapkan pada induk, transformasi anak</p>
-<div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">dramatic</span>
-    <div space="p:medium" visual="perspective:dramatic">
-      <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">3D</div>
-    </div>
-  </div>
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">normal</span>
-    <div space="p:medium" visual="perspective:normal">
-      <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
-    </div>
-  </div>
-  <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">far</span>
-    <div space="p:medium" visual="perspective:far">
-      <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:45">3D</div>
-    </div>
-  </div>
-</div>
-</div>
-
-<details>
-<summary>Lihat Kod</summary>
+`visual="perspective:normal"` — Kawal persepsi kedalaman 3D - terapkan pada induk, transformasi anak
 
 ```html
 <div layout="flex" space="g:big p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">dramatic</span>
+    <span visual="text:neutral-500 text-size:mini">dramatic</span>
     <div space="p:medium" visual="perspective:dramatic">
       <div space="p:small" visual="bg:primary text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">normal</span>
+    <span visual="text:neutral-500 text-size:mini">normal</span>
     <div space="p:medium" visual="perspective:normal">
       <div space="p:small" visual="bg:success text:white rounded:small rotate-y:45">3D</div>
     </div>
   </div>
   <div layout="flex col" space="g:tiny">
-    <span visual="text:neutral-500 text-size:tiny">far</span>
+    <span visual="text:neutral-500 text-size:mini">far</span>
     <div space="p:medium" visual="perspective:far">
       <div space="p:small" visual="bg:warning text:black rounded:small rotate-y:45">3D</div>
     </div>
@@ -81,14 +54,10 @@ visual="perspective:[value]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Nilai Arbitrari
 
-Sokong nilai tersuai menggunakan sintaks kurungan segi empat:
+Gantikan ruang letak dalam kurungan segi empat dengan nilai yang sesuai. Jika terdapat pilihan dalam `{...}`, pilih satu sahaja.
 
-```html
-<div visual="transform:[custom-value]">Custom</div>
+```
+visual="perspective:[value]"
 ```

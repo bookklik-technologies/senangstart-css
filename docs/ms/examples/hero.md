@@ -10,7 +10,7 @@ Bahagian hero halaman pendaratan dibina dengan SenangStart CSS.
   space="p:giant min-h:[80vh]"
   visual="bg:dark text:white"
 >
-  <h1 visual="text-size:vast font:bold text:center">
+  <h1 visual="text-size:mount font:bold text:center">
     Selamat Datang
   </h1>
   <p space="m-t:medium max-w:[600px]" visual="text:light text:center text-size:big">
@@ -33,7 +33,7 @@ Bahagian hero halaman pendaratan dibina dengan SenangStart CSS.
   space="p:giant min-h:[100vh]"
   visual="bg:dark text:white"
 >
-  <h1 space="m-b:small" visual="text-size:vast font:bold text:center">
+  <h1 space="m-b:small" visual="text-size:mount font:bold text:center">
     Enjin CSS Niat Nan Utama
   </h1>
   <p space="max-w:[600px] m-b:big" visual="text:light text-size:big text:center">
@@ -106,7 +106,7 @@ Bahagian hero halaman pendaratan dibina dengan SenangStart CSS.
   space="p:giant min-h:[100vh]"
   style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
 >
-  <h1 visual="text-size:vast font:bold text:white text:center">
+  <h1 visual="text-size:mount font:bold text:white text:center">
     Gradien Cantik
   </h1>
   <p space="m-t:medium max-w:[500px]" visual="text:white text:center opacity:[0.9]">
@@ -130,13 +130,13 @@ Bahagian hero halaman pendaratan dibina dengan SenangStart CSS.
   visual="bg:dark text:white"
 >
   <h1 
-    visual="text-size:big tab:text-size:giant lap:text-size:vast font:bold text:center"
+    visual="text-size:big tab:text-size:giant lap:text-size:mount font:bold text:center"
   >
     Hero Responsif
   </h1>
   <p 
     space="m-t:small tab:m-t:medium max-w:[600px]" 
-    visual="text:light text:center text-size:medium tab:text-size:big"
+    visual="text:light text:center text-size:base tab:text-size:big"
   >
     Hero ini menyesuaikan dengan semua saiz skrin.
   </p>

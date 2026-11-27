@@ -61,19 +61,45 @@ const spacingScale = {
 
 // Radius scale mapping Tailwind values to SenangStart semantic values
 // Engine native values: none(0px), small(4px), medium(8px), big(16px), round(9999px)
-// Tailwind: none(0), sm(0.125rem=2px), DEFAULT(0.25rem=4px), md(0.375rem=6px),
+// Tailwind v4: none(0), xs(0.125rem), sm/DEFAULT(0.25rem), md(0.375rem),
 //           lg(0.5rem=8px), xl(0.75rem=12px), 2xl(1rem=16px), 3xl(1.5rem=24px), full(9999px)
 const radiusScale = {
   none: "none",        // 0px → none
-  sm: "small",         // 2px → small (closest to 4px)
+  xs: "[0.125rem]",
+  sm: "small",         // 4px → small
   "": "small",         // 4px → small (Tailwind DEFAULT)
   md: "small",         // 6px → small (closest to 4px)
   lg: "medium",        // 8px → medium
   xl: "medium",        // 12px → medium (closest to 8px)
   "2xl": "big",        // 16px → big
   "3xl": "big",        // 24px → big (closest to 16px)
+  "4xl": "[2rem]",
   full: "round",       // 9999px → round
 };
+
+// SenangStart's exact radius tokens use the v3 names. Map v4 where they differ.
+const exactRadiusOverrides = { '': 'tw-DEFAULT', xs: 'tw-sm', sm: 'tw-DEFAULT', '4xl': '[2rem]' };
+const logicalCorners = {
+  s: ['start-start', 'end-start'], e: ['start-end', 'end-end'],
+  ss: ['start-start'], se: ['start-end'], es: ['end-start'], ee: ['end-end']
+};
+
+function convertRadius(base, exact) {
+  const m = /^rounded(?:-(tl|tr|bl|br|t|b|l|r|ss|se|es|ee|s|e))?(?:-(none|xs|sm|md|lg|xl|2xl|3xl|4xl|full|\[.+\]))?$/.exec(base);
+  if (!m) return null; // unknown/custom theme radius: keep the original class
+  const [, side, size = ''] = m;
+  // Arbitrary values share underscore-as-space syntax, but Tailwind also supports
+  // type hints, escapes and underscores in variable names. Don't silently alter those.
+  if (size.startsWith('[') && (/^\[[a-z-]+:/i.test(size) || size.includes('\\') || /--[\w-]*_/.test(size))) return null;
+  const token = size.startsWith('[') ? size : exact
+    ? (exactRadiusOverrides[size] ?? `tw-${size}`) : radiusScale[size];
+  if (logicalCorners[side]) {
+    // Physical corner utilities cannot follow inherited direction or writing-mode.
+    const css = token.startsWith('[') ? token.slice(1, -1) : `var(--r-${token})`;
+    return { cat: 'visual', val: logicalCorners[side].map(c => `[border-${c}-radius:${css}]`).join(' ') };
+  }
+  return { cat: 'visual', val: `${side ? `rounded-${side}` : 'rounded'}:${token}` };
+}
 
 // Shadow scale mapping Tailwind values to SenangStart semantic values
 // Engine native values: none, small, medium, big, giant
@@ -562,17 +588,7 @@ export function convertBase(baseClass, exact) {
     return attachExtra({ cat: "space", val: prefix + "size:" + val });
   }
 
-  // Border radius
-  const roundedMatch = baseClass.match(/^rounded(?:-(.+))?$/);
-  if (roundedMatch) {
-    const size = roundedMatch[1] || "";
-    const scale = exact
-      ? size === ""
-        ? "tw-DEFAULT"
-        : `tw-${size}`
-      : radiusScale[size] || "medium";
-    return attachExtra({ cat: "visual", val: prefix + "rounded:" + scale });
-  }
+  if (baseClass === 'rounded' || baseClass.startsWith('rounded-')) return convertRadius(baseClass, exact);
 
   // Shadow
   const shadowMatch = baseClass.match(/^shadow(?:-(.+))?$/);

@@ -54,12 +54,12 @@ export const display = {
       description: 'Items in a grid layout',
       descriptionMs: 'Item dalam susun atur grid',
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: 'grid'
     }
@@ -203,7 +203,7 @@ export const flexItems = {
       descriptionMs: 'Item tengah berkembang untuk mengisi ruang kosong',
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">Fixed</span>
-  <span layout="grow text:center" space="p:small" visual="bg:primary text:white rounded:small">Grows</span>
+  <span layout="grow" space="p:small" visual="bg:primary text:white rounded:small text:center">Grows</span>
   <span space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">Fixed</span>
 </div>`,
       highlightValue: 'grow'
@@ -252,9 +252,9 @@ export const flexShorthand = {
       description: 'Equal distribution of space among items',
       descriptionMs: 'Pengagihan ruang yang sama antara item',
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
-  <span layout="flex:1 text:center" space="p:small" visual="bg:primary text:white rounded:small">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
+  <span layout="flex:1" space="p:small" visual="bg:primary text:white rounded:small text:center">flex:1</span>
 </div>`,
       highlightValue: 'flex:1'
     },
@@ -301,8 +301,8 @@ export const flexBasis = {
       description: 'Items with different basis sizes',
       descriptionMs: 'Item dengan saiz asas berbeza',
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span layout="basis:[100px] text:center" space="p:small" visual="bg:primary text:white rounded:small">100px</span>
-  <span layout="basis:[150px] text:center" space="p:small" visual="bg:primary text:white rounded:small">150px</span>
+  <span layout="basis:[100px]" space="p:small" visual="bg:primary text:white rounded:small text:center">100px</span>
+  <span layout="basis:[150px]" space="p:small" visual="bg:primary text:white rounded:small text:center">150px</span>
   <span layout="basis:auto" space="p:small" visual="bg:neutral-300 dark:bg:neutral-700 text:neutral-800 dark:text:neutral-200 rounded:small">auto</span>
 </div>`,
       highlightValue: 'basis:[100px]'

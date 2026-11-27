@@ -19,7 +19,7 @@ export default {
 ```
 
 - Globs are resolved relative to the project root (the CLI's working directory, Vite's `root`, or the `cwd` option) with [tinyglobby](https://github.com/SuperchupuDev/tinyglobby): `**`, `{a,b}` braces, multi-dot extensions such as `*.blade.php`, and `!negations` all work.
-- A plain path to a file is included as-is; a plain path to a directory scans everything inside it.
+- A plain path to a file is included as-is; a plain path to a directory scans everything inside it. When the CLI or Node API writes output, the configured CSS, AI context, and TypeScript output paths are excluded from scanning.
 - `node_modules`, `.git`, `dist`, `.cache`, `.next`, `.nuxt`, `.output`, `.turbo`, `.vercel`, `coverage` and `.nyc_output` are always ignored. Symlinks are not followed.
 - Without a `content` key the default is:
 
@@ -39,7 +39,7 @@ The extractor is a single-pass, tag-aware scanner (see `src/compiler/extractor/`
 
 Attributes are recognised only inside a tag (`<name …>`):
 
-```html
+```html no-preview
 <div layout="flex col" space="p:big">   <!-- ✓ scanned -->
 <p>Set space = big to add padding</p>   <!-- ✗ prose -->
 ```
@@ -104,7 +104,7 @@ For values that come from a database, CMS or a variable with no literal in sight
 
 **Hint comments** — declare tokens next to the code that uses them:
 
-```html
+```html no-preview
 <!-- senang: visual="bg:danger bg:success" -->
 ```
 ```js

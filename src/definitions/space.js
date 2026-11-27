@@ -60,7 +60,7 @@ export const padding = {
       descriptionMs: 'Padamkan padding pada sisi tertentu',
       html: `<div layout="flex" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
   <div space="p-x:big p-y:small" visual="bg:primary text:white rounded:small">p-x:big p-y:small</div>
-  <div space="p-t:big" visual="bg:primary text:white rounded:small">p-t:big</div>
+  <div space="p-t:big p-x:small p-b:tiny" visual="bg:primary text:white rounded:small">p-t:big</div>
 </div>`,
       highlightValue: 'p-x:big'
     }
@@ -202,12 +202,12 @@ export const gap = {
       description: 'Space between grid items',
       descriptionMs: 'Ruang antara item grid',
       html: `<div layout="grid grid-cols:3" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">1</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">2</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">3</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">4</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">5</span>
-  <span space="p:small" visual="bg:primary text:white rounded:small" layout="text:center">6</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">1</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">2</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">3</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">4</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">5</span>
+  <span space="p:small" visual="bg:primary text:white rounded:small text:center">6</span>
 </div>`,
       highlightValue: 'g:small'
     }
@@ -462,15 +462,25 @@ export const size = {
   ],
   preview: [
     {
-      title: 'Size Shorthand',
-      titleMs: 'Singkatan Saiz',
-      description: 'Set both width and height with a single property',
-      descriptionMs: 'Tetapkan lebar dan tinggi dengan satu properti',
-      html: `<div layout="flex col" space="g:small p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <div space="size:medium p:small" visual="bg:primary text:white rounded:small" layout="flex items:center justify:center">size:medium</div>
-  <div space="size:big p:small" visual="bg:pink-600 text:white rounded:small" layout="flex items:center justify:center">size:big</div>
+      title: "Size",
+      titleMs: "Saiz",
+      description: "Set width and height together",
+      descriptionMs: "Tetapkan lebar dan tinggi serentak",
+      html: `<div layout="flex wrap" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:medium" visual="bg:primary rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:medium</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:big" visual="bg:pink-600 rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:big</figcaption>
+  </figure>
+  <figure layout="flex col" space="g:tiny m:none">
+    <div space="size:giant" visual="bg:success rounded:small"></div>
+    <figcaption visual="text-size:mini text:neutral-600 dark:text:neutral-400">size:giant</figcaption>
+  </figure>
 </div>`,
-      highlightValue: 'size:medium'
+      highlightValue: "size:big"
     }
   ],
   footnotes: [

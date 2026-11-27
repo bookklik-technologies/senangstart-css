@@ -94,6 +94,7 @@ export function createProgram() {
     .description('Convert Tailwind class attributes to SenangStart attributes (HTML, Blade, JSX…)')
     .option('-s, --string [html]', 'Convert an inline HTML string')
     .option('-o, --output <path>', 'Write the result to a file (single input)')
+    .option('--check', 'List files conversion would change, without writing (exit 1 if changes are needed)')
     .option('-w, --write', 'Rewrite input files in place')
     .option('--exact', "Keep Tailwind's numeric scale (p:tw-4) instead of the semantic scale")
     .option('--prefix <prefix>', 'Attribute prefix to emit (matches config.prefix)')

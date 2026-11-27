@@ -20,44 +20,28 @@ visual="leading:[value]"
 
 ## Examples
 
-```html
+```html no-preview
 <div visual="leading:relaxed">Relaxed line height</div>
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Line Height
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="leading:relaxed"</code> - Control vertical spacing between lines</p>
-<div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="leading:relaxed"` — Control vertical spacing between lines
 
 ```html
 <div layout="flex col" space="g:medium p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <p space="m:0" visual="leading:tight">Tight leading<br>for headings</p>
-  <p space="m:0" visual="leading:normal">Normal leading<br>for body text</p>
-  <p space="m:0" visual="leading:loose">Loose leading<br>for readability</p>
+  <p space="m:none" visual="leading:tight">Tight leading<br>for headings</p>
+  <p space="m:none" visual="leading:normal">Normal leading<br>for body text</p>
+  <p space="m:none" visual="leading:loose">Loose leading<br>for readability</p>
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="line:[custom-value]">Custom</div>
+```
+visual="leading:[value]"
 ```

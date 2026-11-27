@@ -155,4 +155,4 @@ Ini secara automatik menambah padding untuk mengambil kira ciri peranti seperti:
 
 ## Gaya Preflight Penuh
 
-Untuk senarai lengkap gaya Preflight, lihat [sumber preflight.js](https://github.com/bookklik-technologies/senangstart-css/blob/main/src/compiler/generators/preflight.js).
+Untuk senarai lengkap gaya Preflight, lihat [sumber preflight.js](https://github.com/bookklik-technologies/senangstart-css/blob/master/src/compiler/generators/preflight.js).

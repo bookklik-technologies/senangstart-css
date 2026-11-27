@@ -9,25 +9,15 @@ visual="caret:[color]/[opacity]"
 
 ## Examples
 
-```html
+```html no-preview
 <input visual="caret:primary">
 ```
 
 ## Preview
 
-<div space="p-x:big p-b:medium m-t:medium" visual="border-w:thin border:neutral-100 dark:border:neutral-800 rounded:medium">
-
 ### Caret Color
 
-<div layout="flex col" space="g:medium">
-  <p space="m:none" visual="text:neutral-600 dark:text:neutral-400 text-sm"><code>visual="caret:primary"</code> - Style the text cursor in input fields</p>
-<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
-  <input type="text" placeholder="Type here..." space="p:small" visual="caret:primary border:neutral-300 rounded:small">
-</div>
-</div>
-
-<details>
-<summary>View Code</summary>
+`visual="caret:primary"` — Style the text cursor in input fields
 
 ```html
 <div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
@@ -35,14 +25,10 @@ visual="caret:[color]/[opacity]"
 </div>
 ```
 
-</details>
-
-</div>
-
 ## Arbitrary Values
 
-Supports custom values using bracket syntax:
+Replace the placeholders inside the brackets with appropriate values. If `{...}` lists alternatives, choose one.
 
-```html
-<div visual="caret:[custom-value]">Custom</div>
+```
+visual="caret:[color]/[opacity]"
 ```
