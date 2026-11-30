@@ -7,6 +7,7 @@ import { isResolvedConfig, mergeConfig } from '../config/defaults.js';
 import { parseSource, parseMultipleSources } from './parser.js';
 import { tokenizeAll } from './tokenizer.js';
 import { generateCSSWithErrors, minifyCSS } from './generators/css.js';
+import { setApplyCompiler } from './directives.js';
 
 /**
  * Log invalid tokens as warnings
@@ -101,3 +102,11 @@ export function compileMultiple(files, config) {
 }
 
 export default { compileSource, compileMultiple };
+
+// @apply / @variant render their tokens through the regular compiler
+setApplyCompiler((byAttr, cfg) => {
+  const config = resolveConfig(cfg);
+  const tokens = tokenizeAll({ ...byAttr, interact: [], listens: [] }, config);
+  const { css, errors } = generateWithDiagnostics(tokens, config);
+  return { css, errors };
+});

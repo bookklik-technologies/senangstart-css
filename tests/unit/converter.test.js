@@ -17,12 +17,14 @@ describe('converter: variants and modifiers', () => {
     ['aria-checked:bg-red-500', 'visual=aria-checked:bg:red-500'], ['data-[state=open]:p-4', 'space=data-[state=open]:p:medium'],
     ['has-[img]:p-4', 'space=has-[img]:p:medium'], ['not-first:mt-2', 'space=not-first:m-t:small'],
     ['motion-reduce:animate-none', 'visual=motion-reduce:animate:none'], ['print:hidden', 'layout=print:hidden'],
-    ['group-hover:text-white', 'visual=hover:text:white'], ['peer-checked:bg-green-500', 'visual=checked:bg:green-500 listens=peer'],
+    ['group-hover:text-white', 'visual=group-hover:text:white'], ['peer-checked:bg-green-500', 'visual=peer-checked:bg:green-500'],
+    ['group-hover/card:underline', 'visual=group-hover/card:underline'], ['in-focus:p-2', 'space=in-focus:p:small'],
     ['rotate-45', 'visual=rotate:45'], ['-rotate-45', 'visual=rotate:-45'], ['scale-95', 'visual=scale:95'], ['skew-x-6', 'visual=skew-x:6'],
     ['text-[14px]', 'visual=text-size:[14px]'], ['text-[#123]', 'visual=text:[#123]'], ['bg-[url(x.png)]', 'visual=bg-image:[url(x.png)]'],
     ['[mask-type:luminance]', 'visual=[mask-type:luminance]'], ['w-full', 'space=w:full'], ['w-1/2', 'space=w:half'],
     ['rounded-t-lg', 'visual=rounded-t:medium'], ['sm:max-w-[40rem]', 'space=tw-sm:max-w:[40rem]'],
-    ['*:p-4', null], ['supports-[display:grid]:grid', null], ['bogus-class', null],
+    ['*:p-4', 'space=*:p:medium'], ['supports-[display:grid]:grid', 'layout=supports-[display:grid]:grid'],
+    ['nth-3:p-4', 'space=nth-3:p:medium'], ['min-[600px]:p-4', 'space=min-[600px]:p:medium'], ['bogus-class', null],
   ];
   for (const [cls, expected] of cases) test(cls, () => assert.equal(one(cls), expected));
 
@@ -34,7 +36,7 @@ describe('converter: variants and modifiers', () => {
   test('every converted token compiles without diagnostics', () => {
     const classes = cases.filter(([, e]) => e).map(([c]) => c).join(' ');
     const r = convertClasses(classes);
-    const html = `<div class="group"></div><div layout="${r.layout.join(' ')}" space="${r.space.join(' ')}" visual="${r.visual.join(' ')}" listens="${r.listens.join(' ')}"></div>`;
+    const html = `<div layout="group group/card peer"></div><div layout="${r.layout.join(' ')}" space="${r.space.join(' ')}" visual="${r.visual.join(' ')}" listens="${r.listens.join(' ')}"></div>`;
     const out = compileSource(html, { preflight: false });
     assert.deepEqual(out.errors || [], []);
   });
@@ -51,14 +53,13 @@ describe('converter: v4 border radius', () => {
   });
 
   test('applies modifiers to each logical corner, not a hardcoded physical side', () => {
-    assert.equal(one('md:rounded-s-lg!', true),
-      'visual=!tw-md:[border-start-start-radius:var(--r-tw-lg)] !tw-md:[border-end-start-radius:var(--r-tw-lg)]');
+    assert.equal(one('md:rounded-s-lg!', true), 'visual=!tw-md:rounded-s:tw-lg');
     assert.equal(one('rounded-se-xl'), 'visual=[border-start-end-radius:var(--r-medium)]');
-    assert.equal(one('rounded-es-[6px]', true), 'visual=[border-end-start-radius:6px]');
+    assert.equal(one('rounded-es-[6px]', true), 'visual=rounded-es:[6px]');
   });
 
   test('retains custom radius names and unsupported value syntax in both modes', () => {
-    const keep = 'rounded-brand hover:rounded-t-card rounded-(--curve) rounded-[var(--my_curve)] rounded-[length:2rem]';
+    const keep = 'rounded-brand hover:rounded-t-card rounded-[var(--my_curve)] rounded-(--my_curve)';
     for (const exact of [true, false]) {
       assert.deepEqual(convertClasses(keep, { exact }).unknown, keep.split(' '));
       assert.equal(convertHTML(`<div class="${keep}">`, { exact }), `<div class="${keep}">`);

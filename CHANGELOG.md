@@ -4,6 +4,92 @@ All notable changes to SenangStart CSS will be documented in this file.
 
 ---
 
+## [0.5.0] — 2026-11-30
+
+Tailwind CSS v4 parity, CSS-first authoring, and editor tooling.
+
+SenangStart now covers the entire Tailwind CSS v4.3 utility surface. `npm run parity` converts and
+compiles all 23,357 classes and variants in Tailwind's design system. `npm run parity:matrix` renders
+23,402 probes (every class, composition combinations, arbitrary values) in Chromium, Firefox and WebKit
+against Tailwind's own CSS. Every computed property matches. Both run in CI.
+
+### Added
+
+- **CSS-first authoring (Tailwind v4 directives).** Stylesheets processed by the PostCSS plugin, the Vite
+  plugin, `senangstart build|dev --input <css>`, `build({ css, cssFrom })` and the CDN runtime
+  (`<style type="text/senangstart">`) support `@theme` (tokens become utility values and CSS variables),
+  `@utility` (static and `name-*` functional, usable in every attribute, may `@apply`), `@custom-variant`,
+  `@variant`, `@apply` (variants become nested rules; `tw(…)` accepts Tailwind classes), `@source`
+  (`not`, `inline()`), `@config`, `@plugin`, `@reference`, `theme()` / `--theme()` (with opacity and
+  fallbacks; Tailwind's default tokens resolve too), `--spacing()`, `--alpha()`, and `@layer
+  base|components|utilities` mapped to the SenangStart cascade layers.
+- `sen convert` converts stylesheets (`@import "tailwindcss"`, `@tailwind`, `@apply`, `@variant`, `@screen`,
+  `@plugin "@tailwindcss/typography|forms"`), and uses `@theme` tokens and `@utility` names from the
+  converted stylesheets (or `--theme-css <file>`) when converting markup. API: `convertCSS()`, `themeFromCSS()`.
+- A conformance test compiles a Tailwind stylesheet using these directives with Tailwind, converts and
+  builds it with SenangStart, and compares computed styles at rest, hovered, in dark mode and at a wide viewport.
+- **Editor tooling.** `@bookklik/senangstart-css/language` (context-aware completions incl. variants and
+  values, generated CSS on hover, diagnostics with did-you-mean, colour swatches, using the project config)
+  and a typed API. The VS Code extension in `editors/vscode` packages as an installable VSIX with a bundled
+  fallback runtime, nearest-project/multi-root config discovery and live reload, typo quick fixes,
+  editable colour swatches (including modern CSS colours and opacity), settings and workspace trust support.
+  Completions work in unfinished literal attributes and replace complete tokens; diagnostics skip template
+  expressions and use the compiler's validation. `npm run test:editor` verifies registered providers in VS Code.
+- `npm run benchmark`: CSS generation time and output size vs Tailwind v4 for the same design. Typical app
+  (2,344 classes): generation 35 ms vs Tailwind 44 ms; output 23.1 KB vs 22.4 KB min+gzip.
+- hover:/focus:/… rules only carry the parent-capability fallback selectors (`layout="hoverable"` …) when the
+  project uses that capability (smaller output).
+- **Composition.** Filter and backdrop-filter functions, box-shadow layers (`shadow`, `inset-shadow`, `ring`,
+  `ring-offset`, `inset-ring`) and border styles each live in their own non-inheriting `--ss-*` property and
+  stack instead of overriding each other (`blur:small brightness:50`, `shadow:big ring:2`).
+- **New utilities:** logical padding/margin/inset/size/borders/radius/scroll (`p-s`, `m-be`, `inset-e`,
+  `inline`, `max-block`, `border-s-w`, `rounded-ee`, `scroll-m-s`); `shadow-color`, `inset-shadow`,
+  `inset-ring`, `text-shadow-color`, `drop-shadow-color`; `filter:none`, `backdrop-filter:none`;
+  composable gradient masks (`mask-{t|r|b|l|x|y}-{from|to}`, `mask-linear`, `mask-radial`, `mask-conic`, …);
+  `col:` / `row:` placement; `break-before|after|inside`, `box-decoration`; `sr-only` / `not-sr-only`;
+  `flow-root` and the remaining table display types; `font-stretch`, `font-features`, `font-family`,
+  `tab-size`, `list-image`, `wrap-anywhere|break-word|normal`, `diagonal-fractions`, `stacked-fractions`;
+  `translate:` / `skew:` (both axes), `scale-z`, `scale-3d`, `zoom`, `transform-box`, `transform-gpu|cpu|none`;
+  `scrollbar`, `scrollbar-gutter`, `scrollbar-thumb`, `scrollbar-track`; `snap-axis` + `snap-mandatory|proximity`.
+- **Values:** any Tailwind spacing multiple (`p:tw-13`), any fraction (`w:1/5`), viewport units (`h:dvh`),
+  container sizes (`max-w:tw-2xl`), `aspect:3/2`, numeric `z`/filters/`duration`/`delay`, negative
+  `tracking`/`indent`/`outline-offset`/grid lines, `bg-image:linear-45|linear-to-r|conic-90`, start/end
+  alignment, `-safe` alignment, colour keywords for `accent:auto`, `float:start`, `clear:end`, and more.
+- **Variants:** `group-*` / `peer-*` (also named: `group-hover/card:` with `layout="group/card"`), `in-*`,
+  `*:` and `**:`, `nth-*`, `has-<state>`, `supports-*`, `starting:`, `noscript:`, `inert:`, `inverted-colors:`,
+  `pointer-none:`, `any-pointer-*:`, `details-content:`, `only-of-type:`, arbitrary breakpoints
+  (`min-[600px]:`, `max-[600px]:`) and arbitrary container queries (`@[400px]:`).
+- Tailwind v4.3's `mauve`, `olive`, `mist` and `taupe` colour families in the default palette.
+- Converter: a spec-driven Tailwind v4 converter covering every utility; exact mode follows Tailwind's values
+  precisely. Tooling: `scripts/parity-audit.mjs`, `scripts/class-matrix.mjs`, `npm run tw:css` (Tailwind's CSS
+  next to SenangStart's for any class).
+- Documentation: 17 new reference pages and a [Tailwind CSS parity guide](docs/guide/tailwind-parity.md).
+
+### Changed
+
+- `shadow:*` values are inlined (so `shadow-color` can recolour them) and every box-shadow utility writes the
+  composed `box-shadow` list.
+- `space-x/y` and `divide-*` style every child except the last (Tailwind v4 model) and support `:reverse`
+  for both.
+- `@tw-sm` … `@tw-7xl` container variants use Tailwind v4 container sizes (`@tw-md` = 28rem) unless
+  `theme.containers` is set.
+- `group` / `peer` (converter) now produce native `group` / `peer` markers and `group-*` / `peer-*`
+  variants instead of the capability approximation.
+- `transition` / `transition:colors` / `transition:transform` property lists match Tailwind v4 (they include
+  `translate`, `scale`, `rotate`, so SenangStart's composable transforms now animate).
+- `font:sans|serif|mono` and the preflight default font use Tailwind v4.3's font stacks; `font:[Inter]` sets the family (numbers set the weight).
+- The browser JIT budget is 55 KB gzip (53.7 KB, including the CSS directive processor).
+
+### Fixed
+
+- `select:*` and `hyphens:*` emit the `-webkit-` prefixed property Safari needs.
+- Vite dev server: a build finishing after `server.close()` no longer re-opens file watchers (kept the
+  process alive).
+- `max-w:none` / `max-h:none` produced `0px` instead of `none`.
+- A border colour utility could reset `border-style:dashed` back to solid.
+- The converter emitted keywords that don't exist (`whitespace-nowrap`, `hyphens-auto`) and `font-family:` with
+  no matching utility.
+
 ## [0.4.3] — 2026-11-27
 
 ### Changed

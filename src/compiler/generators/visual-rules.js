@@ -18,7 +18,7 @@ const DEFAULT_SATURATE = { none: 0, low: 0.5, normal: 1, high: 1.5, vivid: 2 };
 const DEFAULT_SEPIA = { none: '0%', partial: '50%', full: '100%' };
 const DEFAULT_DROP_SHADOW = { none: 'none', tiny: '0 1px 1px rgba(0,0,0,0.05)', small: '0 1px 2px rgba(0,0,0,0.1), 0 1px 1px rgba(0,0,0,0.06)', medium: '0 4px 3px rgba(0,0,0,0.07), 0 2px 2px rgba(0,0,0,0.06)', big: '0 10px 8px rgba(0,0,0,0.04), 0 4px 3px rgba(0,0,0,0.1)', giant: '0 20px 13px rgba(0,0,0,0.03), 0 8px 5px rgba(0,0,0,0.08)' };
 const DEFAULT_BACKDROP_OPACITY = { invisible: 0, faint: 0.25, half: 0.5, visible: 0.75, solid: 1 };
-const DEFAULT_TRANSITION_PROPERTY = { none: 'none', all: 'all', DEFAULT: 'color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter', colors: 'color, background-color, border-color, text-decoration-color, fill, stroke', opacity: 'opacity', shadow: 'box-shadow', transform: 'transform' };
+const DEFAULT_TRANSITION_PROPERTY = { none: 'none', all: 'all', DEFAULT: 'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events', colors: 'color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to', opacity: 'opacity', shadow: 'box-shadow', transform: 'transform, translate, scale, rotate' };
 const DEFAULT_ANIMATION_DURATION = { instant: '75ms', quick: '100ms', fast: '150ms', normal: '200ms', slow: '300ms', slower: '500ms', lazy: '700ms' };
 const DEFAULT_ANIMATION_DELAY = { instant: '75ms', quick: '100ms', fast: '150ms', normal: '200ms', slow: '300ms', slower: '500ms', lazy: '700ms' };
 const DEFAULT_PERSPECTIVE = { none: 'none', dramatic: '100px', near: '300px', normal: '500px', midrange: '800px', far: '1000px', distant: '1200px' };
@@ -105,7 +105,7 @@ const rules = {
     return `font-size: var(--font-${v}); line-height: var(--font-lh-${v});`;
   },
   font: (v, a) => {
-    const families = { sans:'ui-sans-serif, system-ui, sans-serif', serif:'ui-serif, Georgia, serif', mono:'ui-monospace, monospace' };
+    const families = { sans:'-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"', serif:'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif', mono:'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace' };
     if (families[v]) return `font-family: ${families[v]};`;
     if (a) return `font-weight: ${v};`;
     if (v.startsWith('tw-')) return `font-weight: var(--tw-font-${v.slice(3)});`;

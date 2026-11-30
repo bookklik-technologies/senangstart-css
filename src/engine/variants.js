@@ -46,6 +46,8 @@ export const STATE_VARIANTS = {
   even:            { selector: ':nth-child(even)' },
   'first-of-type': { selector: ':first-of-type' },
   'last-of-type':  { selector: ':last-of-type' },
+  'only-of-type':  { selector: ':only-of-type' },
+  inert:           { selector: ':is([inert], [inert] *)' },
   empty:           { selector: ':empty' },
   // Links & forms
   visited:         { selector: ':visited' },
@@ -72,7 +74,8 @@ export const STATE_VARIANTS = {
   file:            { selector: '::file-selector-button', pseudoElement: true },
   backdrop:        { selector: '::backdrop', pseudoElement: true },
   'first-line':    { selector: '::first-line', pseudoElement: true },
-  'first-letter':  { selector: '::first-letter', pseudoElement: true }
+  'first-letter':  { selector: '::first-letter', pseudoElement: true },
+  'details-content': { selector: '::details-content', pseudoElement: true }
 };
 
 /** Media-feature variants (wrap the rule in an @media block). */
@@ -86,8 +89,49 @@ export const MEDIA_VARIANTS = {
   landscape:        '(orientation: landscape)',
   'pointer-fine':   '(pointer: fine)',
   'pointer-coarse': '(pointer: coarse)',
-  'hover-none':     '(hover: none)'
+  'hover-none':     '(hover: none)',
+  'pointer-none':   '(pointer: none)',
+  'any-pointer-none':   '(any-pointer: none)',
+  'any-pointer-fine':   '(any-pointer: fine)',
+  'any-pointer-coarse': '(any-pointer: coarse)',
+  'inverted-colors': '(inverted-colors: inverted)',
+  noscript:         '(scripting: none)'
 };
+
+/** Tailwind v4 container sizes (`@tw-md` → 28rem) used when theme.containers is not set. */
+const TW_CONTAINER_SIZES = {
+  'tw-3xs': '16rem', 'tw-2xs': '18rem', 'tw-xs': '20rem', 'tw-sm': '24rem', 'tw-md': '28rem', 'tw-lg': '32rem', 'tw-xl': '36rem',
+  'tw-2xl': '42rem', 'tw-3xl': '48rem', 'tw-4xl': '56rem', 'tw-5xl': '64rem', 'tw-6xl': '72rem', 'tw-7xl': '80rem'
+};
+
+const ARBITRARY_LENGTH = /^\[(\d*\.?\d+(?:px|r?em|vw|vh|ch|%))\]$/;
+const SAFE_SELECTOR = /^[A-Za-z0-9 :.#\[\]=()*"'+>~,-]+$/;
+
+/**
+ * Relational variants: group-*, peer-*, in-* (state of an ancestor/sibling)
+ * and * / ** (style children / descendants).
+ * @returns {object|null}
+ */
+function relationVariant(part, config) {
+  if (part === '*') return { type: 'child', name: part, combinator: ' > *' };
+  if (part === '**') return { type: 'child', name: part, combinator: ' *' };
+  const m = /^(group|peer|in)-(.+?)(?:\/([A-Za-z][\w-]*))?$/.exec(part);
+  if (!m) return null;
+  const [, rel, inner, label] = m;
+  if (rel === 'in' && label) return null;
+  let sel = null;
+  if (inner.startsWith('[') && inner.endsWith(']')) {
+    // group-[.is-open]: / in-[.dark]: arbitrary selector (& is the trigger element)
+    const raw = inner.slice(1, -1).replace(/_/g, ' ');
+    if (!SAFE_SELECTOR.test(raw)) return null;
+    sel = raw.includes('&') ? raw : (/^[:.\[#]/.test(raw) ? raw : ` ${raw}`);
+  } else {
+    const p = parseVariant(inner, config);
+    if (!p || p.type !== 'state' || p.pseudoElement) return null;
+    sel = p.selector;
+  }
+  return { type: 'relation', name: part, relation: rel, selector: sel, label: label || null };
+}
 
 const ARBITRARY_ATTR = /^\[([a-z][a-z0-9-]*)(?:=([A-Za-z0-9_ .-]+))?\]$/;
 
@@ -112,6 +156,17 @@ function patternSelector(part) {
     if (m) return m[2] !== undefined ? `[data-${m[1]}="${m[2].replace(/_/g, ' ')}"]` : `[data-${m[1]}]`;
     if (/^[a-z][a-z0-9-]*$/.test(rest)) return `[data-${rest}]`;
     return null;
+  }
+  // nth-3 / nth-last-3 / nth-of-type-2 / nth-last-of-type-2 / nth-[2n+1]
+  const nth = /^nth-(last-)?(of-type-)?(\d+|\[[0-9n+\- _]+\]|\[(?:odd|even)\])$/.exec(part);
+  if (nth) {
+    const arg = nth[3].startsWith('[') ? nth[3].slice(1, -1).replace(/_/g, ' ') : nth[3];
+    return `:nth-${nth[1] ? 'last-' : ''}${nth[2] ? 'of-type' : 'child'}(${arg})`;
+  }
+  // has-checked / has-hover (state of a descendant) → :has(*:checked)
+  if (part.startsWith('has-') && !part.startsWith('has-[')) {
+    const st = STATE_VARIANTS[part.slice(4)];
+    if (st && !st.pseudoElement && !st.selector.startsWith(':where')) return `:has(*${st.selector})`;
   }
   // has-[img] / has-[:checked] / has-[.x] → :has(…)
   if (part.startsWith('has-[') && part.endsWith(']')) {
@@ -242,14 +297,45 @@ export function parseVariant(part, config) {
     return { type: 'state', name: part, selector: st.selector, pseudoElement: !!st.pseudoElement, content: !!st.content };
   }
   if (MEDIA_VARIANTS[part]) return { type: 'media', name: part, query: MEDIA_VARIANTS[part] };
+  if (part === 'starting') return { type: 'starting', name: part };
+
+  // supports-[display:grid] / supports-grid / not-supports-[…]
+  const sup = /^(not-)?supports-(.+)$/.exec(part);
+  if (sup) {
+    let q = sup[2];
+    if (q.startsWith('[') && q.endsWith(']')) {
+      q = q.slice(1, -1).replace(/_/g, ' ');
+      if (!/^[A-Za-z0-9 :()%.,#"'-]+$/.test(q)) return null;
+      if (!/^(not |selector\(|font-|\()/.test(q)) q = q.includes(':') ? `(${q})` : `(${q}: var(--ss))`;
+    } else if (/^[a-z][a-z-]*$/.test(q)) {
+      q = `(${q}: var(--ss))`;
+    } else {
+      return null;
+    }
+    return { type: 'supports', name: part, query: sup[1] ? `not ${q}` : q };
+  }
+
+  // Arbitrary breakpoints: min-[600px]: / max-[600px]:
+  const arbBp = /^(min|max)-(\[.+\])$/.exec(part);
+  if (arbBp) {
+    const len = ARBITRARY_LENGTH.exec(arbBp[2]);
+    if (!len) return null;
+    return arbBp[1] === 'min'
+      ? { type: 'breakpoint', name: part, value: len[1] }
+      : { type: 'max', name: part, to: null, value: len[1] };
+  }
+
 
   // Container queries: @tab:, @max-tab:, @tab/sidebar: (sizes from theme.containers, else theme.screens)
   if (part.startsWith('@') && part.length > 1) {
     const [size, container] = part.slice(1).split('/');
-    const sizes = (config && config.theme && config.theme.containers) || (config && config.theme && config.theme.screens) || DEFAULT_SCREENS;
+    const screens = (config && config.theme && config.theme.screens) || DEFAULT_SCREENS;
+    const sizes = { ...screens, ...TW_CONTAINER_SIZES, ...((config && config.theme && config.theme.containers) || {}) };
     const isMax = size.startsWith('max-');
-    const key = isMax ? size.slice(4) : size;
-    const value = sizes[key];
+    let key = isMax ? size.slice(4) : size;
+    if (key.startsWith('min-')) key = key.slice(4);
+    const arb = ARBITRARY_LENGTH.exec(key);
+    const value = arb ? arb[1] : sizes[key];
     if (!value || value === 'print') return null;
     if (container !== undefined && !/^[a-zA-Z][\w-]*$/.test(container)) return null;
     const px = toPx(value);
@@ -264,6 +350,8 @@ export function parseVariant(part, config) {
     const custom = extensionsFor(config).variants[part];
     if (custom !== undefined) return parseCustomVariant(part, custom);
   }
+  const rel = relationVariant(part, config);
+  if (rel) return rel;
   const pat = patternSelector(part);
   if (pat) return { type: 'state', name: part, selector: pat };
 
@@ -361,7 +449,9 @@ export function variantWeight(variants, config) {
     else if (p.type === 'breakpoint') responsive = Math.max(responsive, 100 + (findBreakpoint(p.name, config)?.index ?? bps.length) * 10);
     else if (p.type === 'max') responsive = Math.max(responsive, 100 + (findBreakpoint(p.to, config)?.index ?? bps.length) * 10 + 5);
     else if (p.type === 'range') responsive = Math.max(responsive, 100 + (findBreakpoint(p.from, config)?.index ?? bps.length) * 10 + 7);
-    else if (p.type === 'state') stateW += 1 + STATE_ORDER.indexOf(p.name);
+    else if (p.type === 'state') stateW += 1 + Math.max(0, STATE_ORDER.indexOf(p.name));
+    else if (p.type === 'relation' || p.type === 'child') stateW += 1;
+    else if (p.type === 'starting' || p.type === 'supports' || p.type === 'media' || p.type === 'container') stateW += 1;
     else if (p.type === 'custom') stateW += customHandlers.get(p.name)?.weight ?? 1;
   }
   weight = stateW + responsive + (hasDark ? 1000 : 0);
@@ -402,7 +492,7 @@ export function getDarkMode(config) {
  * @param {string[]} variants - e.g. ['tab', 'dark', 'hover']
  * @param {Object} config
  * @param {Object} [options]
- * @param {string}   [options.divideSuffix] - suffix for divide utilities (` > :not([hidden]) ~ :not([hidden])`)
+ * @param {string}   [options.divideSuffix] - suffix for divide utilities (` > :not(:last-child)`)
  * @param {string[]} [options.peerIds] - interact ids to emit peer selectors for
  * @param {boolean}  [options.groups=true] - emit group (hoverable/focusable…) selectors
  * @returns {{ selector: string, atRules: string[], weight: number, states: string[] }}

@@ -11,6 +11,7 @@ import { build } from '@bookklik/senangstart-css/node';
 import { convertHTML } from '@bookklik/senangstart-css/converter';
 import vite from '@bookklik/senangstart-css/vite';
 import postcss from '@bookklik/senangstart-css/postcss';
+import { createLanguageService } from '@bookklik/senangstart-css/language';
 
 const require = createRequire(import.meta.url);
 const source = '<main layout="grid" space="p:large"></main>';
@@ -21,6 +22,10 @@ assert.equal(require('@bookklik/senangstart-css').compileSource(source).css, com
 assert.match(convertHTML('<p class="p-4"></p>'), /space="p:medium"/);
 assert.equal(vite().name, 'senangstart');
 assert.equal(postcss().postcssPlugin, 'senangstart');
+const language = createLanguageService();
+assert.ok(language.complete('<div space="p:me', 16).some((item) => item.insertText === 'p:medium'));
+assert.equal(language.diagnose('<div visual="bg:primry">')[0].replacement, 'bg:primary');
+assert.equal(language.colors('<div visual="bg:[#abc]/50">')[0].rgba.alpha, .5);
 const manifest = require('@bookklik/senangstart-css/package.json');
 const dir = mkdtempSync(join(tmpdir(), 'senang-consumer-'));
 try {

@@ -880,7 +880,7 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('box-shadow: var(--shadow-medium)'));
+        assert.ok(css.includes('--ss-shadow: 0 4px 6px var(--ss-shadow-color, rgba(0,0,0,0.1))') && css.includes('box-shadow: var(--ss-inset-shadow'));
       });
       
     });
@@ -892,9 +892,9 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
+        assert.ok(css.includes('> :not(:last-child)'));
         assert.ok(css.includes('border-color: var(--c-primary)'));
-        assert.ok(css.includes('border-style: solid'));
+        assert.ok(css.includes('border-style: var(--ss-border-style, solid)'));
       });
       
       it('generates divide-x', () => {
@@ -902,11 +902,11 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
+        assert.ok(css.includes('> :not(:last-child)'));
         assert.ok(css.includes('border-left-color: var(--c-gray-300)'));
         assert.ok(css.includes('border-right-color: var(--c-gray-300)'));
-        assert.ok(css.includes('border-left-style: solid'));
-        assert.ok(css.includes('border-right-style: solid'));
+        assert.ok(css.includes('border-left-style: var(--ss-border-style, solid)'));
+        assert.ok(css.includes('border-right-style: var(--ss-border-style, solid)'));
       });
       
       it('generates divide-y', () => {
@@ -914,11 +914,11 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
+        assert.ok(css.includes('> :not(:last-child)'));
         assert.ok(css.includes('border-top-color: var(--c-danger)'));
         assert.ok(css.includes('border-bottom-color: var(--c-danger)'));
-        assert.ok(css.includes('border-top-style: solid'));
-        assert.ok(css.includes('border-bottom-style: solid'));
+        assert.ok(css.includes('border-top-style: var(--ss-border-style, solid)'));
+        assert.ok(css.includes('border-bottom-style: var(--ss-border-style, solid)'));
       });
       
       it('generates divide width', () => {
@@ -926,11 +926,11 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
-        assert.ok(css.includes('border-top-width: calc(var(--s-thin) * (1 - var(--ss-divide-y-reverse)))'));
-        assert.ok(css.includes('border-bottom-width: calc(var(--s-thin) * var(--ss-divide-y-reverse))'));
-        assert.ok(css.includes('border-left-width: calc(var(--s-thin) * (1 - var(--ss-divide-x-reverse)))'));
-        assert.ok(css.includes('border-right-width: calc(var(--s-thin) * var(--ss-divide-x-reverse))'));
+        assert.ok(css.includes('> :not(:last-child)'));
+        assert.ok(css.includes('border-block-start-width: calc(var(--s-thin) * var(--ss-divide-y-reverse, 0))'));
+        assert.ok(css.includes('border-block-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-y-reverse, 0)))'));
+        assert.ok(css.includes('border-inline-start-width: calc(var(--s-thin) * var(--ss-divide-x-reverse, 0))'));
+        assert.ok(css.includes('border-inline-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-x-reverse, 0)))'));
       });
       
       it('generates divide-x-w', () => {
@@ -938,9 +938,9 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
-        assert.ok(css.includes('border-right-width: calc(var(--s-regular) * var(--ss-divide-x-reverse))'));
-        assert.ok(css.includes('border-left-width: calc(var(--s-regular) * (1 - var(--ss-divide-x-reverse)))'));
+        assert.ok(css.includes('> :not(:last-child)'));
+        assert.ok(css.includes('border-inline-start-width: calc(var(--s-regular) * var(--ss-divide-x-reverse, 0))'));
+        assert.ok(css.includes('border-inline-end-width: calc(var(--s-regular) * calc(1 - var(--ss-divide-x-reverse, 0)))'));
       });
       
       it('generates divide-y-w', () => {
@@ -948,9 +948,9 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
-        assert.ok(css.includes('border-bottom-width: calc(var(--s-thick) * var(--ss-divide-y-reverse))'));
-        assert.ok(css.includes('border-top-width: calc(var(--s-thick) * (1 - var(--ss-divide-y-reverse)))'));
+        assert.ok(css.includes('> :not(:last-child)'));
+        assert.ok(css.includes('border-block-start-width: calc(var(--s-thick) * var(--ss-divide-y-reverse, 0))'));
+        assert.ok(css.includes('border-block-end-width: calc(var(--s-thick) * calc(1 - var(--ss-divide-y-reverse, 0)))'));
       });
       
       it('generates divide style', () => {
@@ -958,7 +958,7 @@ describe('CSS Generator', () => {
         const config = createTestConfig();
         const css = generateCSS([token], config);
         
-        assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])'));
+        assert.ok(css.includes('> :not(:last-child)'));
         assert.ok(css.includes('border-style: dashed'));
       });
       
@@ -1637,35 +1637,35 @@ describe('CSS Generator', () => {
       const token = { property: 'backdrop-saturate', value: 'vivid', attrType: 'visual', raw: 'backdrop-saturate:vivid' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: saturate(2)'));
+      assert.ok(css.includes('--ss-backdrop-saturate: saturate(2)'));
     });
 
     it('generates backdrop-sepia', () => {
       const token = { property: 'backdrop-sepia', value: 'full', attrType: 'visual', raw: 'backdrop-sepia:full' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: sepia(100%)'));
+      assert.ok(css.includes('--ss-backdrop-sepia: sepia(100%)'));
     });
 
     it('generates backdrop-hue-rotate', () => {
       const token = { property: 'backdrop-hue-rotate', value: '90', attrType: 'visual', raw: 'backdrop-hue-rotate:90' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: hue-rotate(90deg)'));
+      assert.ok(css.includes('--ss-backdrop-hue-rotate: hue-rotate(90deg)'));
     });
 
     it('generates backdrop-invert', () => {
       const token = { property: 'backdrop-invert', value: 'full', attrType: 'visual', raw: 'backdrop-invert:full' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: invert(100%)'));
+      assert.ok(css.includes('--ss-backdrop-invert: invert(100%)'));
     });
 
     it('generates backdrop-opacity', () => {
       const token = { property: 'backdrop-opacity', value: 'half', attrType: 'visual', raw: 'backdrop-opacity:half' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: opacity(0.5)'));
+      assert.ok(css.includes('--ss-backdrop-opacity: opacity(0.5)'));
     });
 
   });
@@ -1676,91 +1676,91 @@ describe('CSS Generator', () => {
       const token = { property: 'brightness', value: 'vivid', attrType: 'visual', raw: 'brightness:vivid' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: brightness(1.5)'));
+      assert.ok(css.includes('--ss-brightness: brightness(1.5)'));
     });
 
     it('generates contrast', () => {
       const token = { property: 'contrast', value: 'high', attrType: 'visual', raw: 'contrast:high' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: contrast(1.25)'));
+      assert.ok(css.includes('--ss-contrast: contrast(1.25)'));
     });
 
     it('generates drop-shadow', () => {
       const token = { property: 'drop-shadow', value: 'medium', attrType: 'visual', raw: 'drop-shadow:medium' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: drop-shadow('));
+      assert.ok(css.includes('--ss-drop-shadow: drop-shadow('));
     });
 
     it('generates grayscale', () => {
       const token = { property: 'grayscale', value: 'full', attrType: 'visual', raw: 'grayscale:full' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: grayscale(100%)'));
+      assert.ok(css.includes('--ss-grayscale: grayscale(100%)'));
     });
 
     it('generates hue-rotate', () => {
       const token = { property: 'hue-rotate', value: '180', attrType: 'visual', raw: 'hue-rotate:180' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: hue-rotate(180deg)'));
+      assert.ok(css.includes('--ss-hue-rotate: hue-rotate(180deg)'));
     });
 
     it('generates invert', () => {
       const token = { property: 'invert', value: 'full', attrType: 'visual', raw: 'invert:full' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: invert(100%)'));
+      assert.ok(css.includes('--ss-invert: invert(100%)'));
     });
 
     it('generates saturate', () => {
       const token = { property: 'saturate', value: 'vivid', attrType: 'visual', raw: 'saturate:vivid' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: saturate(2)'));
+      assert.ok(css.includes('--ss-saturate: saturate(2)'));
     });
 
     it('generates sepia', () => {
       const token = { property: 'sepia', value: 'full', attrType: 'visual', raw: 'sepia:full' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: sepia(100%)'));
+      assert.ok(css.includes('--ss-sepia: sepia(100%)'));
     });
 
     it('generates backdrop-blur', () => {
       const token = { property: 'backdrop-blur', value: 'big', attrType: 'visual', raw: 'backdrop-blur:big' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: blur(12px)'));
+      assert.ok(css.includes('--ss-backdrop-blur: blur(12px)'));
     });
 
     it('generates backdrop-brightness', () => {
       const token = { property: 'backdrop-brightness', value: 'bright', attrType: 'visual', raw: 'backdrop-brightness:bright' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: brightness(1.25)'));
+      assert.ok(css.includes('--ss-backdrop-brightness: brightness(1.25)'));
     });
 
     it('generates backdrop-contrast', () => {
       const token = { property: 'backdrop-contrast', value: 'max', attrType: 'visual', raw: 'backdrop-contrast:max' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: contrast(1.5)'));
+      assert.ok(css.includes('--ss-backdrop-contrast: contrast(1.5)'));
     });
 
     it('generates backdrop-grayscale', () => {
       const token = { property: 'backdrop-grayscale', value: 'partial', attrType: 'visual', raw: 'backdrop-grayscale:partial' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('backdrop-filter: grayscale(50%)'));
+      assert.ok(css.includes('--ss-backdrop-grayscale: grayscale(50%)'));
     });
 
     it('generates blur filter', () => {
       const token = { property: 'blur', value: 'big', attrType: 'visual', raw: 'blur:big' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('filter: blur(12px)'));
+      assert.ok(css.includes('--ss-blur: blur(12px)'));
     });
 
     it('generates mask-size', () => {
@@ -2099,7 +2099,7 @@ describe('CSS Generator', () => {
       const token = { property: 'font', value: 'sans', attrType: 'visual', raw: 'font:sans' };
       const config = createTestConfig();
       const css = generateCSS([token], config);
-      assert.ok(css.includes('font-family: ui-sans-serif'));
+      assert.ok(css.includes('font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"'));
     });
 
     it('generates font-family mono', () => {
@@ -2699,7 +2699,7 @@ describe('CSS Generator', () => {
       const config = createTestConfig();
       const css = generateCSS([token], config);
       // Divide utilities with state add the pseudo-class to the child selector
-      assert.ok(css.includes('> :not([hidden]) ~ :not([hidden])):hover'), 'Should include divide child selector with hover'); // 0.4.0: :where() wrapper
+      assert.ok(css.includes('> :not(:last-child)):hover'), 'Should include divide child selector with hover'); // 0.4.0: :where() wrapper
       assert.ok(css.includes('border-color: var(--c-primary)'));
     });
 

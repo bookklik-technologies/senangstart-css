@@ -18,6 +18,26 @@ async function getJitStyle(page) {
 
 test.describe('JIT engine', () => {
 
+  test('<style type="text/senangstart">: @theme, @utility, @custom-variant, @apply, @variant, --spacing()', async ({ page }) => {
+    const errors = [];
+    page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') errors.push(msg.text()); });
+    await page.goto('/tests/jit-browser/fixtures/directives.html');
+    await page.waitForFunction(() => window.SenangStart && window.SenangStart.css());
+    const styles = await page.evaluate(() => {
+      const b = getComputedStyle(document.getElementById('btn'));
+      const g = getComputedStyle(document.getElementById('glass'));
+      return { bg: b.backgroundColor, color: b.color, pad: b.paddingTop, mt: b.marginTop, radius: b.borderTopLeftRadius, glass: g.backdropFilter, glassBg: g.backgroundColor };
+    });
+    expect(styles.bg).toBe('rgb(255, 102, 0)');
+    expect(styles.color).toBe('rgb(0, 0, 128)');   // @variant theme-midnight wins over text:white
+    expect(styles.pad).toBe('16px');
+    expect(styles.mt).toBe('8px');
+    expect(styles.radius).toBe('16px');
+    expect(styles.glass).toBe('blur(12px)');
+    expect(styles.glassBg).toBe('rgb(255, 102, 0)');
+    expect(errors).toEqual([]);
+  });
+
   test('injects compiled CSS into <head> on load', async ({ page }) => {
     const consoleMessages = [];
     page.on('console', msg => consoleMessages.push(msg.text()));

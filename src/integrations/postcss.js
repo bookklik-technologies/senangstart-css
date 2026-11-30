@@ -23,7 +23,8 @@ import {
   toBuildOptions,
   runBuild,
   formatDiagnostic,
-  contentWatchTargets
+  contentWatchTargets,
+  hasAuthoringDirectives
 } from './shared.js';
 
 const IMPORT_PARAMS_RE = /^(?:url\(\s*)?(['"]?)senangstart\1\s*\)?$/;
@@ -46,11 +47,15 @@ export function senangstart(options = {}) {
       root.walkAtRules((rule) => {
         if (isDirective(rule)) directives.push(rule);
       });
-      if (directives.length === 0) return;
+      // @theme / @apply / @utility / theme() …: the whole stylesheet is processed
+      const source = hasAuthoringDirectives(root.toString()) ? root.toString() : null;
+      if (directives.length === 0 && source === null) return;
 
       const cwd = resolve(options.cwd || process.cwd());
       const from = result.opts.from;
-      const r = await runBuild(toBuildOptions(options, { cwd, fresh: options.fresh !== false }));
+      const buildOptions = toBuildOptions(options, { cwd, fresh: options.fresh !== false });
+      if (source !== null) { buildOptions.css = source; if (from) buildOptions.cssFrom = from; }
+      const r = await runBuild(buildOptions);
 
       // Dependency messages first, so watchers track files even when we fail.
       const messages = result.messages;
@@ -64,7 +69,7 @@ export function senangstart(options = {}) {
         messages.push({ type: 'dir-dependency', plugin: PLUGIN_NAME, dir, glob, parent: from });
       }
 
-      const anchor = directives[0];
+      const anchor = directives[0] || root.first || root;
       for (const w of r.warnings) result.warn(formatDiagnostic(w, cwd), { node: anchor, plugin: PLUGIN_NAME });
       if (r.errors.length > 0) {
         const lines = r.errors.map((d) => formatDiagnostic(d, cwd));
@@ -77,6 +82,12 @@ export function senangstart(options = {}) {
         for (const l of lines) result.warn(l, { node: anchor, plugin: PLUGIN_NAME });
       }
 
+      if (source !== null) {
+        const processed = postcss.parse(r.css, { from });
+        root.removeAll();
+        root.append(processed.nodes);
+        return;
+      }
       const generated = r.css ? postcss.parse(r.css, { from: undefined }) : null;
       directives.forEach((rule, i) => {
         if (i === 0 && generated) {

@@ -15,6 +15,7 @@
       "@bookklik/senangstart-css": ["../../types/index.d.ts"],
       "@bookklik/senangstart-css/typed": ["../../types/typed.d.ts"],
       "@bookklik/senangstart-css/attributes": ["../../types/attributes.d.ts"],
+      "@bookklik/senangstart-css/language": ["../../types/language.d.ts"],
       "@bookklik/senangstart-css/react": ["../../types/react.d.ts"],
       "@bookklik/senangstart-css/vue": ["../../types/vue.d.ts"],
       "@bookklik/senangstart-css/svelte": ["../../types/svelte.d.ts"],

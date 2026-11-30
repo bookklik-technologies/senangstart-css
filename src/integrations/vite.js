@@ -29,7 +29,8 @@ import {
   formatDiagnostic,
   contentWatchTargets,
   isIgnoredPath,
-  isInside
+  isInside,
+  hasAuthoringDirectives
 } from './shared.js';
 
 /** Resolved id for the virtual module. Ends in .css so Vite's CSS pipeline handles it. */
@@ -50,6 +51,7 @@ export function senangstart(options = {}) {
   let outDirs = [];
   let buildWatch = null;
   let watchClosed = false;
+  let serverClosed = false;
   const buildEntries = new Set();
 
   /** @type {import('../node.js').BuildResult|null} */
@@ -109,7 +111,8 @@ export function senangstart(options = {}) {
   }
 
   function syncDevWatcher() {
-    if (!server || !result) return;
+    // A build that finishes after the dev server closed must not re-open file watchers.
+    if (!server || !result || serverClosed) return;
     const targets = [...result.files];
     if (configPath) targets.push(configPath);
     // Vite already watches its root; add glob bases that live outside it.
@@ -253,6 +256,12 @@ export function senangstart(options = {}) {
 
     configureServer(devServer) {
       server = devServer;
+      serverClosed = false;
+      const close = devServer.close.bind(devServer);
+      devServer.close = async (...args) => {
+        serverClosed = true;
+        return close(...args);
+      };
       server.watcher.on('change', (p) => onWatchEvent('change', p));
       server.watcher.on('add', (p) => onWatchEvent('add', p));
       server.watcher.on('unlink', (p) => onWatchEvent('unlink', p));
@@ -304,6 +313,19 @@ export function senangstart(options = {}) {
     async transform(code, id) {
       if (id.startsWith(RESOLVED_VIRTUAL_ID)) return null;
       if (!CSS_LANG_RE.test(id) || SKIP_QUERY_RE.test(id)) return null;
+      if (hasAuthoringDirectives(code)) {
+        // @theme / @apply / @utility / theme() …: process the whole stylesheet
+        dependents.add(id.split('?')[0]);
+        const r = await runBuild({ ...toBuildOptions(options, { cwd: cwd(), minify: false }), css: code, cssFrom: id.split('?')[0] });
+        if (isBuild) for (const f of r.files) this.addWatchFile(f);
+        for (const w of r.warnings) if (w.code !== 'no-sources') this.warn(formatDiagnostic(w, cwd()));
+        if (r.errors.length) {
+          const lines = r.errors.map((d) => formatDiagnostic(d, cwd()));
+          if (isBuild && !options.ignoreInvalid) this.error(`[senangstart] ${lines.join('\n  ')}`);
+          for (const l of lines) this.warn(l);
+        }
+        return { code: r.css, map: null };
+      }
       if (!hasDirective(code)) {
         buildEntries.delete(id);
         return null;

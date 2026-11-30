@@ -103,8 +103,8 @@ test('convert-tailwind coverage', async (t) => {
     assert.deepStrictEqual(convertClass('p-unknown'), { category: 'space', value: 'p:[unknown]' });
 
     // Border width exact mode
-    assert.deepStrictEqual(convertClass('border-2', { exact: true }), { category: 'visual', value: 'border-w:regular' }); // border widths are px, not the spacing scale
-    assert.deepStrictEqual(convertClass('border-t-2', { exact: true }), { category: 'visual', value: 'border-t-w:regular' });
+    assert.deepStrictEqual(convertClass('border-2', { exact: true }), { category: 'visual', value: 'border-w:2' }); // border widths are px (border-w:2 → 2px)
+    assert.deepStrictEqual(convertClass('border-t-2', { exact: true }), { category: 'visual', value: 'border-t-w:2' });
 
     // Other utilities
     assert.deepStrictEqual(convertClass('border-red-500'), { category: 'visual', value: 'border:red-500' });

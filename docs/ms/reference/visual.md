@@ -25,6 +25,7 @@ Atribut `visual` mengawal warna, tekstur, tipografi, dan penampilan.
 - [Ketinggian Baris](./visual/line-height) - `leading:tight`, `leading:relaxed`
 - [Line Clamp](./visual/line-clamp) - `line-clamp:1`, `line-clamp:2`, `line-clamp:3`
 - [Kata Kunci Tipografi](./visual/typography-keywords) - `prose`, `heading`, `body`
+- [Butiran Tipografi](./visual/typography-details) - Regangan fon, ciri fon dan pembalutan teks
 
 ## Pemformatan Teks
 
@@ -50,16 +51,21 @@ Atribut `visual` mengawal warna, tekstur, tipografi, dan penampilan.
 - [Warna Sempadan](./visual/border) - `border:grey`, `border:primary`
 - [Lebar Sempadan](./visual/border-width) - `border-w:thin`, `border-w:thick`
 - [Radius Sempadan](./visual/border-radius) - `rounded:small`, `rounded:big`, `rounded:round`
+- [Jejari Logik](./visual/logical-radius) - Sudut mengikut arah tulisan
 - [Gaya Sempadan](./visual/border-style) - `border-solid`, `border-dashed`, `border-dotted`
+- [Sempadan Logik](./visual/logical-borders) - Sempadan pada sisi sebaris dan blok
 
 ## Kesan
 
 - [Bayang Kotak](./visual/box-shadow) - `shadow:small`, `shadow:medium`, `shadow:big`
+- [Lapisan Bayang & Cincin](./visual/shadow-layers) - Gabungkan bayang, cincin dan lapisan inset
 - [Garis Luar](./visual/outline) - `outline:none`, `outline:primary`
 - [Bayang Teks](./visual/text-shadow) - `text-shadow:small`, `text-shadow:medium`
+- [Warna Bayang](./visual/effect-colors) - Warna untuk kesan bayang
 - [Kelegapan](./visual/opacity) - `opacity:[0.5]`, `opacity:[0]`
 - [Mod Campuran](./visual/blend-modes) - `mix-blend:multiply`, `mix-blend:overlay`
 - [Topeng](./visual/mask) - `mask-image:[url]`
+- [Topeng Kecerunan](./visual/gradient-masks) - Pudaran linear, jejari dan tepi
 
 ## Penapis
 
@@ -72,6 +78,7 @@ Atribut `visual` mengawal warna, tekstur, tipografi, dan penampilan.
 - [Songsang](./visual/filter-invert) - `invert`, `invert:[0.5]`
 - [Ketepuan](./visual/filter-saturate) - `saturate:[0.5]`, `saturate:[2]`
 - [Sepia](./visual/filter-sepia) - `sepia`, `sepia:[0.5]`
+- [Set Semula Penapis](./visual/filter-reset) - Set semula penapis dan penapis latar belakang
 
 ## Penapis Latar Belakang
 
@@ -109,6 +116,7 @@ Atribut `visual` mengawal warna, tekstur, tipografi, dan penampilan.
 - [Terjemah](./visual/transform-translate) - `translate-x:[10px]`, `translate-y:[20px]`
 - [Senget](./visual/transform-skew) - `skew-x:[5deg]`, `skew-y:[10deg]`
 - [Asal](./visual/transform-origin) - `origin:center`, `origin:top-left`
+- [Transform Tambahan](./visual/transform-extras) - Gabungan paksi dan pemaparan transformasi
 
 ## Transform 3D
 
@@ -133,6 +141,7 @@ Atribut `visual` mengawal warna, tekstur, tipografi, dan penampilan.
 - [Penjajaran Snap](./visual/scroll-snap-align) - `snap:start`, `snap:center`
 - [Hentian Snap](./visual/scroll-snap-stop) - `snap-stop:normal`, `snap-stop:always`
 - [Jenis Snap](./visual/scroll-snap-type) - `snap:x`, `snap:y`, `snap:mandatory`
+- [Bar Skrol & Snap](./visual/scroll-extras) - Gaya bar skrol dan snap skrol
 - [Tindakan Sentuh](./visual/touch-action) - `touch:none`, `touch:pan-x`
 - [Pilihan Pengguna](./visual/user-select) - `select:none`, `select:all`
 - [Will Change](./visual/will-change) - `will-change:transform`, `will-change:opacity`

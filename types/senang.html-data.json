@@ -1038,6 +1038,10 @@
           "description": "Float right"
         },
         {
+          "name": "flow-root",
+          "description": "flow-root"
+        },
+        {
           "name": "grid",
           "description": "Grid container"
         },
@@ -1200,6 +1204,10 @@
         {
           "name": "inline-grid",
           "description": "Inline grid container"
+        },
+        {
+          "name": "inline-table",
+          "description": "inline-table"
         },
         {
           "name": "inset-x:big",
@@ -1878,6 +1886,10 @@
           "description": "List item element"
         },
         {
+          "name": "not-sr-only",
+          "description": "Undo sr-only (e.g. on focus)"
+        },
+        {
           "name": "nowrap",
           "description": "Prevent wrapping"
         },
@@ -2338,6 +2350,10 @@
           "description": "Prevent shrinking"
         },
         {
+          "name": "sr-only",
+          "description": "Visually hidden, still announced"
+        },
+        {
           "name": "start",
           "description": "Align to start"
         },
@@ -2354,12 +2370,36 @@
           "description": "Table element"
         },
         {
+          "name": "table-caption",
+          "description": "table-caption"
+        },
+        {
           "name": "table-cell",
           "description": "Table cell element"
         },
         {
+          "name": "table-column",
+          "description": "table-column"
+        },
+        {
+          "name": "table-column-group",
+          "description": "table-column-group"
+        },
+        {
+          "name": "table-footer-group",
+          "description": "table-footer-group"
+        },
+        {
+          "name": "table-header-group",
+          "description": "table-header-group"
+        },
+        {
           "name": "table-row",
           "description": "Table row element"
+        },
+        {
+          "name": "table-row-group",
+          "description": "table-row-group"
         },
         {
           "name": "table:auto",
@@ -5818,8 +5858,20 @@
           "description": "bg colour lime-500 (any family-shade works, e.g. bg:amber-50)"
         },
         {
+          "name": "bg:mauve-500",
+          "description": "bg colour mauve-500 (any family-shade works, e.g. bg:amber-50)"
+        },
+        {
+          "name": "bg:mist-500",
+          "description": "bg colour mist-500 (any family-shade works, e.g. bg:amber-50)"
+        },
+        {
           "name": "bg:neutral-500",
           "description": "bg colour neutral-500 (any family-shade works, e.g. bg:amber-50)"
+        },
+        {
+          "name": "bg:olive-500",
+          "description": "bg colour olive-500 (any family-shade works, e.g. bg:amber-50)"
         },
         {
           "name": "bg:orange-500",
@@ -5864,6 +5916,10 @@
         {
           "name": "bg:success",
           "description": "bg colour success (any family-shade works, e.g. bg:amber-50)"
+        },
+        {
+          "name": "bg:taupe-500",
+          "description": "bg colour taupe-500 (any family-shade works, e.g. bg:amber-50)"
         },
         {
           "name": "bg:teal-500",
@@ -6654,8 +6710,20 @@
           "description": "border colour lime-500 (any family-shade works, e.g. border:amber-50)"
         },
         {
+          "name": "border:mauve-500",
+          "description": "border colour mauve-500 (any family-shade works, e.g. border:amber-50)"
+        },
+        {
+          "name": "border:mist-500",
+          "description": "border colour mist-500 (any family-shade works, e.g. border:amber-50)"
+        },
+        {
           "name": "border:neutral-500",
           "description": "border colour neutral-500 (any family-shade works, e.g. border:amber-50)"
+        },
+        {
+          "name": "border:olive-500",
+          "description": "border colour olive-500 (any family-shade works, e.g. border:amber-50)"
         },
         {
           "name": "border:orange-500",
@@ -6700,6 +6768,10 @@
         {
           "name": "border:success",
           "description": "border colour success (any family-shade works, e.g. border:amber-50)"
+        },
+        {
+          "name": "border:taupe-500",
+          "description": "border colour taupe-500 (any family-shade works, e.g. border:amber-50)"
         },
         {
           "name": "border:teal-500",
@@ -9502,8 +9574,20 @@
           "description": "text colour lime-500 (any family-shade works, e.g. text:amber-50)"
         },
         {
+          "name": "text:mauve-500",
+          "description": "text colour mauve-500 (any family-shade works, e.g. text:amber-50)"
+        },
+        {
+          "name": "text:mist-500",
+          "description": "text colour mist-500 (any family-shade works, e.g. text:amber-50)"
+        },
+        {
           "name": "text:neutral-500",
           "description": "text colour neutral-500 (any family-shade works, e.g. text:amber-50)"
+        },
+        {
+          "name": "text:olive-500",
+          "description": "text colour olive-500 (any family-shade works, e.g. text:amber-50)"
         },
         {
           "name": "text:orange-500",
@@ -9552,6 +9636,10 @@
         {
           "name": "text:success",
           "description": "text colour success (any family-shade works, e.g. text:amber-50)"
+        },
+        {
+          "name": "text:taupe-500",
+          "description": "text colour taupe-500 (any family-shade works, e.g. text:amber-50)"
         },
         {
           "name": "text:teal-500",

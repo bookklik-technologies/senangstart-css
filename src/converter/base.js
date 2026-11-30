@@ -398,17 +398,10 @@ export function convertBase(baseClass, exact) {
   const prefix = '';
   const extraAttr = null;
 
-  // Handle 'group' class mapping
-  if (baseClass === 'group') {
-    return { cat: 'layout', val: 'hoverable focusable pressable expandable' };
-  }
-
-  // Handle 'peer' class mapping
-  if (baseClass === 'peer') {
-    return [
-      { cat: 'layout', val: 'hoverable focusable pressable expandable' },
-      { cat: 'interact', val: 'peer' }
-    ];
+  // group / peer (optionally named: group/card) → native SenangStart markers
+  // that the group-* / peer-* variants target.
+  if (/^(group|peer)(\/[A-Za-z][\w-]*)?$/.test(baseClass)) {
+    return { cat: 'layout', val: baseClass };
   }
 
   // Helper to attach extra attributes (like listens="peer")

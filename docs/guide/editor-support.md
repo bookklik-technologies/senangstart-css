@@ -1,6 +1,6 @@
 # Editor Support
 
-SenangStart ships editor data with the npm package — no extension required. Everything below lives in `node_modules/@bookklik/senangstart-css/types/` and `…/schema/`.
+The npm package includes static HTML data, framework attribute types, config schemas, and a typed language service. Static editor support works without an extension; the VS Code extension adds project-aware completions, diagnostics, hover and colour tools.
 
 | What | Where it helps | Shipped file / entry |
 |------|----------------|----------------------|
@@ -9,6 +9,45 @@ SenangStart ships editor data with the npm package — no extension required. Ev
 | Compile-time token validation | TS/TSX | `/typed` (`ss.*` helpers) |
 | Config completions + validation | `senangstart.config.*` | `/node` (`Config`, `defineConfig`), `/schema` |
 | Machine-readable token data | custom tooling, LLM prompts | `types/senang-data.json` (`/data`) |
+| Context-aware editor features | VS Code extension and other editor integrations | `/language` (JavaScript API + TypeScript declarations) |
+
+## VS Code extension
+
+The VS Code extension provides completions that understand variants and values (`tab:hover:p:` → `medium`…), generated CSS on hover, live diagnostics with typo quick fixes, and editable colour swatches. It supports HTML, JSX/TSX, JavaScript/TypeScript templates, Vue, Svelte, Astro, PHP and Blade, including literal JSX/Vue bindings and unfinished quoted attributes.
+
+Build and install from the repository root (Node 22+):
+
+```sh
+npm ci
+npm run package:editor
+code --install-extension .release/senangstart-css-0.5.0.vsix
+```
+
+Alternatively, select **Extensions: Install from VSIX…**. The extension bundles a fallback runtime, so it works without a project dependency. It prefers the project's installed language API and discovers the nearest `senangstart.config.*` between the document and workspace folder. Nested projects and multi-folder workspaces keep their own themes and prefixes. Config creation, changes and deletion reload the project. If config loading fails, features pause and the reason appears in **SenangStart CSS: Show Output**.
+
+Settings: `senangstart.enable`, `senangstart.validate`, and `senangstart.colorDecorators` default to `true`; `senangstart.configFile` overrides discovery with an absolute or workspace-relative path. Use **SenangStart CSS: Reload Project** to refresh manually. Reload the VS Code window after upgrading the project package or changing an imported config helper, since Node caches those modules.
+
+In untrusted workspaces, the extension uses bundled defaults without executing workspace packages or configuration. TypeScript configs require an extension host with Node type stripping. Computed expressions are skipped; diagnostics for statically written tokens follow the compiler.
+
+### Language service API
+
+Other editors can use the typed, editor-independent service:
+
+```ts
+import { createLanguageService } from '@bookklik/senangstart-css/language';
+import { loadConfig } from '@bookklik/senangstart-css/node';
+
+const { config } = await loadConfig(undefined, { cwd: process.cwd() });
+const service = createLanguageService(config);
+const source = '<div space="tab:hover:p:me">';
+const items = service.complete(source, source.indexOf('me') + 2);
+// Apply an item's insertText to its [start, end) range.
+const diagnostics = service.diagnose(source);
+const hover = service.hover(source, source.indexOf('tab:'));
+const colors = service.colors('<div visual="bg:primary/50">');
+```
+
+All offsets are UTF-16, matching VS Code and JavaScript strings. Completion ranges cover the whole token; colour ranges cover only the utility value (including an opacity modifier). Diagnostics expose an optional validated `replacement` for quick fixes. Create a fresh service after configuration changes. The standalone API accepts resolved configuration; it does not watch files itself.
 
 ## HTML completions (VS Code)
 
@@ -135,4 +174,4 @@ The schema is also exported as `@bookklik/senangstart-css/schema` for tools that
 
 ## Diagnostics while you type
 
-Editors only know the token lists above. The authoritative check is the build: unknown tokens are reported with `file:line` by `senangstart dev`, the [Vite plugin](/guide/integrations#vite) (dev warnings / build errors) and the [PostCSS plugin](/guide/integrations#postcss).
+The VS Code extension validates static utility tokens while you type and offers spelling fixes when a corrected token compiles. Without the extension, editor custom data provides static token lists. The authoritative project check remains the build: unknown tokens are reported with `file:line` by `senangstart dev`, the [Vite plugin](/guide/integrations#vite) (dev warnings / build errors) and the [PostCSS plugin](/guide/integrations#postcss).

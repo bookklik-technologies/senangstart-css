@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { COLOR_PALETTE } from '../../../src/config/colors.js';
 
 describe('COLOR_PALETTE', () => {
-  it('has 252 color entries', () => {
-    assert.equal(Object.keys(COLOR_PALETTE).length, 252);
+  it('has 296 color entries (incl. Tailwind v4.3 mauve/olive/mist/taupe)', () => {
+    assert.equal(Object.keys(COLOR_PALETTE).length, 296);
   });
 
   it('contains base colors', () => {

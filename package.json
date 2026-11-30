@@ -1,6 +1,6 @@
 {
   "name": "@bookklik/senangstart-css",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Fluent Style Utilities for Humans and AI",
   "type": "module",
   "main": "./dist/senangstart-css.cjs",
@@ -64,6 +64,11 @@
     "./data": "./types/senang-data.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json",
+    "./language": {
+      "types": "./types/language.d.ts",
+      "import": "./src/language/service.js",
+      "default": "./src/language/service.js"
+    },
     "./converter": {
       "types": "./types/converter.d.ts",
       "import": "./src/converter/index.js",
@@ -96,6 +101,9 @@
     "dev": "node src/cli/index.js dev",
     "build": "npm run build:dist && npm run docs:generate && npm run docs:syntax && npm run docs:llms && npm run docs:build",
     "build:dist": "node scripts/build-dist.js",
+    "build:editor": "node scripts/build-editor.mjs",
+    "package:editor": "npm run build:editor && node scripts/package-editor.mjs",
+    "test:editor": "npm run build:editor && node scripts/test-editor.mjs",
     "build:css": "node src/cli/index.js build",
     "release:check": "npm run lint && npm run typecheck && npm run docs:sync-check && npm audit --audit-level=high && npm run golden && npm run build:dist && npm test && npm run size",
     "prepublishOnly": "npm run release:check",
@@ -115,6 +123,7 @@
     "test:watch": "node --test --watch \"tests/**/*.test.js\"",
     "test:coverage": "c8 --all --include \"src/**\" --reporter=text --reporter=html node --test \"tests/**/*.test.js\"",
     "lint:package": "publint",
+    "lint:editor": "eslint \"editors/vscode/*.cjs\" \"scripts/*-editor.mjs\" \"tests/editor-host/*.cjs\"",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "test:jit": "playwright test --config playwright.jit.config.js --project=chromium",
@@ -128,7 +137,11 @@
     "compare:fixture-css": "node scripts/compare-fixture-css.mjs",
     "test:docs-previews": "playwright test --config playwright.docs.config.js",
     "test:conformance": "playwright test --config playwright.conformance.config.js --project=chromium",
-    "generate:oklch": "node scripts/generate-oklch-palette.js"
+    "generate:oklch": "node scripts/generate-oklch-palette.js",
+    "parity": "node scripts/parity-audit.mjs --min 100",
+    "parity:matrix": "node scripts/class-matrix.mjs --min 100",
+    "tw:css": "node scripts/tw-css.mjs --compare",
+    "benchmark": "node scripts/benchmark.mjs"
   },
   "keywords": [
     "css",
@@ -154,6 +167,7 @@
   "dependencies": {
     "chokidar": "^3.6.0",
     "commander": "^11.1.0",
+    "culori": "^4.0.2",
     "tinyglobby": "^0.2.17"
   },
   "peerDependencies": {
@@ -173,6 +187,8 @@
     "@playwright/test": "^1.60.0",
     "@size-limit/file": "^14.1.0",
     "@tailwindcss/node": "^4.3.3",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "c8": "^9.1.0",
     "esbuild": "^0.27.2",
     "eslint": "^9.0.0",
@@ -186,6 +202,9 @@
     "vitepress": "^1.6.4"
   },
   "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.9"
+    },
     "vitepress": {
       "vite": "^6.4.5"
     }
@@ -194,7 +213,7 @@
     {
       "name": "CDN JIT runtime (min, gzip)",
       "path": "dist/senangstart-css.min.js",
-      "limit": "40 KB",
+      "limit": "55 KB",
       "gzip": true
     },
     {

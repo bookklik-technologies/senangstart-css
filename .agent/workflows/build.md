@@ -8,7 +8,7 @@ description: Prepare, validate, and explicitly publish SenangStart CSS releases
 
 Follow [RELEASING.md](../../RELEASING.md) for the complete release checklist. Preparation alone must not publish, push a tag, create a release, or commit changes.
 
-1. Update `package.json`, both root version entries in `package-lock.json`, and the version/date in `CHANGELOG.md`.
+1. Update `package.json`, `editors/vscode/package.json`, both root version entries in `package-lock.json`, and the version/date in `CHANGELOG.md`.
 2. Run the release gate (ask before running unit tests unless already authorized):
 
    ```bash
@@ -39,7 +39,9 @@ Follow [RELEASING.md](../../RELEASING.md) for the complete release checklist. Pr
    npm pack
    ```
 
-6. Review generated artifacts and smoke-test the tarball in an isolated consumer project.
+6. Run `npm run lint:editor`, `npm run test:editor`, and `npm run package:editor` to verify and package the self-contained VS Code extension. See `RELEASING.md` for host/version options.
+
+7. Review generated artifacts and smoke-test the tarball in an isolated consumer project.
 
 ## Build Outputs
 

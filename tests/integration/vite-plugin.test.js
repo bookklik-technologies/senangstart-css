@@ -57,6 +57,20 @@ describe('vite plugin', () => {
     assert.ok(!css.includes('\n  '), 'no pretty-printed indentation');
   });
 
+  it('build: CSS files with @theme / @utility / @apply are processed as a whole', async () => {
+    const root = makeProject({
+      ...baseFiles('<div visual="bg:brand glass">x</div>'),
+      'main.js': "import './src/app.css';\n",
+      'src/app.css': '@import "senangstart";\n@theme { --color-brand: #ff6600; }\n@utility glass { backdrop-filter: blur(12px); }\n.btn { @apply p:big hover:bg:brand; }\n'
+    });
+    dirs.push(root);
+    const css = await buildProject(root);
+    assert.ok(css.includes('--c-brand:#ff6600') || css.includes('--c-brand: #ff6600'), 'theme token');
+    assert.ok(/backdrop-filter:blur\(12px\)/.test(css), '@utility');
+    assert.ok(/\.btn\{padding:var\(--s-big\)/.test(css), '@apply base declarations');
+    assert.ok(!/@apply|@utility|@theme/.test(css), 'directives consumed');
+  });
+
   it('build: @import "senangstart" / @senangstart; directives are replaced in CSS files', async () => {
     const root = makeProject({
       ...baseFiles('<div layout="grid" visual="bg:primary">x</div>'),

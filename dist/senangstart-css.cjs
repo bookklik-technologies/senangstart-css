@@ -1,4 +1,4 @@
-/* SenangStart CSS - CJS Runtime v0.4.3 | MIT License */
+/* SenangStart CSS - CJS Runtime v0.5.0 | MIT License */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -421,7 +421,7 @@ function validateValue(value) {
   return { ok: true };
 }
 var RAW_FORBIDDEN = /[{};<>\\`$\u0000-\u001f\u007f]/;
-var RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9])/;
+var RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9[])/;
 var RAW_TOKEN_MAX = 500;
 function checkRawToken(raw) {
   if (typeof raw !== "string" || raw.length === 0) return { ok: false, reason: "empty token" };
@@ -432,7 +432,7 @@ function checkRawToken(raw) {
     const name = c === "\n" || c === "\r" ? "newline" : c.charCodeAt(0) < 32 ? "control character" : `"${c}"`;
     return { ok: false, reason: `forbidden character ${name}` };
   }
-  if (raw.includes("@") && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9]/, "x").replace(/:@(?=[A-Za-z0-9])/g, ":x"))) {
+  if (raw.includes("@") && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9[]/, "x").replace(/:@(?=[A-Za-z0-9[])/g, ":x"))) {
     return { ok: false, reason: 'forbidden character "@"' };
   }
   return { ok: true };
@@ -617,6 +617,8 @@ var STATE_VARIANTS = {
   even: { selector: ":nth-child(even)" },
   "first-of-type": { selector: ":first-of-type" },
   "last-of-type": { selector: ":last-of-type" },
+  "only-of-type": { selector: ":only-of-type" },
+  inert: { selector: ":is([inert], [inert] *)" },
   empty: { selector: ":empty" },
   // Links & forms
   visited: { selector: ":visited" },
@@ -643,7 +645,8 @@ var STATE_VARIANTS = {
   file: { selector: "::file-selector-button", pseudoElement: true },
   backdrop: { selector: "::backdrop", pseudoElement: true },
   "first-line": { selector: "::first-line", pseudoElement: true },
-  "first-letter": { selector: "::first-letter", pseudoElement: true }
+  "first-letter": { selector: "::first-letter", pseudoElement: true },
+  "details-content": { selector: "::details-content", pseudoElement: true }
 };
 var MEDIA_VARIANTS = {
   "motion-safe": "(prefers-reduced-motion: no-preference)",
@@ -655,8 +658,50 @@ var MEDIA_VARIANTS = {
   landscape: "(orientation: landscape)",
   "pointer-fine": "(pointer: fine)",
   "pointer-coarse": "(pointer: coarse)",
-  "hover-none": "(hover: none)"
+  "hover-none": "(hover: none)",
+  "pointer-none": "(pointer: none)",
+  "any-pointer-none": "(any-pointer: none)",
+  "any-pointer-fine": "(any-pointer: fine)",
+  "any-pointer-coarse": "(any-pointer: coarse)",
+  "inverted-colors": "(inverted-colors: inverted)",
+  noscript: "(scripting: none)"
 };
+var TW_CONTAINER_SIZES = {
+  "tw-3xs": "16rem",
+  "tw-2xs": "18rem",
+  "tw-xs": "20rem",
+  "tw-sm": "24rem",
+  "tw-md": "28rem",
+  "tw-lg": "32rem",
+  "tw-xl": "36rem",
+  "tw-2xl": "42rem",
+  "tw-3xl": "48rem",
+  "tw-4xl": "56rem",
+  "tw-5xl": "64rem",
+  "tw-6xl": "72rem",
+  "tw-7xl": "80rem"
+};
+var ARBITRARY_LENGTH = /^\[(\d*\.?\d+(?:px|r?em|vw|vh|ch|%))\]$/;
+var SAFE_SELECTOR = /^[A-Za-z0-9 :.#\[\]=()*"'+>~,-]+$/;
+function relationVariant(part, config) {
+  if (part === "*") return { type: "child", name: part, combinator: " > *" };
+  if (part === "**") return { type: "child", name: part, combinator: " *" };
+  const m = /^(group|peer|in)-(.+?)(?:\/([A-Za-z][\w-]*))?$/.exec(part);
+  if (!m) return null;
+  const [, rel, inner, label] = m;
+  if (rel === "in" && label) return null;
+  let sel = null;
+  if (inner.startsWith("[") && inner.endsWith("]")) {
+    const raw = inner.slice(1, -1).replace(/_/g, " ");
+    if (!SAFE_SELECTOR.test(raw)) return null;
+    sel = raw.includes("&") ? raw : /^[:.\[#]/.test(raw) ? raw : ` ${raw}`;
+  } else {
+    const p = parseVariant(inner, config);
+    if (!p || p.type !== "state" || p.pseudoElement) return null;
+    sel = p.selector;
+  }
+  return { type: "relation", name: part, relation: rel, selector: sel, label: label || null };
+}
 var ARBITRARY_ATTR = /^\[([a-z][a-z0-9-]*)(?:=([A-Za-z0-9_ .-]+))?\]$/;
 function patternSelector(part) {
   if (part.startsWith("aria-")) {
@@ -672,6 +717,15 @@ function patternSelector(part) {
     if (m) return m[2] !== void 0 ? `[data-${m[1]}="${m[2].replace(/_/g, " ")}"]` : `[data-${m[1]}]`;
     if (/^[a-z][a-z0-9-]*$/.test(rest)) return `[data-${rest}]`;
     return null;
+  }
+  const nth = /^nth-(last-)?(of-type-)?(\d+|\[[0-9n+\- _]+\]|\[(?:odd|even)\])$/.exec(part);
+  if (nth) {
+    const arg = nth[3].startsWith("[") ? nth[3].slice(1, -1).replace(/_/g, " ") : nth[3];
+    return `:nth-${nth[1] ? "last-" : ""}${nth[2] ? "of-type" : "child"}(${arg})`;
+  }
+  if (part.startsWith("has-") && !part.startsWith("has-[")) {
+    const st = STATE_VARIANTS[part.slice(4)];
+    if (st && !st.pseudoElement && !st.selector.startsWith(":where")) return `:has(*${st.selector})`;
   }
   if (part.startsWith("has-[") && part.endsWith("]")) {
     const inner = part.slice(5, -1).replace(/_/g, " ");
@@ -725,12 +779,36 @@ function parseVariant(part, config) {
     return { type: "state", name: part, selector: st.selector, pseudoElement: !!st.pseudoElement, content: !!st.content };
   }
   if (MEDIA_VARIANTS[part]) return { type: "media", name: part, query: MEDIA_VARIANTS[part] };
+  if (part === "starting") return { type: "starting", name: part };
+  const sup = /^(not-)?supports-(.+)$/.exec(part);
+  if (sup) {
+    let q = sup[2];
+    if (q.startsWith("[") && q.endsWith("]")) {
+      q = q.slice(1, -1).replace(/_/g, " ");
+      if (!/^[A-Za-z0-9 :()%.,#"'-]+$/.test(q)) return null;
+      if (!/^(not |selector\(|font-|\()/.test(q)) q = q.includes(":") ? `(${q})` : `(${q}: var(--ss))`;
+    } else if (/^[a-z][a-z-]*$/.test(q)) {
+      q = `(${q}: var(--ss))`;
+    } else {
+      return null;
+    }
+    return { type: "supports", name: part, query: sup[1] ? `not ${q}` : q };
+  }
+  const arbBp = /^(min|max)-(\[.+\])$/.exec(part);
+  if (arbBp) {
+    const len = ARBITRARY_LENGTH.exec(arbBp[2]);
+    if (!len) return null;
+    return arbBp[1] === "min" ? { type: "breakpoint", name: part, value: len[1] } : { type: "max", name: part, to: null, value: len[1] };
+  }
   if (part.startsWith("@") && part.length > 1) {
     const [size2, container2] = part.slice(1).split("/");
-    const sizes = config && config.theme && config.theme.containers || config && config.theme && config.theme.screens || DEFAULT_SCREENS;
+    const screens = config && config.theme && config.theme.screens || DEFAULT_SCREENS;
+    const sizes = { ...screens, ...TW_CONTAINER_SIZES, ...config && config.theme && config.theme.containers || {} };
     const isMax = size2.startsWith("max-");
-    const key = isMax ? size2.slice(4) : size2;
-    const value = sizes[key];
+    let key = isMax ? size2.slice(4) : size2;
+    if (key.startsWith("min-")) key = key.slice(4);
+    const arb = ARBITRARY_LENGTH.exec(key);
+    const value = arb ? arb[1] : sizes[key];
     if (!value || value === "print") return null;
     if (container2 !== void 0 && !/^[a-zA-Z][\w-]*$/.test(container2)) return null;
     const px = toPx(value);
@@ -742,6 +820,8 @@ function parseVariant(part, config) {
     const custom = extensionsFor(config).variants[part];
     if (custom !== void 0) return parseCustomVariant(part, custom);
   }
+  const rel = relationVariant(part, config);
+  if (rel) return rel;
   const pat = patternSelector(part);
   if (pat) return { type: "state", name: part, selector: pat };
   const names = config && config.theme && config.theme.screens ? Object.keys(config.theme.screens) : BREAKPOINTS.concat(["print"]);
@@ -960,7 +1040,7 @@ function tokenizeAll(parsed, config) {
 }
 
 // src/compiler/extractor/shape.js
-var TOKEN_SHAPE = /^!?(?:@?[a-zA-Z0-9]|\[\])[\w./%#()\[\],+*:@-]*!?$/;
+var TOKEN_SHAPE = /^!?(?:\*{1,2}:)?(?:@?[a-zA-Z0-9]|@?\[\])[\w./%#()\[\],+*:@-]*!?$/;
 var BANNED_OUTSIDE_BRACKETS = /[{}$?<>;=`'"\\|&^~\s]/;
 var BAD_BANG = /(?!^)!(?!$)/;
 var BAD_AT = /(?<!^|:)@/;
@@ -4496,9 +4576,9 @@ var fontFamily = {
   descriptionMs: "Tetapkan keluarga fon",
   category: "visual",
   values: [
-    { value: "sans", css: "font-family: ui-sans-serif, system-ui, sans-serif;", description: "Sans-serif", descriptionMs: "Sans-serif" },
-    { value: "serif", css: "font-family: ui-serif, Georgia, serif;", description: "Serif", descriptionMs: "Serif" },
-    { value: "mono", css: "font-family: ui-monospace, monospace;", description: "Monospace", descriptionMs: "Monospace" }
+    { value: "sans", css: 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";', description: "Sans-serif", descriptionMs: "Sans-serif" },
+    { value: "serif", css: 'font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;', description: "Serif", descriptionMs: "Serif" },
+    { value: "mono", css: 'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;', description: "Monospace", descriptionMs: "Monospace" }
   ],
   examples: [
     { code: '<div visual="font:mono">Monospace text</div>', description: "Monospace font" }
@@ -8944,6 +9024,975 @@ var performanceDefinitions = {
 };
 var visual_performance_default = performanceDefinitions;
 
+// src/engine/tailwind-compat.js
+var TW_CONTAINER = {
+  "3xs": "16rem",
+  "2xs": "18rem",
+  xs: "20rem",
+  sm: "24rem",
+  md: "28rem",
+  lg: "32rem",
+  xl: "36rem",
+  "2xl": "42rem",
+  "3xl": "48rem",
+  "4xl": "56rem",
+  "5xl": "64rem",
+  "6xl": "72rem",
+  "7xl": "80rem"
+};
+var TW_BLUR = { xs: "4px", sm: "8px", md: "12px", lg: "16px", xl: "24px", "2xl": "40px", "3xl": "64px" };
+var TW_SHADOW_V4 = {
+  "2xs": "0 1px rgb(0 0 0 / 0.05)",
+  xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+  sm: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+  lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+  xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+  "2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)"
+};
+var TW_INSET_SHADOW = {
+  "2xs": "inset 0 1px rgb(0 0 0 / 0.05)",
+  xs: "inset 0 1px 1px rgb(0 0 0 / 0.05)",
+  sm: "inset 0 2px 4px rgb(0 0 0 / 0.05)"
+};
+var TW_DROP_SHADOW = {
+  xs: "0 1px 1px rgb(0 0 0 / 0.05)",
+  sm: "0 1px 2px rgb(0 0 0 / 0.15)",
+  md: "0 3px 3px rgb(0 0 0 / 0.12)",
+  lg: "0 4px 4px rgb(0 0 0 / 0.15)",
+  xl: "0 9px 7px rgb(0 0 0 / 0.1)",
+  "2xl": "0 25px 25px rgb(0 0 0 / 0.15)"
+};
+var TW_TEXT_SHADOW = {
+  "2xs": "0px 1px 0px rgb(0 0 0 / 0.15)",
+  xs: "0px 1px 1px rgb(0 0 0 / 0.2)",
+  sm: "0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)",
+  md: "0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)",
+  lg: "0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)"
+};
+var TW_EASE = {
+  linear: "linear",
+  in: "cubic-bezier(0.4, 0, 1, 1)",
+  out: "cubic-bezier(0, 0, 0.2, 1)",
+  "in-out": "cubic-bezier(0.4, 0, 0.2, 1)"
+};
+var FILTER_FUNCTIONS = ["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "saturate", "sepia", "drop-shadow"];
+var BACKDROP_FUNCTIONS = ["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "opacity", "saturate", "sepia"];
+var FILTER_DECL = `filter: ${FILTER_FUNCTIONS.map((f) => `var(--ss-${f},)`).join(" ")};`;
+var BACKDROP_LIST = BACKDROP_FUNCTIONS.map((f) => `var(--ss-backdrop-${f},)`).join(" ");
+var BACKDROP_DECL = `-webkit-backdrop-filter: ${BACKDROP_LIST}; backdrop-filter: ${BACKDROP_LIST};`;
+var NO_SHADOW = "0 0 #0000";
+var BOX_SHADOW_LAYERS = ["--ss-inset-shadow", "--ss-inset-ring-shadow", "--ss-ring-offset-shadow", "--ss-ring-shadow", "--ss-shadow"];
+var BOX_SHADOW_DECL = `box-shadow: ${BOX_SHADOW_LAYERS.map((v) => `var(${v}, ${NO_SHADOW})`).join(", ")};`;
+var MASK_VARIABLES = [
+  "--ss-mask-linear",
+  "--ss-mask-radial",
+  "--ss-mask-conic",
+  ...["top", "right", "bottom", "left"].flatMap((s) => [`--ss-mask-${s}`, ...["from", "to"].flatMap((e) => [`--ss-mask-${s}-${e}-position`, `--ss-mask-${s}-${e}-color`])]),
+  ...["linear", "radial", "conic"].flatMap((l) => [`--ss-mask-${l}-stops`, `--ss-mask-${l}-position`, ...["from", "to"].flatMap((e) => [`--ss-mask-${l}-${e}-position`, `--ss-mask-${l}-${e}-color`])]),
+  "--ss-mask-radial-shape",
+  "--ss-mask-radial-size"
+];
+var COMPAT_PROPERTIES = {
+  ...Object.fromEntries(FILTER_FUNCTIONS.map((f) => [`--ss-${f}`, null])),
+  ...Object.fromEntries(BACKDROP_FUNCTIONS.map((f) => [`--ss-backdrop-${f}`, null])),
+  ...Object.fromEntries(BOX_SHADOW_LAYERS.map((v) => [v, NO_SHADOW])),
+  "--ss-shadow-color": null,
+  "--ss-inset-shadow-color": null,
+  "--ss-inset-ring-color": null,
+  "--ss-drop-shadow-color": null,
+  "--ss-text-shadow-color": null,
+  "--ss-ring-offset-width": "0px",
+  "--ss-scale-z": "1",
+  "--ss-scroll-snap-strictness": "proximity",
+  "--ss-border-style": "solid",
+  "--ss-scrollbar-thumb": null,
+  "--ss-scrollbar-track": null,
+  ...Object.fromEntries(MASK_VARIABLES.map((v) => [v, null]))
+};
+function replaceShadowColors(value, varName) {
+  if (!value || value === "none" || value.includes(`var(${varName}`)) return value;
+  return splitTopLevel(value).map((shadow) => {
+    const tokens = splitTopLevelSpaces(shadow);
+    const idx = tokens.findIndex((t) => /^#[0-9a-fA-F]{3,8}$/.test(t) || /^(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color|color-mix|light-dark|var)\(/.test(t) || /^[a-zA-Z]+$/.test(t) && t !== "inset");
+    if (idx === -1) return shadow;
+    tokens[idx] = `var(${varName}, ${tokens[idx]})`;
+    return tokens.join(" ");
+  }).join(", ");
+}
+function splitTopLevelSpaces(value) {
+  const out = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of value) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (/\s/.test(ch) && depth === 0) {
+      if (cur) out.push(cur);
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function splitTopLevel(value) {
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    else if (ch === "," && depth === 0) {
+      out.push(value.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(value.slice(start).trim());
+  return out.filter(Boolean);
+}
+var maskColor = (template) => ({ template, scale: "colors", color: true, arbitrary: true });
+var WHITE_LAYER = "linear-gradient(#fff, #fff)";
+var MASK_IMAGE = `mask-image: var(--ss-mask-linear, ${WHITE_LAYER}), var(--ss-mask-radial, ${WHITE_LAYER}), var(--ss-mask-conic, ${WHITE_LAYER}); mask-composite: intersect;`;
+var EDGE_NAMES = { t: ["top"], r: ["right"], b: ["bottom"], l: ["left"], x: ["left", "right"], y: ["top", "bottom"] };
+var EDGE_LINEAR = `--ss-mask-linear: ${["left", "right", "bottom", "top"].map((s) => `var(--ss-mask-${s}, ${WHITE_LAYER})`).join(", ")};`;
+var edgeGradient = (side) => `--ss-mask-${side}: linear-gradient(to ${side}, var(--ss-mask-${side}-from-color, black) var(--ss-mask-${side}-from-position, 0%), var(--ss-mask-${side}-to-color, transparent) var(--ss-mask-${side}-to-position, 100%));`;
+var STOP_OPTS = { arbitrary: true, numeric: { unit: "%", divide: null }, twSpacing: true };
+var LAYER = {
+  linear: {
+    stops: "var(--ss-mask-linear-position, 0deg), var(--ss-mask-linear-from-color, black) var(--ss-mask-linear-from-position, 0%), var(--ss-mask-linear-to-color, transparent) var(--ss-mask-linear-to-position, 100%)",
+    fn: "linear-gradient"
+  },
+  radial: {
+    stops: "var(--ss-mask-radial-shape, ellipse) var(--ss-mask-radial-size, farthest-corner) at var(--ss-mask-radial-position, center), var(--ss-mask-radial-from-color, black) var(--ss-mask-radial-from-position, 0%), var(--ss-mask-radial-to-color, transparent) var(--ss-mask-radial-to-position, 100%)",
+    fn: "radial-gradient"
+  },
+  conic: {
+    stops: "from var(--ss-mask-conic-position, 0deg), var(--ss-mask-conic-from-color, black) var(--ss-mask-conic-from-position, 0%), var(--ss-mask-conic-to-color, transparent) var(--ss-mask-conic-to-position, 100%)",
+    fn: "conic-gradient"
+  }
+};
+function maskUtilities() {
+  const out = {};
+  for (const [edge, sides] of Object.entries(EDGE_NAMES)) {
+    const base = `${MASK_IMAGE} ${EDGE_LINEAR} ${sides.map(edgeGradient).join(" ")}`;
+    for (const end of ["from", "to"]) {
+      out[`mask-${edge}-${end}`] = { template: `${base} ${sides.map((s) => `--ss-mask-${s}-${end}-position: {value};`).join(" ")}`, ...STOP_OPTS };
+      out[`mask-${edge}-${end}-color`] = maskColor(`${base} ${sides.map((s) => `--ss-mask-${s}-${end}-color: {value};`).join(" ")}`);
+    }
+  }
+  for (const [layer, { stops, fn }] of Object.entries(LAYER)) {
+    const base = `${MASK_IMAGE} --ss-mask-${layer}-stops: ${stops}; --ss-mask-${layer}: ${fn}(var(--ss-mask-${layer}-stops));`;
+    for (const end of ["from", "to"]) {
+      out[`mask-${layer}-${end}`] = { template: `${base} --ss-mask-${layer}-${end}-position: {value};`, ...STOP_OPTS };
+      out[`mask-${layer}-${end}-color`] = maskColor(`${base} --ss-mask-${layer}-${end}-color: {value};`);
+    }
+  }
+  for (const layer of ["linear", "conic"]) {
+    out[`mask-${layer}`] = {
+      template: `${MASK_IMAGE} --ss-mask-${layer}: ${LAYER[layer].fn}(var(--ss-mask-${layer}-stops, var(--ss-mask-${layer}-position, 0deg))); --ss-mask-${layer}-position: {value};`,
+      arbitrary: true,
+      negatable: true,
+      numeric: { unit: "deg", divide: null }
+    };
+  }
+  out["mask-radial"] = {
+    template: `${MASK_IMAGE} --ss-mask-radial: radial-gradient(var(--ss-mask-radial-stops, var(--ss-mask-radial-size, farthest-corner))); --ss-mask-radial-size: {value};`,
+    arbitrary: true
+  };
+  const POS = { center: "center", top: "top", bottom: "bottom", left: "left", right: "right", "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" };
+  out["mask-radial-at"] = { template: "--ss-mask-radial-position: {value};", arbitrary: true, literals: POS };
+  out["mask-radial-shape"] = { enum: { circle: "--ss-mask-radial-shape: circle;", ellipse: "--ss-mask-radial-shape: ellipse;" } };
+  out["mask-radial-size"] = { template: "--ss-mask-radial-size: {value};", arbitrary: true, literals: { "closest-side": "closest-side", "farthest-side": "farthest-side", "closest-corner": "closest-corner", "farthest-corner": "farthest-corner" } };
+  return out;
+}
+var GENERATED_UTILITIES = { masks: maskUtilities };
+var prefixed = (table, prefix = "tw-") => Object.fromEntries(Object.entries(table).map(([k, v]) => [`${prefix}${k}`, v]));
+function rewriteEntry(entry, fn) {
+  if (entry.template) entry.template = fn(entry.template);
+  if (entry.arbitraryTemplate) entry.arbitraryTemplate = fn(entry.arbitraryTemplate);
+  if (entry.twTemplate) entry.twTemplate = fn(entry.twTemplate);
+  if (entry.enum) for (const k of Object.keys(entry.enum)) entry.enum[k] = fn(entry.enum[k]);
+  if (Array.isArray(entry.patterns)) entry.patterns = entry.patterns.map((p) => ({ ...p, template: fn(p.template) }));
+}
+function composeFilter(entry, varName, decl, property) {
+  const re = property === "filter" ? /(^|;\s*)filter:\s*([^;]+);/ : /(^|;\s*)backdrop-filter:\s*([^;]+);/;
+  rewriteEntry(entry, (css) => css.replace(re, (m, lead, val) => {
+    const v = val.trim() === "none" ? " " : val.trim();
+    return `${lead}${varName}: ${v}; ${decl}`;
+  }));
+  entry.composes = property;
+}
+function withLiterals(entry, literals) {
+  entry.literals = { ...entry.literals || {}, ...literals };
+}
+var SIZE_KEYWORDS = { auto: "auto", px: "1px", lh: "1lh" };
+var VIEWPORT = {
+  width: { screen: "100vw", dvw: "100dvw", svw: "100svw", lvw: "100lvw", dvh: "100dvh", svh: "100svh", lvh: "100lvh" },
+  height: { screen: "100vh", dvw: "100dvw", svw: "100svw", lvw: "100lvw", dvh: "100dvh", svh: "100svh", lvh: "100lvh" }
+};
+function applyTailwindCompat(registry) {
+  const get = (attr, key) => registry.utility(attr, key);
+  const each = (attr, keys, fn) => {
+    for (const k of keys) {
+      const e = get(attr, k);
+      if (e) fn(e, k);
+    }
+  };
+  each("visual", FILTER_FUNCTIONS, (e, f) => composeFilter(e, `--ss-${f}`, FILTER_DECL, "filter"));
+  each("visual", BACKDROP_FUNCTIONS.map((f) => `backdrop-${f}`), (e, k) => composeFilter(e, `--ss-${k}`, BACKDROP_DECL, "backdrop-filter"));
+  for (const prefix of ["", "backdrop-"]) {
+    each("visual", ["brightness", "contrast", "saturate", "grayscale", "invert", "sepia"].map((f) => prefix + f), (e) => {
+      e.numeric = { unit: "%", divide: null };
+    });
+    each("visual", [`${prefix}blur`], (e) => withLiterals(e, prefixed(TW_BLUR)));
+  }
+  const drop = get("visual", "drop-shadow");
+  if (drop) {
+    drop.dropShadowList = true;
+    drop.shadowColorVar = "--ss-drop-shadow-color";
+    drop.template = `--ss-drop-shadow: {value}; ${FILTER_DECL}`;
+    drop.arbitraryTemplate = drop.template;
+    drop.enum = { ...drop.enum || {}, none: `--ss-drop-shadow: ; ${FILTER_DECL}` };
+    withLiterals(drop, prefixed(TW_DROP_SHADOW));
+    drop.composes = "filter";
+  }
+  const shadow = get("visual", "shadow");
+  if (shadow) {
+    shadow.template = `--ss-shadow: {value}; ${BOX_SHADOW_DECL}`;
+    shadow.arbitraryTemplate = shadow.template;
+    shadow.twTemplate = null;
+    shadow.varPrefix = null;
+    shadow.shadowColorVar = "--ss-shadow-color";
+    shadow.enum = { none: `--ss-shadow: ${NO_SHADOW}; ${BOX_SHADOW_DECL}` };
+    withLiterals(shadow, {
+      "tw-2xs": TW_SHADOW_V4["2xs"],
+      "tw-sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      "tw-DEFAULT": TW_SHADOW_V4.sm,
+      "tw-md": TW_SHADOW_V4.md,
+      "tw-lg": TW_SHADOW_V4.lg,
+      "tw-xl": TW_SHADOW_V4.xl,
+      "tw-2xl": TW_SHADOW_V4["2xl"],
+      "tw-inner": "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)",
+      "tw-none": NO_SHADOW
+    });
+    shadow.composes = "box-shadow";
+  }
+  const RING = `--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor); ${BOX_SHADOW_DECL}`;
+  const ring2 = get("visual", "ring");
+  if (ring2) {
+    ring2.template = `--ss-ring-width: {value}; ${RING}`;
+    if (ring2.arbitraryTemplate) ring2.arbitraryTemplate = ring2.template;
+    ring2.enum = { none: `--ss-ring-shadow: ${NO_SHADOW}; ${BOX_SHADOW_DECL}` };
+    ring2.composes = "box-shadow";
+  }
+  const ringOffset2 = get("visual", "ring-offset");
+  if (ringOffset2) {
+    ringOffset2.template = "--ss-ring-offset-width: {value}; --ss-ring-offset-shadow: var(--ring-inset,) 0 0 0 var(--ss-ring-offset-width) var(--ss-ring-offset-color, #fff);";
+    ringOffset2.arbitraryTemplate = ringOffset2.template;
+    ringOffset2.enum = null;
+    ringOffset2.negatable = false;
+  }
+  const textShadow2 = get("visual", "text-shadow");
+  if (textShadow2) {
+    textShadow2.shadowColorVar = "--ss-text-shadow-color";
+    textShadow2.literals = { ...textShadow2.literals || {}, small: "0 1px 2px rgba(0,0,0,0.1)", medium: "0 2px 4px rgba(0,0,0,0.15)", big: "0 4px 8px rgba(0,0,0,0.2)", ...prefixed(TW_TEXT_SHADOW) };
+    textShadow2.enum = { none: "text-shadow: none;" };
+    if (!textShadow2.template) textShadow2.template = "text-shadow: {value};";
+  }
+  each("layout", ["z"], (e) => {
+    e.numeric = { unit: "", divide: null, integer: true };
+    e.negatable = true;
+  });
+  each("layout", ["order", "col-start", "col-end", "row-start", "row-end"], (e) => {
+    e.negatable = true;
+  });
+  each("visual", ["indent", "scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l"], (e) => {
+    e.negatable = true;
+  });
+  each("visual", ["outline-offset"], (e) => {
+    e.numeric = { unit: "px", divide: null };
+    e.negatable = true;
+  });
+  each("visual", ["outline-w"], (e) => {
+    e.numeric = { unit: "px", divide: null };
+  });
+  each("visual", ["duration", "delay", "animation-duration", "animation-delay"], (e) => {
+    e.numeric = { unit: "ms", divide: null };
+  });
+  each("visual", ["tracking"], (e) => {
+    const lit = {};
+    for (const [k, css] of Object.entries(e.enum || {})) {
+      const m = /^letter-spacing:\s*([^;]+);$/.exec(css.trim());
+      if (m) lit[k] = m[1].trim();
+    }
+    e.literals = { ...lit, ...e.literals || {} };
+    e.enum = null;
+    e.negatable = true;
+  });
+  each("visual", ["leading", "tracking", "indent", "text-size", "underline-offset", "outline-offset", "outline-w", "ring", "ring-w", "ring-offset", "border-spacing"], (e) => {
+    e.twSpacing = true;
+  });
+  each("layout", ["border-spacing", "border-spacing-x", "border-spacing-y"], (e) => {
+    e.twSpacing = true;
+  });
+  each("visual", ["ease"], (e) => withLiterals(e, prefixed(TW_EASE)));
+  const widthLike = ["w", "min-w", "max-w", "size", "basis", "inline", "min-inline", "max-inline"];
+  const heightLike = ["h", "min-h", "max-h", "block", "min-block", "max-block"];
+  each("space", [...widthLike, ...heightLike], (e, k) => {
+    withLiterals(e, SIZE_KEYWORDS);
+    withLiterals(e, heightLike.includes(k) ? VIEWPORT.height : VIEWPORT.width);
+    withLiterals(e, prefixed(TW_CONTAINER));
+    if (!e.literals.fit) withLiterals(e, { min: "min-content", max: "max-content", fit: "fit-content" });
+    if (k.startsWith("max-")) withLiterals(e, { none: "none" });
+  });
+  each("layout", ["basis"], (e) => {
+    withLiterals(e, SIZE_KEYWORDS);
+    withLiterals(e, prefixed(TW_CONTAINER));
+  });
+  each("layout", ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left"], (e) => withLiterals(e, { auto: "auto" }));
+  each("visual", ["cursor", "mix-blend", "bg-blend", "touch", "will-change", "list", "snap-align"], (e) => {
+    e.passthrough = true;
+    e.arbitrary = true;
+    if (!e.template) e.template = `${e.props[0]}: {value};`;
+  });
+  const list = get("visual", "list");
+  if (list) list.template = "list-style-type: {value};";
+  each("visual", ["text"], (e) => {
+    e.enum = { ...e.enum || {}, start: "text-align: start;", end: "text-align: end;" };
+  });
+  each("visual", ["accent", "caret"], (e) => {
+    e.enum = { ...e.enum || {}, auto: `${e.key === "accent" ? "accent-color" : "caret-color"}: auto;` };
+  });
+  each("visual", ["scale"], (e) => {
+    e.enum = { ...e.enum || {}, none: "scale: none;" };
+  });
+  each("visual", ["rotate"], (e) => {
+    e.enum = { ...e.enum || {}, none: "rotate: none;" };
+  });
+  each("layout", ["aspect"], (e) => {
+    e.ratio = true;
+  });
+  each("layout", ["z"], (e) => withLiterals(e, { auto: "auto" }));
+  for (const [key, prop] of [["select", "user-select"], ["hyphens", "hyphens"]]) {
+    each("visual", [key], (e) => rewriteEntry(e, (css) => css.replace(new RegExp(`(^|;\\s*)${prop}:\\s*([^;]+);`), (m, lead, v) => `${lead}-webkit-${prop}: ${v}; ${prop}: ${v};`)));
+  }
+  const inlineScale = (attr, key, scale) => each(attr, [key], (e) => {
+    if (!e.scale) {
+      e.scale = scale;
+      e.varPrefix = null;
+    }
+  });
+  inlineScale("visual", "font-family", "fontFamily");
+  inlineScale("visual", "leading", "lineHeight");
+  inlineScale("visual", "tracking", "letterSpacing");
+  inlineScale("visual", "ease", "ease");
+  inlineScale("visual", "inset-shadow", "insetShadow");
+  inlineScale("visual", "text-shadow", "textShadow");
+  each("visual", ["mask-clip", "mask-origin"], (e) => withLiterals(e, { fill: "fill-box", stroke: "stroke-box", view: "view-box", "no-clip": "no-clip" }));
+  each("visual", ["backdrop-blur"], (e) => {
+    e.enum = { ...e.enum || {}, none: `--ss-backdrop-blur: ; ${BACKDROP_DECL}` };
+  });
+  each("visual", ["font"], (e) => {
+    e.arbitraryTextTemplate = "font-family: {value};";
+  });
+  each("visual", ["transition"], (e) => {
+    e.enum = { ...e.enum || {}, none: "transition-property: none;" };
+  });
+  for (const [axis, start, end] of [["x", "margin-inline-start", "margin-inline-end"], ["y", "margin-block-start", "margin-block-end"]]) {
+    each("visual", [`space-${axis}`], (e) => {
+      const rev = `var(--ss-space-${axis}-reverse, 0)`;
+      e.template = `${start}: calc({value} * ${rev}); ${end}: calc({value} * calc(1 - ${rev}));`;
+      if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+      e.enum = { ...e.enum || {}, reverse: `--ss-space-${axis}-reverse: 1;` };
+    });
+  }
+  each("layout", ["float", "clear"], (e) => {
+    e.enum = { ...e.enum || {}, start: `${e.key}: inline-start;`, end: `${e.key}: inline-end;` };
+  });
+  each("layout", ["cols"], (e) => withLiterals(e, prefixed(TW_CONTAINER)));
+  each("visual", ["color-scheme"], (e) => {
+    e.enum = { ...e.enum || {}, "light-dark": "color-scheme: light dark;", "only-dark": "color-scheme: only dark;", "only-light": "color-scheme: only light;" };
+  });
+  each("visual", ["contain"], (e) => {
+    e.enum = { ...e.enum || {}, "inline-size": "contain: inline-size;" };
+  });
+  each("visual", ["outline"], (e) => {
+    e.enum = { ...e.enum || {}, hidden: "--ss-outline-style: none; outline-style: none;" };
+  });
+  each("visual", ["border-style", "outline-style", "divide-style"], (e) => {
+    e.passthrough = true;
+  });
+  each("visual", ["border-w", "border-t-w", "border-r-w", "border-b-w", "border-l-w", "border-x-w", "border-y-w", "divide-w", "divide-x-w", "divide-y-w"], (e) => {
+    e.numeric = { unit: "px", divide: null };
+  });
+  const STYLE = "var(--ss-border-style, solid)";
+  const sides = { "": [""], t: ["-top"], r: ["-right"], b: ["-bottom"], l: ["-left"], x: ["-left", "-right"], y: ["-top", "-bottom"] };
+  for (const [k, list2] of Object.entries(sides)) {
+    each("visual", [`border${k ? `-${k}` : ""}-w`], (e) => {
+      const style = list2.map((sd) => `border${sd}-style: ${STYLE};`).join(" ");
+      rewriteEntry(e, (css) => css.includes("-style:") ? css : `${style} ${css}`);
+    });
+  }
+  each("visual", ["border", "border-t", "border-r", "border-b", "border-l", "border-x", "border-y", "border-s", "border-e", "border-bs", "border-be", "border-s-w", "border-e-w", "border-bs-w", "border-be-w", "divide", "divide-x", "divide-y"], (e) => {
+    rewriteEntry(e, (css) => css.replace(/(-style:\s*)solid;/g, `$1${STYLE};`));
+  });
+  each("visual", ["border-style", "divide-style"], (e) => {
+    e.template = "--ss-border-style: {value}; border-style: {value};";
+    rewriteEntry(e, (css) => css.replace(/^border-style:\s*([a-z]+);$/, "--ss-border-style: $1; border-style: $1;"));
+  });
+  const DIV = {
+    "divide-x-w": ["inline", "x"],
+    "divide-y-w": ["block", "y"]
+  };
+  for (const [key, [axis, xy]] of Object.entries(DIV)) {
+    each("visual", [key], (e) => {
+      const rev = `var(--ss-divide-${xy}-reverse, 0)`;
+      e.template = `border-${axis}-style: ${STYLE}; border-${axis}-start-width: calc({value} * ${rev}); border-${axis}-end-width: calc({value} * calc(1 - ${rev}));`;
+      if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+      e.enum = null;
+    });
+  }
+  each("visual", ["divide-w"], (e) => {
+    const x = "var(--ss-divide-x-reverse, 0)";
+    const y = "var(--ss-divide-y-reverse, 0)";
+    e.template = `border-style: ${STYLE}; border-block-start-width: calc({value} * ${y}); border-block-end-width: calc({value} * calc(1 - ${y})); border-inline-start-width: calc({value} * ${x}); border-inline-end-width: calc({value} * calc(1 - ${x}));`;
+    if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+    e.enum = null;
+  });
+  each("visual", ["bg-image"], (e) => {
+    const STOPS = "var(--ss-gradient-stops, transparent)";
+    const dirs = { t: "top", tr: "top right", r: "right", br: "bottom right", b: "bottom", bl: "bottom left", l: "left", tl: "top left" };
+    e.enum = { ...e.enum || {} };
+    for (const [k, d] of Object.entries(dirs)) e.enum[`linear-to-${k}`] = `background-image: linear-gradient(to ${d} in oklab, ${STOPS});`;
+    e.patterns = [
+      ...e.patterns || [],
+      { re: "^linear-(-?\\d+)$", template: `background-image: linear-gradient($1deg in oklab, ${STOPS});` },
+      { re: "^conic-(-?\\d+)$", template: `background-image: conic-gradient(from $1deg in oklab, ${STOPS});` }
+    ];
+  });
+  for (const attr of ["layout"]) {
+    each(attr, ["justify", "items", "self", "content", "justify-items", "justify-self", "place-content", "place-items", "place-self"], (e) => {
+      withLiterals(e, { "center-safe": "safe center", "end-safe": "safe flex-end", "baseline-last": "last baseline", normal: "normal", baseline: "baseline" });
+      if (["justify-items", "place-items", "place-self", "place-content"].includes(e.key)) withLiterals(e, { "end-safe": "safe end" });
+    });
+  }
+}
+
+// src/definitions/modern.js
+var PERCENT = {
+  full: "100%",
+  half: "50%",
+  third: "33.333333%",
+  "third-2x": "66.666667%",
+  quarter: "25%",
+  "quarter-3x": "75%",
+  "1/2": "50%",
+  "1/3": "33.333333%",
+  "2/3": "66.666667%",
+  "1/4": "25%",
+  "3/4": "75%"
+};
+var spacing = (template, extra = {}) => ({ template, scale: "spacing", arbitrary: true, ...extra });
+var color = (template) => ({ template, scale: "colors", color: true, arbitrary: true });
+var keyword = (prop, map) => ({
+  template: `${prop}: {value};`,
+  arbitrary: true,
+  enum: Object.fromEntries(Object.entries(map).map(([k, v]) => [k, `${prop}: ${v};`]))
+});
+function docValues(values = []) {
+  if (!values.some((v) => (v.value || "").includes(":"))) return values;
+  return values.map((v) => {
+    if (v.property) return v;
+    const token = v.value;
+    const prefix = token.includes(":") ? token.slice(0, token.indexOf(":")) : token;
+    return { property: prefix, css: v.css, description: `\`${token}\` \u2014 ${v.description}`, descriptionMs: `\`${token}\` \u2014 ${v.descriptionMs}` };
+  });
+}
+function define(name, attr, spec) {
+  return {
+    name,
+    property: attr,
+    category: attr,
+    syntax: spec.syntax,
+    description: spec.description,
+    descriptionMs: spec.descriptionMs,
+    values: docValues(spec.values),
+    examples: spec.examples,
+    ...spec.footnotes ? { footnotes: spec.footnotes } : {},
+    ...spec.preview ? { preview: spec.preview } : {},
+    engine: { explicit: true, prefixes: [], ...spec.generate ? { generate: spec.generate } : {}, ...spec.utilities ? { utilities: spec.utilities } : {}, ...spec.keywords ? { keywords: spec.keywords } : {} }
+  };
+}
+var TW_FOOTNOTE = (link) => [{
+  title: "Tailwind CSS equivalent",
+  titleMs: "Setara Tailwind CSS",
+  content: "Converted automatically by `sen convert`; `tw-*` keys and numbers follow Tailwind v4 exactly.",
+  contentMs: "Ditukar secara automatik oleh `sen convert`; kunci `tw-*` dan nombor mengikut Tailwind v4 dengan tepat.",
+  link
+}];
+var logicalPadding = define("logical-padding", "space", {
+  syntax: 'space="p-{s|e|bs|be}:[value]"',
+  description: "Padding on logical sides (inline start/end, block start/end) that follows writing direction",
+  descriptionMs: "Padding pada sisi logik (mula/akhir sebaris, mula/akhir blok) yang mengikut arah tulisan",
+  values: [
+    { property: "p-s", css: "padding-inline-start: var(--s-{value});", description: "Inline start (left in LTR)", descriptionMs: "Mula sebaris (kiri dalam LTR)" },
+    { property: "p-e", css: "padding-inline-end: var(--s-{value});", description: "Inline end (right in LTR)", descriptionMs: "Akhir sebaris (kanan dalam LTR)" },
+    { property: "p-bs", css: "padding-block-start: var(--s-{value});", description: "Block start (top)", descriptionMs: "Mula blok (atas)" },
+    { property: "p-be", css: "padding-block-end: var(--s-{value});", description: "Block end (bottom)", descriptionMs: "Akhir blok (bawah)" }
+  ],
+  utilities: {
+    "p-s": spacing("padding-inline-start: {value};"),
+    "p-e": spacing("padding-inline-end: {value};"),
+    "p-bs": spacing("padding-block-start: {value};"),
+    "p-be": spacing("padding-block-end: {value};")
+  },
+  preview: [{ title: "Logical padding", titleMs: "Padding logik", description: "Logical padding", descriptionMs: "Padding logik", html: `<div layout="flex" space="g:small" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p-s:big p-e:small p-bs:tiny p-be:tiny" visual="bg:primary text:white rounded:small">p-s:big</div>
+  <div dir="rtl" space="p-s:big p-e:small p-bs:tiny p-be:tiny" visual="bg:primary text:white rounded:small">RTL p-s:big</div>
+</div>`, highlightValue: "p-s:big" }],
+  examples: [
+    { code: '<div space="p-s:medium p-e:small">Direction-aware padding</div>', description: "Start/end padding (flips in RTL)" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/padding")
+});
+var logicalMargin = define("logical-margin", "space", {
+  syntax: 'space="m-{s|e|bs|be}:[value]"',
+  description: "Margin on logical sides that follows writing direction (supports negative values and auto)",
+  descriptionMs: "Margin pada sisi logik yang mengikut arah tulisan (menyokong nilai negatif dan auto)",
+  values: [
+    { property: "m-s", css: "margin-inline-start: var(--s-{value});", description: "Inline start", descriptionMs: "Mula sebaris" },
+    { property: "m-e", css: "margin-inline-end: var(--s-{value});", description: "Inline end", descriptionMs: "Akhir sebaris" },
+    { property: "m-bs", css: "margin-block-start: var(--s-{value});", description: "Block start", descriptionMs: "Mula blok" },
+    { property: "m-be", css: "margin-block-end: var(--s-{value});", description: "Block end", descriptionMs: "Akhir blok" }
+  ],
+  utilities: Object.fromEntries([["m-s", "margin-inline-start"], ["m-e", "margin-inline-end"], ["m-bs", "margin-block-start"], ["m-be", "margin-block-end"]].map(([k, p]) => [k, spacing(`${p}: {value};`, { negatable: true, literals: { auto: "auto" } })])),
+  preview: [{ title: "Logical margin", titleMs: "Margin logik", description: "Logical margin", descriptionMs: "Margin logik", html: `<div layout="flex" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <span space="p:small" visual="bg:primary text:white rounded:small">Start</span>
+  <span space="m-s:auto p:small" visual="bg:primary text:white rounded:small">m-s:auto</span>
+</div>`, highlightValue: "m-s:auto" }],
+  examples: [
+    { code: '<span space="m-s:auto">Pushed to the end</span>', description: "Auto margin on the inline start" },
+    { code: '<div space="m-bs:-small">Pulled up</div>', description: "Negative block-start margin" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/margin")
+});
+var logicalSize = define("logical-size", "space", {
+  syntax: 'space="{inline|block|min-inline|max-inline|min-block|max-block}:[value]"',
+  description: "Inline size (width in horizontal writing) and block size (height), with min/max variants",
+  descriptionMs: "Saiz sebaris (lebar dalam tulisan mendatar) dan saiz blok (tinggi), dengan varian min/maks",
+  values: [
+    { property: "inline", css: "inline-size: var(--s-{value});", description: "Inline size", descriptionMs: "Saiz sebaris" },
+    { property: "block", css: "block-size: var(--s-{value});", description: "Block size", descriptionMs: "Saiz blok" },
+    { property: "min-inline", css: "min-inline-size: var(--s-{value});", description: "Minimum inline size", descriptionMs: "Saiz sebaris minimum" },
+    { property: "max-inline", css: "max-inline-size: var(--s-{value});", description: "Maximum inline size", descriptionMs: "Saiz sebaris maksimum" },
+    { property: "min-block", css: "min-block-size: var(--s-{value});", description: "Minimum block size", descriptionMs: "Saiz blok minimum" },
+    { property: "max-block", css: "max-block-size: var(--s-{value});", description: "Maximum block size", descriptionMs: "Saiz blok maksimum" }
+  ],
+  utilities: {
+    // sizing keywords, viewport units and tw-* container sizes are added by engine/tailwind-compat.js
+    inline: spacing("inline-size: {value};", { literals: PERCENT }),
+    block: spacing("block-size: {value};", { literals: PERCENT }),
+    "min-inline": spacing("min-inline-size: {value};", { literals: PERCENT }),
+    "max-inline": spacing("max-inline-size: {value};", { literals: PERCENT }),
+    "min-block": spacing("min-block-size: {value};", { literals: PERCENT }),
+    "max-block": spacing("max-block-size: {value};", { literals: PERCENT })
+  },
+  preview: [{ title: "Inline & block size", titleMs: "Saiz sebaris & blok", description: "Inline & block size", descriptionMs: "Saiz sebaris & blok", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="inline:half block:tw-16" visual="bg:primary text:white rounded:small">inline:half block:tw-16</div>
+</div>`, highlightValue: "inline:half" }],
+  examples: [
+    { code: '<div space="inline:full max-inline:tw-2xl">Readable column</div>', description: "Full inline size capped at 42rem" },
+    { code: '<div space="min-block:dvh">Full viewport height</div>', description: "Dynamic viewport block size" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/width")
+});
+var logicalInset = define("logical-inset", "layout", {
+  syntax: 'layout="inset-{s|e|bs|be}:[value]"',
+  description: "Position offsets on logical sides (inset-inline-start/end, inset-block-start/end)",
+  descriptionMs: "Ofset kedudukan pada sisi logik (inset-inline-start/end, inset-block-start/end)",
+  values: [
+    { property: "inset-s", css: "inset-inline-start: var(--s-{value});", description: "Inline start (left in LTR)", descriptionMs: "Mula sebaris" },
+    { property: "inset-e", css: "inset-inline-end: var(--s-{value});", description: "Inline end (right in LTR)", descriptionMs: "Akhir sebaris" },
+    { property: "inset-bs", css: "inset-block-start: var(--s-{value});", description: "Block start (top)", descriptionMs: "Mula blok" },
+    { property: "inset-be", css: "inset-block-end: var(--s-{value});", description: "Block end (bottom)", descriptionMs: "Akhir blok" }
+  ],
+  utilities: Object.fromEntries([["inset-s", "inset-inline-start"], ["inset-e", "inset-inline-end"], ["inset-bs", "inset-block-start"], ["inset-be", "inset-block-end"]].map(([k, p]) => [k, spacing(`${p}: {value};`, { negatable: true, literals: { ...PERCENT, 0: "0", auto: "auto" } })])),
+  preview: [{ title: "Logical inset", titleMs: "Inset logik", description: "Logical inset", descriptionMs: "Inset logik", html: `<div layout="relative" space="h:tw-24" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <span layout="absolute inset-e:0 inset-bs:0" space="p:tiny" visual="bg:danger text:white rounded:small">inset-e:0</span>
+</div>`, highlightValue: "inset-e:0" }],
+  examples: [
+    { code: '<span layout="absolute inset-e:0 inset-bs:0">Badge</span>', description: "Corner badge that flips in RTL" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/top-right-bottom-left")
+});
+var DISPLAY_EXTRA = {
+  "inline-table": "display: inline-table;",
+  "table-caption": "display: table-caption;",
+  "table-column": "display: table-column;",
+  "table-column-group": "display: table-column-group;",
+  "table-footer-group": "display: table-footer-group;",
+  "table-header-group": "display: table-header-group;",
+  "table-row-group": "display: table-row-group;",
+  "flow-root": "display: flow-root;"
+};
+var displayExtended = define("display-extended", "layout", {
+  syntax: 'layout="flow-root | inline-table | table-caption | table-column | table-column-group | table-header-group | table-row-group | table-footer-group"',
+  description: "Additional display types: flow-root (new block formatting context) and the remaining table parts",
+  descriptionMs: "Jenis paparan tambahan: flow-root (konteks pemformatan blok baharu) dan bahagian jadual yang lain",
+  values: Object.entries(DISPLAY_EXTRA).map(([value, css]) => ({ value, css, description: css.replace("display: ", "").replace(";", ""), descriptionMs: css.replace("display: ", "").replace(";", "") })),
+  keywords: DISPLAY_EXTRA,
+  preview: [{ title: "flow-root", titleMs: "flow-root", description: "flow-root", descriptionMs: "flow-root", html: `<div layout="flow-root" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="float:left" space="p:small m-r:small" visual="bg:primary text:white rounded:small">float</div>
+  <p>The flow-root parent grows to contain its float.</p>
+</div>`, highlightValue: "flow-root" }],
+  examples: [
+    { code: '<div layout="flow-root">Contains its floats</div>', description: "Clearfix without hacks" },
+    { code: '<thead layout="table-header-group">\u2026</thead>', description: "Table header group" }
+  ]
+});
+var SR_ONLY = "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;";
+var NOT_SR_ONLY = "position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal;";
+var screenReader = define("screen-reader", "layout", {
+  syntax: 'layout="sr-only | not-sr-only"',
+  description: "Hide an element visually while keeping it available to screen readers",
+  descriptionMs: "Sembunyikan elemen secara visual sambil kekal tersedia untuk pembaca skrin",
+  values: [
+    { value: "sr-only", css: SR_ONLY, description: "Visually hidden, still announced", descriptionMs: "Tersembunyi secara visual, masih diumumkan" },
+    { value: "not-sr-only", css: NOT_SR_ONLY, description: "Undo sr-only (e.g. on focus)", descriptionMs: "Batalkan sr-only (cth. semasa fokus)" }
+  ],
+  keywords: { "sr-only": SR_ONLY, "not-sr-only": NOT_SR_ONLY },
+  preview: [{ title: "Screen-reader only", titleMs: "Untuk pembaca skrin sahaja", description: "Screen-reader only", descriptionMs: "Untuk pembaca skrin sahaja", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <button space="p:small" visual="bg:primary text:white rounded:small">\u2665 <span layout="sr-only">Add to favourites</span></button>
+</div>`, highlightValue: "sr-only" }],
+  examples: [
+    { code: '<a layout="sr-only focus:not-sr-only" href="#main">Skip to content</a>', description: "Skip link that appears on focus" }
+  ]
+});
+var gridPlacement = define("grid-placement", "layout", {
+  syntax: 'layout="col:[n|auto|full|span-n] row:[n|auto|full|span-n]"',
+  description: "Shorthand grid-column / grid-row placement (line number, auto, full width or span)",
+  descriptionMs: "Singkatan penempatan grid-column / grid-row (nombor garisan, auto, lebar penuh atau rentang)",
+  values: [
+    { value: "col:3", css: "grid-column: 3;", description: "Start at line 3 (col:3)", descriptionMs: "Mula pada garisan 3 (col:3)" },
+    { value: "col:span-2", css: "grid-column: span 2 / span 2;", description: "Span two tracks (col:span-2)", descriptionMs: "Rentang dua trek (col:span-2)" },
+    { value: "col:full", css: "grid-column: 1 / -1;", description: "Every track (col:full)", descriptionMs: "Semua trek (col:full)" },
+    { value: "row:auto", css: "grid-row: auto;", description: "Automatic placement", descriptionMs: "Penempatan automatik" }
+  ],
+  utilities: Object.fromEntries(["col", "row"].map((k) => {
+    const prop = k === "col" ? "grid-column" : "grid-row";
+    return [k, {
+      template: `${prop}: {value};`,
+      arbitrary: true,
+      negatable: true,
+      numeric: { unit: "", divide: null, integer: true },
+      enum: { auto: `${prop}: auto;`, full: `${prop}: 1 / -1;` },
+      patterns: [{ re: "^span-(\\d+)$", template: `${prop}: span $1 / span $1;` }]
+    }];
+  })),
+  preview: [{ title: "Grid placement", titleMs: "Penempatan grid", description: "Grid placement", descriptionMs: "Penempatan grid", html: `<div layout="grid grid-cols:3" space="g:small" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="col:span-2" space="p:small" visual="bg:primary text:white rounded:small">col:span-2</div>
+  <div space="p:small" visual="bg:neutral-300 rounded:small">1</div>
+  <div layout="col:full" space="p:small" visual="bg:success text:white rounded:small">col:full</div>
+</div>`, highlightValue: "col:span-2" }],
+  examples: [
+    { code: '<div layout="col:span-2 row:2">Wide cell</div>', description: "Span two columns on row 2" },
+    { code: '<div layout="col:[2/4]">Lines 2 to 4</div>', description: "Arbitrary placement" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/grid-column")
+});
+var fragmentation = define("fragmentation", "layout", {
+  syntax: 'layout="break-before:[value] break-after:[value] break-inside:[value] box-decoration:[slice|clone]"',
+  description: "Control page/column breaks and how box decorations render across fragments",
+  descriptionMs: "Kawal pemisah halaman/lajur dan cara hiasan kotak dipaparkan merentasi serpihan",
+  values: [
+    { value: "break-before:page", css: "break-before: page;", description: "break-before:page / break-after:page", descriptionMs: "break-before:page / break-after:page" },
+    { value: "break-inside:avoid", css: "break-inside: avoid;", description: "break-inside:avoid keeps a block together", descriptionMs: "break-inside:avoid mengekalkan blok bersama" },
+    { value: "box-decoration:clone", css: "box-decoration-break: clone;", description: "box-decoration:clone repeats padding/border per line", descriptionMs: "box-decoration:clone mengulang padding/sempadan setiap baris" }
+  ],
+  utilities: {
+    "break-before": keyword("break-before", Object.fromEntries(["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"].map((v) => [v, v]))),
+    "break-after": keyword("break-after", Object.fromEntries(["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"].map((v) => [v, v]))),
+    "break-inside": keyword("break-inside", Object.fromEntries(["auto", "avoid", "avoid-page", "avoid-column"].map((v) => [v, v]))),
+    "box-decoration": { enum: { slice: "-webkit-box-decoration-break: slice; box-decoration-break: slice;", clone: "-webkit-box-decoration-break: clone; box-decoration-break: clone;" } }
+  },
+  preview: [{ title: "Fragment breaks", titleMs: "Pemisah serpihan", description: "Fragment breaks", descriptionMs: "Pemisah serpihan", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <span layout="box-decoration:clone" space="p-x:small" visual="bg:primary text:white rounded:small leading:loose">box-decoration:clone keeps padding and radius on every wrapped line of this inline text</span>
+</div>`, highlightValue: "box-decoration:clone" }],
+  examples: [
+    { code: '<section layout="print:break-before:page">Chapter</section>', description: "Start each chapter on a new printed page" },
+    { code: '<figure layout="break-inside:avoid">\u2026</figure>', description: "Keep a figure in one column" }
+  ]
+});
+var shadowLayers = define("shadow-layers", "visual", {
+  syntax: 'visual="shadow-color:[color] inset-shadow:[size] inset-shadow-color:[color] inset-ring:[width] inset-ring-color:[color]"',
+  description: "Recolour shadows and add inset shadows / inset rings. All box-shadow utilities (shadow, inset-shadow, ring, ring-offset, inset-ring) stack instead of overriding each other",
+  descriptionMs: "Warnakan semula bayang dan tambah bayang dalam / cincin dalam. Semua utiliti box-shadow (shadow, inset-shadow, ring, ring-offset, inset-ring) bertindan dan tidak saling menimpa",
+  values: [
+    { value: "shadow-color:primary/50", css: "--ss-shadow-color: color-mix(in srgb, var(--c-primary) 50%, transparent);", description: "Tint the element's shadow", descriptionMs: "Warnakan bayang elemen" },
+    { value: "inset-shadow:tw-sm", css: "--ss-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);", description: "Inset shadow (tw-2xs, tw-xs, tw-sm, small, medium, big)", descriptionMs: "Bayang dalam (tw-2xs, tw-xs, tw-sm, small, medium, big)" },
+    { value: "inset-ring:thin", css: "--ss-inset-ring-shadow: inset 0 0 0 1px var(--ss-inset-ring-color, currentcolor);", description: "Inset ring (any number = px)", descriptionMs: "Cincin dalam (sebarang nombor = px)" }
+  ],
+  utilities: {
+    "shadow-color": color("--ss-shadow-color: {value};"),
+    "inset-shadow": {
+      template: `--ss-inset-shadow: {value}; ${BOX_SHADOW_DECL}`,
+      arbitrary: true,
+      shadowColorVar: "--ss-inset-shadow-color",
+      literals: {
+        small: TW_INSET_SHADOW["2xs"],
+        medium: TW_INSET_SHADOW.xs,
+        big: TW_INSET_SHADOW.sm,
+        ...Object.fromEntries(Object.entries(TW_INSET_SHADOW).map(([k, v]) => [`tw-${k}`, v]))
+      },
+      enum: { none: `--ss-inset-shadow: inset 0 0 #0000; ${BOX_SHADOW_DECL}` }
+    },
+    "inset-shadow-color": color("--ss-inset-shadow-color: {value};"),
+    "inset-ring": {
+      template: `--ss-inset-ring-shadow: inset 0 0 0 {value} var(--ss-inset-ring-color, currentcolor); ${BOX_SHADOW_DECL}`,
+      arbitrary: true,
+      numeric: { unit: "px", divide: null },
+      literals: { thin: "1px", regular: "2px", thick: "3px" },
+      enum: { none: `--ss-inset-ring-shadow: 0 0 #0000; ${BOX_SHADOW_DECL}` }
+    },
+    "inset-ring-color": color("--ss-inset-ring-color: {value};")
+  },
+  preview: [{ title: "Stacked shadows", titleMs: "Bayang bertindan", description: "Stacked shadows", descriptionMs: "Bayang bertindan", html: `<div layout="flex" space="g:big" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:medium" visual="bg:white shadow:big shadow-color:primary/40 ring:thin ring-color:primary rounded:medium">shadow + ring</div>
+  <div space="p:medium" visual="bg:white inset-shadow:tw-sm inset-ring:thin inset-ring-color:neutral-300 rounded:medium">inset</div>
+</div>`, highlightValue: "shadow-color:primary/40" }],
+  examples: [
+    { code: '<div visual="shadow:big shadow-color:primary/40 ring:thin ring-color:primary">Glow card</div>', description: "Coloured shadow plus a ring (both render)" },
+    { code: '<input visual="inset-shadow:tw-xs inset-ring:thin inset-ring-color:neutral-300">', description: "Inset field style" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/box-shadow")
+});
+var effectColors = define("effect-colors", "visual", {
+  syntax: 'visual="text-shadow-color:[color] drop-shadow-color:[color]"',
+  description: "Recolour text shadows and drop shadows (sizes keep their offsets and blur)",
+  descriptionMs: "Warnakan semula bayang teks dan bayang jatuh (saiz mengekalkan ofset dan kabur)",
+  values: [
+    { value: "text-shadow-color:primary", css: "--ss-text-shadow-color: var(--c-primary);", description: "text-shadow-color:primary", descriptionMs: "text-shadow-color:primary" },
+    { value: "drop-shadow-color:black/25", css: "--ss-drop-shadow-color: color-mix(in srgb, black 25%, transparent);", description: "drop-shadow-color:black/25", descriptionMs: "drop-shadow-color:black/25" }
+  ],
+  utilities: {
+    "text-shadow-color": color("--ss-text-shadow-color: {value};"),
+    "drop-shadow-color": color("--ss-drop-shadow-color: {value};")
+  },
+  preview: [{ title: "Coloured text shadow", titleMs: "Bayang teks berwarna", description: "Coloured text shadow", descriptionMs: "Bayang teks berwarna", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p visual="text-size:huge font:bold text-shadow:tw-lg text-shadow-color:primary">Glow</p>
+</div>`, highlightValue: "text-shadow-color:primary" }],
+  examples: [
+    { code: '<h1 visual="text-shadow:tw-lg text-shadow-color:primary/50">Glow</h1>', description: "Coloured text shadow" },
+    { code: '<img visual="drop-shadow:tw-xl drop-shadow-color:indigo-500/50">', description: "Coloured drop shadow" }
+  ]
+});
+var filterReset = define("filter-reset", "visual", {
+  syntax: 'visual="filter:none backdrop-filter:none filter:[value] backdrop-filter:[value]"',
+  description: "Remove every filter / backdrop filter at once, or set a raw filter list",
+  descriptionMs: "Buang semua penapis / penapis latar sekaligus, atau tetapkan senarai penapis mentah",
+  values: [
+    { value: "filter:none", css: "filter: none;", description: "Remove all filters", descriptionMs: "filter:none" },
+    { value: "filter:[url(#goo)]", css: "filter: url(#goo);", description: "Arbitrary filter list", descriptionMs: "Senarai penapis arbitrari" }
+  ],
+  utilities: {
+    filter: { template: "filter: {value};", arbitrary: true, enum: { none: "filter: none;" } },
+    "backdrop-filter": { template: "-webkit-backdrop-filter: {value}; backdrop-filter: {value};", arbitrary: true, enum: { none: "-webkit-backdrop-filter: none; backdrop-filter: none;" } }
+  },
+  preview: [{ title: "Reset filters", titleMs: "Set semula penapis", description: "Reset filters", descriptionMs: "Set semula penapis", html: `<div layout="flex" space="g:small" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="bg:primary text:white grayscale:100 blur:tiny rounded:small">filtered</div>
+  <div space="p:small" visual="bg:primary text:white grayscale:100 blur:tiny filter:none rounded:small">filter:none</div>
+</div>`, highlightValue: "filter:none" }],
+  examples: [
+    { code: '<img visual="grayscale:100 blur:small hover:filter:none">', description: "Clear all filters on hover" }
+  ]
+});
+var LOGICAL_SIDES = [["s", "inline-start"], ["e", "inline-end"], ["bs", "block-start"], ["be", "block-end"]];
+var logicalBorders = define("logical-borders", "visual", {
+  syntax: 'visual="border-{s|e|bs|be}:[color] border-{s|e|bs|be}-w:[width]"',
+  description: "Border colour and width on logical sides (follow writing direction)",
+  descriptionMs: "Warna dan lebar sempadan pada sisi logik (mengikut arah tulisan)",
+  values: LOGICAL_SIDES.map(([s, side]) => ({ property: `border-${s}`, css: `border-${side}-color: \u2026; border-${side}-width: \u2026;`, description: `${side} side`, descriptionMs: `sisi ${side}` })),
+  utilities: Object.fromEntries(LOGICAL_SIDES.flatMap(([s, side]) => [
+    [`border-${s}`, color(`border-${side}-color: {value}; border-${side}-style: solid;`)],
+    [`border-${s}-w`, spacing(`border-${side}-width: {value}; border-${side}-style: solid;`, { numeric: { unit: "px", divide: null } })]
+  ])),
+  preview: [{ title: "Start border", titleMs: "Sempadan mula", description: "Start border", descriptionMs: "Sempadan mula", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <blockquote space="p-s:medium" visual="border-s-w:thick border-s:primary">A start-side accent border.</blockquote>
+</div>`, highlightValue: "border-s:primary" }],
+  examples: [
+    { code: '<blockquote visual="border-s-w:thick border-s:primary">Quote</blockquote>', description: "Start-side accent border" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/border-width")
+});
+var CORNERS = {
+  "rounded-s": ["start-start", "end-start"],
+  "rounded-e": ["start-end", "end-end"],
+  "rounded-ss": ["start-start"],
+  "rounded-se": ["start-end"],
+  "rounded-es": ["end-start"],
+  "rounded-ee": ["end-end"]
+};
+var logicalRadius = define("logical-radius", "visual", {
+  syntax: 'visual="rounded-{s|e|ss|se|es|ee}:[value]"',
+  description: "Border radius on logical corners (start/end), mirroring in right-to-left layouts",
+  descriptionMs: "Jejari sempadan pada sudut logik (mula/akhir), dicerminkan dalam susun atur kanan-ke-kiri",
+  values: Object.entries(CORNERS).map(([k, c]) => ({ property: k, css: c.map((x) => `border-${x}-radius: var(--r-{value});`).join(" "), description: `${k} corners`, descriptionMs: `sudut ${k}` })),
+  utilities: Object.fromEntries(Object.entries(CORNERS).map(([k, c]) => [k, {
+    template: c.map((x) => `border-${x}-radius: {value};`).join(" "),
+    scale: "radius",
+    arbitrary: true
+  }])),
+  preview: [{ title: "Logical corners", titleMs: "Sudut logik", description: "Logical corners", descriptionMs: "Sudut logik", html: `<div layout="flex" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <button space="p:small" visual="bg:primary text:white rounded-s:big">Left</button>
+  <button space="p:small" visual="bg:primary/80 text:white rounded-e:big">Right</button>
+</div>`, highlightValue: "rounded-s:big" }],
+  examples: [
+    { code: '<button visual="rounded-s:big">Segment</button>', description: "Round the start side only" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/border-radius")
+});
+var NUMERIC_FRACTIONS = {
+  "diagonal-fractions": "font-variant-numeric: diagonal-fractions;",
+  "stacked-fractions": "font-variant-numeric: stacked-fractions;"
+};
+var OVERFLOW_WRAP = {
+  "wrap-anywhere": "overflow-wrap: anywhere;",
+  "wrap-break-word": "overflow-wrap: break-word;",
+  "wrap-normal": "overflow-wrap: normal;"
+};
+var typographyDetails = define("typography-details", "visual", {
+  syntax: 'visual="font-stretch:[value] font-features:[value] tab-size:[n] list-image:[url] wrap-anywhere diagonal-fractions"',
+  description: "Font stretch, OpenType features, tab size, list marker images, overflow wrapping and fraction glyphs",
+  descriptionMs: "Regangan fon, ciri OpenType, saiz tab, imej penanda senarai, pembalutan limpahan dan glif pecahan",
+  values: [
+    { value: "font-stretch:condensed", css: "font-stretch: condensed;", description: "Keyword or percentage (font-stretch:75)", descriptionMs: "Kata kunci atau peratusan (font-stretch:75)" },
+    { value: 'font-features:["smcp"]', css: 'font-feature-settings: "smcp";', description: "OpenType feature settings", descriptionMs: "Tetapan ciri OpenType" },
+    { value: "font-family:[Inter,sans-serif]", css: "font-family: Inter,sans-serif;", description: "Any font stack (also font:[Inter] and font-family:sans|serif|mono)", descriptionMs: "Sebarang tindanan fon" },
+    { value: "tab-size:4", css: "tab-size: 4;", description: "Width of tab characters", descriptionMs: "Lebar aksara tab" },
+    { value: "list-image:[url(/check.svg)]", css: "list-style-image: url(/check.svg);", description: "Image list markers", descriptionMs: "Penanda senarai imej" },
+    { value: "wrap-anywhere", css: "overflow-wrap: anywhere;", description: "Break long words anywhere (also wrap-break-word, wrap-normal)", descriptionMs: "Pecahkan perkataan panjang di mana-mana" },
+    { value: "diagonal-fractions", css: "font-variant-numeric: diagonal-fractions;", description: "1/2 \u2192 \xBD (also stacked-fractions)", descriptionMs: "1/2 \u2192 \xBD (juga stacked-fractions)" }
+  ],
+  keywords: { ...NUMERIC_FRACTIONS, ...OVERFLOW_WRAP },
+  utilities: {
+    "font-stretch": { template: "font-stretch: {value};", arbitrary: true, passthrough: true, numeric: { unit: "%", divide: null } },
+    "font-features": { template: "font-feature-settings: {value};", arbitrary: true },
+    "tab-size": { template: "tab-size: {value};", arbitrary: true, numeric: { unit: "", divide: null } },
+    "list-image": { template: "list-style-image: {value};", arbitrary: true, enum: { none: "list-style-image: none;" } },
+    "font-family": { template: "font-family: {value};", arbitrary: true, passthrough: true, enum: { sans: 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";', serif: 'font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;', mono: 'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;' } }
+  },
+  preview: [{ title: "Typography details", titleMs: "Butiran tipografi", description: "Typography details", descriptionMs: "Butiran tipografi", html: `<div space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <p visual="diagonal-fractions">1/2 3/4</p>
+  <p visual="wrap-anywhere font-stretch:condensed">Pneumonoultramicroscopicsilicovolcanoconiosis</p>
+</div>`, highlightValue: "diagonal-fractions" }],
+  examples: [
+    { code: '<p visual="font-stretch:condensed wrap-anywhere">Supercalifragilistic</p>', description: "Condensed text that never overflows" },
+    { code: '<span visual="diagonal-fractions">1/2</span>', description: "Typographic fractions" }
+  ]
+});
+var T3 = "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0);";
+var TF_VARS = "var(--ss-rotate-x,) var(--ss-rotate-y,) var(--ss-rotate-z,) var(--ss-skew-x,) var(--ss-skew-y,)";
+var SCALE3 = "scale: var(--ss-scale-x, 1) var(--ss-scale-y, 1) var(--ss-scale-z, 1);";
+var transformExtras = define("transform-extras", "visual", {
+  syntax: 'visual="translate:[value] skew:[deg] scale-z:[n] zoom:[n] transform-box:[box] transform-gpu | transform-cpu | transform-none | scale-3d"',
+  description: "Translate/skew both axes at once, 3D scale, zoom, transform-box and transform resets; all compose with the other transform utilities",
+  descriptionMs: "Translate/skew kedua-dua paksi sekaligus, skala 3D, zum, transform-box dan set semula transform; semuanya bergabung dengan utiliti transform lain",
+  values: [
+    { value: "translate:tw-4", css: "--ss-translate-x: var(--tw-4); --ss-translate-y: var(--tw-4);", description: "Move on both axes (negatives, fractions, none)", descriptionMs: "Gerak pada kedua-dua paksi" },
+    { value: "skew:6", css: "--ss-skew-x: skewX(6deg); --ss-skew-y: skewY(6deg);", description: "Skew both axes", descriptionMs: "Condongkan kedua-dua paksi" },
+    { value: "scale-z:150", css: "--ss-scale-z: 1.5;", description: "Scale along Z (with scale-3d)", descriptionMs: "Skala sepanjang Z" },
+    { value: "zoom:125", css: "zoom: 125%;", description: "CSS zoom", descriptionMs: "Zum CSS" },
+    { value: "transform-gpu", css: "transform: translateZ(0) \u2026;", description: "Force GPU compositing", descriptionMs: "Paksa komposit GPU" }
+  ],
+  keywords: {
+    "transform-gpu": `transform: translateZ(0) ${TF_VARS};`,
+    "transform-cpu": `transform: ${TF_VARS};`,
+    "transform-none": "transform: none;",
+    "scale-3d": SCALE3
+  },
+  utilities: {
+    translate: spacing(`--ss-translate-x: {value}; --ss-translate-y: {value}; ${T3}`, { negatable: true, literals: { ...PERCENT, 0: "0", px: "1px" }, enum: { none: "translate: none;" } }),
+    skew: { template: `--ss-skew-x: skewX({value}); --ss-skew-y: skewY({value}); transform: ${TF_VARS};`, arbitrary: true, negatable: true, numeric: { unit: "deg", divide: null } },
+    "scale-z": { template: `--ss-scale-z: {value}; ${SCALE3}`, arbitrary: true, negatable: true, numeric: { unit: "", divide: 100 } },
+    zoom: { template: "zoom: {value};", arbitrary: true, numeric: { unit: "%", divide: null } },
+    "transform-box": { enum: { content: "transform-box: content-box;", border: "transform-box: border-box;", fill: "transform-box: fill-box;", stroke: "transform-box: stroke-box;", view: "transform-box: view-box;" } }
+  },
+  preview: [{ title: "Translate & skew", titleMs: "Translate & skew", description: "Translate & skew", descriptionMs: "Translate & skew", html: `<div layout="flex" space="g:big" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="p:small" visual="bg:primary text:white skew:6 rounded:small">skew:6</div>
+  <div space="p:small" visual="bg:primary text:white translate:tw-2 rotate:6 rounded:small">translate + rotate</div>
+</div>`, highlightValue: "skew:6" }],
+  examples: [
+    { code: '<div visual="translate:-half rotate:45">Centered diamond</div>', description: "Translate both axes, composed with rotate" },
+    { code: '<div visual="hover:skew:3 transition:transform">Wobble</div>', description: "Skew on hover" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/translate")
+});
+var scrollExtras = define("scroll-extras", "visual", {
+  syntax: 'visual="scrollbar:[auto|thin|none] scrollbar-gutter:[auto|stable|both] scrollbar-thumb:[color] scrollbar-track:[color] snap-axis:[x|y|both|none] snap-mandatory | snap-proximity scroll-{m|p}-{s|e|bs|be}:[value]"',
+  description: "Scrollbar width, gutter and colours; composable scroll-snap axis and strictness; logical scroll margin/padding",
+  descriptionMs: "Lebar, ruang dan warna bar skrol; paksi dan ketegasan scroll-snap yang boleh digabung; margin/padding skrol logik",
+  values: [
+    { value: "scrollbar:thin", css: "scrollbar-width: thin;", description: "Thin scrollbar", descriptionMs: "Bar skrol nipis" },
+    { value: "scrollbar-thumb:neutral-400", css: "--ss-scrollbar-thumb: var(--c-neutral-400); scrollbar-color: \u2026;", description: "Thumb colour (scrollbar-track for the track)", descriptionMs: "Warna ibu jari" },
+    { value: "snap-axis:x", css: "scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);", description: "Snap on x; add snap-mandatory to force", descriptionMs: "Snap pada x; tambah snap-mandatory untuk memaksa" }
+  ],
+  keywords: {
+    "snap-mandatory": "--ss-scroll-snap-strictness: mandatory;",
+    "snap-proximity": "--ss-scroll-snap-strictness: proximity;"
+  },
+  utilities: {
+    scrollbar: { enum: { auto: "scrollbar-width: auto;", thin: "scrollbar-width: thin;", none: "scrollbar-width: none;" } },
+    "scrollbar-gutter": { enum: { auto: "scrollbar-gutter: auto;", stable: "scrollbar-gutter: stable;", both: "scrollbar-gutter: stable both-edges;" } },
+    "scrollbar-thumb": color("--ss-scrollbar-thumb: {value}; scrollbar-color: var(--ss-scrollbar-thumb, #0000) var(--ss-scrollbar-track, #0000);"),
+    "scrollbar-track": color("--ss-scrollbar-track: {value}; scrollbar-color: var(--ss-scrollbar-thumb, #0000) var(--ss-scrollbar-track, #0000);"),
+    "snap-axis": {
+      template: "scroll-snap-type: {value} var(--ss-scroll-snap-strictness, proximity);",
+      enum: { none: "scroll-snap-type: none;", x: "scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);", y: "scroll-snap-type: y var(--ss-scroll-snap-strictness, proximity);", both: "scroll-snap-type: both var(--ss-scroll-snap-strictness, proximity);" }
+    },
+    ...Object.fromEntries(LOGICAL_SIDES.flatMap(([s, side]) => [
+      [`scroll-m-${s}`, spacing(`scroll-margin-${side}: {value};`, { negatable: true })],
+      [`scroll-p-${s}`, spacing(`scroll-padding-${side}: {value};`)]
+    ]))
+  },
+  preview: [{ title: "Styled scrollbar", titleMs: "Bar skrol bergaya", description: "Styled scrollbar", descriptionMs: "Bar skrol bergaya", html: `<div layout="flex overflow-x:auto" space="g:small" visual="scrollbar:thin scrollbar-thumb:primary snap-axis:x snap-mandatory bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div layout="shrink-0" space="w:tw-48 p:medium" visual="snap-align:start bg:primary text:white rounded:small">1</div>
+  <div layout="shrink-0" space="w:tw-48 p:medium" visual="snap-align:start bg:primary text:white rounded:small">2</div>
+  <div layout="shrink-0" space="w:tw-48 p:medium" visual="snap-align:start bg:primary text:white rounded:small">3</div>
+</div>`, highlightValue: "scrollbar-thumb:primary" }],
+  examples: [
+    { code: '<div visual="scrollbar:thin scrollbar-thumb:neutral-400 scrollbar-track:transparent">\u2026</div>', description: "Styled scrollbar" },
+    { code: '<ul layout="flex" visual="snap-axis:x snap-mandatory">\u2026</ul>', description: "Mandatory horizontal snapping" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/scroll-snap-type")
+});
+var gradientMasks = define("gradient-masks", "visual", {
+  syntax: 'visual="mask-{t|r|b|l|x|y}-{from|to}:[pos] mask-{linear|radial|conic}-{from|to}:[pos] \u2026-color:[color] mask-linear:[deg] mask-radial-at:[position]"',
+  description: "Composable gradient masks: fade any edge, or mask with linear, radial and conic gradients. Layers intersect, so they combine",
+  descriptionMs: "Topeng kecerunan yang boleh digabung: pudarkan mana-mana tepi, atau topeng dengan kecerunan linear, jejari dan kon. Lapisan bersilang, jadi ia boleh digabung",
+  values: [
+    { value: "mask-b-from:50", css: "--ss-mask-bottom-from-position: 50%;", description: "Fade out the bottom edge from 50% (numbers are %, tw-N is spacing)", descriptionMs: "Pudarkan tepi bawah dari 50%" },
+    { value: "mask-x-to:tw-8", css: "--ss-mask-left-to-position: calc(0.25rem * 8); --ss-mask-right-to-position: \u2026;", description: "Fade both horizontal edges", descriptionMs: "Pudarkan kedua-dua tepi mendatar" },
+    { value: "mask-radial-from:40", css: "--ss-mask-radial-from-position: 40%;", description: "Radial vignette (shape: mask-radial-shape, size: mask-radial-size, position: mask-radial-at)", descriptionMs: "Vignet jejari" },
+    { value: "mask-linear:45", css: "--ss-mask-linear-position: 45deg;", description: "Angle of the linear mask (use with mask-linear-from/to)", descriptionMs: "Sudut topeng linear" },
+    { value: "mask-conic-from:75", css: "--ss-mask-conic-from-position: 75%;", description: "Conic mask (pie / progress)", descriptionMs: "Topeng kon (pai / kemajuan)" },
+    { value: "mask-t-from-color:black/50", css: "--ss-mask-top-from-color: \u2026;", description: "Colours set the mask alpha (black = visible)", descriptionMs: "Warna menetapkan alfa topeng" }
+  ],
+  generate: "masks",
+  preview: [{ title: "Edge fade mask", titleMs: "Topeng pudar tepi", description: "Edge fade mask", descriptionMs: "Topeng pudar tepi", html: `<div layout="flex" space="g:medium" space="p:medium" visual="bg:neutral-100 dark:bg:neutral-900 rounded:medium">
+  <div space="w:tw-32 h:tw-24" visual="bg-image:gradient-to-r from:primary to:danger mask-b-from:40 rounded:small"></div>
+  <div space="w:tw-32 h:tw-24" visual="bg:primary mask-radial-from:20 mask-radial-to:70 rounded:small"></div>
+</div>`, highlightValue: "mask-b-from:40" }],
+  examples: [
+    { code: '<img visual="mask-b-from:60 mask-b-to:100">', description: "Fade the bottom 40% of an image" },
+    { code: '<div visual="mask-radial-from:30 mask-radial-to:80 mask-radial-at:top">Spotlight</div>', description: "Radial spotlight from the top" }
+  ],
+  footnotes: TW_FOOTNOTE("https://tailwindcss.com/docs/mask-image")
+});
+var modernSpaceDefinitions = { logicalPadding, logicalMargin, logicalSize };
+var modernLayoutDefinitions = { logicalInset, displayExtended, screenReader, gridPlacement, fragmentation };
+var modernVisualDefinitions = { shadowLayers, effectColors, filterReset, logicalBorders, logicalRadius, typographyDetails, transformExtras, scrollExtras, gradientMasks };
+
 // src/definitions/index.js
 var allVisualDefinitions = {
   ...visual_default,
@@ -8957,19 +10006,22 @@ var allVisualDefinitions = {
   ...visual_borders_default,
   ...visual_divide_default,
   ...visual_svg_default,
-  ...visual_performance_default
+  ...visual_performance_default,
+  ...modernVisualDefinitions
 };
+var allLayoutDefinitions = { ...layout_default, ...modernLayoutDefinitions };
+var allSpaceDefinitions = { ...space_default, ...modernSpaceDefinitions };
 function getAllDefinitions() {
   return [
-    ...Object.values(layout_default),
-    ...Object.values(space_default),
+    ...Object.values(allLayoutDefinitions),
+    ...Object.values(allSpaceDefinitions),
     ...Object.values(allVisualDefinitions)
   ];
 }
 function getDefinitionsByCategory() {
   return {
-    layout: Object.values(layout_default),
-    space: Object.values(space_default),
+    layout: Object.values(allLayoutDefinitions),
+    space: Object.values(allSpaceDefinitions),
     visual: Object.values(allVisualDefinitions)
   };
 }
@@ -8977,8 +10029,8 @@ var _mergedDefsCache = null;
 function getMergedDefs() {
   if (!_mergedDefsCache) {
     _mergedDefsCache = {
-      ...layout_default,
-      ...space_default,
+      ...allLayoutDefinitions,
+      ...allSpaceDefinitions,
       ...allVisualDefinitions
     };
   }
@@ -9027,8 +10079,8 @@ function buildAllMaps() {
   };
 }
 var definitions_default = {
-  layout: layout_default,
-  space: space_default,
+  layout: allLayoutDefinitions,
+  space: allSpaceDefinitions,
   visual: allVisualDefinitions,
   getAllDefinitions,
   getDefinitionsByCategory,
@@ -9189,7 +10241,10 @@ var Registry = class {
   }
   /** Keyword entry for `attr="key"` or null. */
   keyword(attr, key) {
-    return this.keywords.get(attr)?.get(key) || null;
+    const hit = this.keywords.get(attr)?.get(key);
+    if (hit) return hit;
+    if (attr === "layout" && /^(group|peer)\/[A-Za-z][\w-]*$/.test(key)) return this.keywords.get("layout")?.get(key.split("/")[0]) || null;
+    return null;
   }
   /** Utility entry for `attr="key:value"` or null. */
   utility(attr, key) {
@@ -9277,15 +10332,20 @@ function applyEngineMeta(entry, meta, key) {
   if (meta.quote !== void 0) entry.quote = meta.quote;
   if (meta.scaleValues) entry.scaleValues = [.../* @__PURE__ */ new Set([...entry.scaleValues, ...meta.scaleValues])];
   if (meta.props) entry.props = meta.props.slice();
+  if (meta.ratio !== void 0) entry.ratio = meta.ratio;
+  if (meta.twSpacing !== void 0) entry.twSpacing = meta.twSpacing;
+  if (meta.shadowColorVar !== void 0) entry.shadowColorVar = meta.shadowColorVar;
+  if (meta.dropShadowList !== void 0) entry.dropShadowList = meta.dropShadowList;
+  if (meta.arbitraryTextTemplate !== void 0) entry.arbitraryTextTemplate = meta.arbitraryTextTemplate;
   return entry;
 }
-var T3 = "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0);";
+var T32 = "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0);";
 var SC = "scale: var(--ss-scale-x, 1) var(--ss-scale-y, 1);";
 var TF = "transform: var(--ss-rotate-x,) var(--ss-rotate-y,) var(--ss-rotate-z,) var(--ss-skew-x,) var(--ss-skew-y,);";
 var COMPOSABLE_TRANSFORMS = {
-  "translate-x": `--ss-translate-x: {value}; ${T3}`,
-  "translate-y": `--ss-translate-y: {value}; ${T3}`,
-  "translate-z": `--ss-translate-z: {value}; ${T3}`,
+  "translate-x": `--ss-translate-x: {value}; ${T32}`,
+  "translate-y": `--ss-translate-y: {value}; ${T32}`,
+  "translate-z": `--ss-translate-z: {value}; ${T32}`,
   scale: `--ss-scale-x: {value}; --ss-scale-y: {value}; ${SC}`,
   "scale-x": `--ss-scale-x: {value}; ${SC}`,
   "scale-y": `--ss-scale-y: {value}; ${SC}`,
@@ -9317,7 +10377,8 @@ var TRANSFORM_PROPERTIES = {
   "--ss-rotate-z": null,
   "--ss-skew-x": null,
   "--ss-skew-y": null,
-  "--ss-outline-style": "solid"
+  "--ss-outline-style": "solid",
+  ...COMPAT_PROPERTIES
 };
 function applyComposableTransforms(registry) {
   for (const [key, template] of Object.entries(COMPOSABLE_TRANSFORMS)) {
@@ -9358,19 +10419,21 @@ function registryFor(config) {
   }
   for (const [key, spec] of Object.entries(ext.utilities)) {
     if (!spec || typeof spec !== "object" || !/^[a-zA-Z][\w-]*$/.test(key)) continue;
-    const attr = ["layout", "space", "visual"].includes(spec.attr) ? spec.attr : "visual";
-    const def = { name: `plugin:${key}`, property: attr, category: attr };
-    if (typeof spec.css === "string") {
-      registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css: spec.css }));
-      continue;
+    const attrs = spec.attr === "any" ? ["layout", "space", "visual"] : [["layout", "space", "visual"].includes(spec.attr) ? spec.attr : "visual"];
+    for (const attr of attrs) {
+      const def = { name: `plugin:${key}`, property: attr, category: attr };
+      if (typeof spec.css === "string") {
+        registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css: spec.css }));
+        continue;
+      }
+      const e = baseEntry(def, attr, key);
+      e.scale = spec.scale || null;
+      const meta = { ...spec, templates: null, arbitraryTemplates: null };
+      if (meta.arbitrary === void 0 && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
+      applyEngineMeta(e, meta, key);
+      if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false;
+      registry.addUtility(finalize(e));
     }
-    const e = baseEntry(def, attr, key);
-    e.scale = spec.scale || null;
-    const meta = { ...spec, templates: null, arbitraryTemplates: null };
-    if (meta.arbitrary === void 0 && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
-    applyEngineMeta(e, meta, key);
-    if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false;
-    registry.addUtility(finalize(e));
   }
   configRegistries.set(config, registry);
   return registry;
@@ -9382,7 +10445,7 @@ function buildRegistry(definitions) {
     visual: definitions_default.visual
   };
   const registry = new Registry();
-  const markers = /* @__PURE__ */ new Set(["disabled", "checkable"]);
+  const markers = /* @__PURE__ */ new Set(["disabled", "checkable", "group", "peer"]);
   for (const v of Object.values(STATE_VARIANTS)) if (v.group) markers.add(v.group);
   for (const key of markers) {
     registry.addKeyword({ ...baseEntry({ name: "state-capability" }, "layout", key), kind: "marker", css: null, order: 0, group: key });
@@ -9403,6 +10466,7 @@ function buildRegistry(definitions) {
     }
   }
   applyComposableTransforms(registry);
+  applyTailwindCompat(registry);
   return registry;
 }
 function addDefinition(registry, def, attr, meta) {
@@ -9410,8 +10474,9 @@ function addDefinition(registry, def, attr, meta) {
   const prefixes = meta && meta.prefixes ? meta.prefixes.slice() : prefixesFromSyntax(def.syntax, def.property || attr);
   if (meta && Array.isArray(meta.aliases)) for (const a of meta.aliases) pushUnique(prefixes, a);
   const keywordSyntax = prefixes.length === 0 && isKeywordSyntax(def.syntax, def.property || attr);
-  if (meta && meta.utilities) {
-    for (const [key, spec] of Object.entries(meta.utilities)) {
+  const generated = meta && meta.generate && GENERATED_UTILITIES[meta.generate] ? GENERATED_UTILITIES[meta.generate]() : null;
+  if (meta && (meta.utilities || generated)) {
+    for (const [key, spec] of Object.entries({ ...generated || {}, ...meta.utilities || {} })) {
       const e = baseEntry(def, attr, key);
       e.scale = spec.scale !== void 0 ? spec.scale : def.usesScale || null;
       applyEngineMeta(e, { ...spec, templates: null, arbitraryTemplates: null }, key);
@@ -9423,6 +10488,7 @@ function addDefinition(registry, def, attr, meta) {
       registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css }));
     }
   }
+  if (meta && meta.explicit) return;
   if (prefixes.length === 0) {
     for (const v of values) {
       if (!v || typeof v !== "object") continue;
@@ -9676,7 +10742,7 @@ html,
   -webkit-text-size-adjust: 100%; /* 2 */
   -moz-tab-size: 4; /* 3 */
   tab-size: 4; /* 3 */
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
   font-feature-settings: normal; /* 5 */
   font-variation-settings: normal; /* 6 */
   -webkit-tap-highlight-color: transparent; /* 7 */
@@ -10285,7 +11351,52 @@ var COLOR_PALETTE = {
   "stone-700": "#44403C",
   "stone-800": "#292524",
   "stone-900": "#1C1917",
-  "stone-950": "#0C0A09"
+  "stone-950": "#0C0A09",
+  // Tailwind v4.3 neutrals (mauve, olive, mist, taupe), sRGB of the oklch values
+  "mauve-50": "#FAFAFA",
+  "mauve-100": "#F3F1F3",
+  "mauve-200": "#E7E4E7",
+  "mauve-300": "#D7D0D7",
+  "mauve-400": "#A89EA9",
+  "mauve-500": "#79697B",
+  "mauve-600": "#594C5B",
+  "mauve-700": "#463947",
+  "mauve-800": "#2A212C",
+  "mauve-900": "#1D161E",
+  "mauve-950": "#0C090C",
+  "olive-50": "#FBFBF9",
+  "olive-100": "#F4F4F0",
+  "olive-200": "#E8E8E3",
+  "olive-300": "#D8D8D0",
+  "olive-400": "#ABAB9C",
+  "olive-500": "#7C7C67",
+  "olive-600": "#5B5B4B",
+  "olive-700": "#474739",
+  "olive-800": "#2B2B22",
+  "olive-900": "#1D1D16",
+  "olive-950": "#0C0C09",
+  "mist-50": "#F9FBFB",
+  "mist-100": "#F1F3F3",
+  "mist-200": "#E3E7E8",
+  "mist-300": "#D0D6D8",
+  "mist-400": "#9CA8AB",
+  "mist-500": "#67787C",
+  "mist-600": "#4B585B",
+  "mist-700": "#394447",
+  "mist-800": "#22292B",
+  "mist-900": "#161B1D",
+  "mist-950": "#090B0C",
+  "taupe-50": "#FBFAF9",
+  "taupe-100": "#F3F1F1",
+  "taupe-200": "#E8E4E3",
+  "taupe-300": "#D8D2D0",
+  "taupe-400": "#ABA09C",
+  "taupe-500": "#7C6D67",
+  "taupe-600": "#5B4F4B",
+  "taupe-700": "#473C39",
+  "taupe-800": "#2B2422",
+  "taupe-900": "#1D1816",
+  "taupe-950": "#0C0A09"
 };
 
 // src/config/colors-oklch.js
@@ -10845,7 +11956,7 @@ var defaultConfig = {
     sepia: { none: "0%", partial: "50%", full: "100%" },
     dropShadow: { none: "none", tiny: "0 1px 1px rgba(0,0,0,0.05)", small: "0 1px 2px rgba(0,0,0,0.1), 0 1px 1px rgba(0,0,0,0.06)", medium: "0 4px 3px rgba(0,0,0,0.07), 0 2px 2px rgba(0,0,0,0.06)", big: "0 10px 8px rgba(0,0,0,0.04), 0 4px 3px rgba(0,0,0,0.1)", giant: "0 20px 13px rgba(0,0,0,0.03), 0 8px 5px rgba(0,0,0,0.08)" },
     backdropOpacity: { invisible: "0", faint: "0.25", half: "0.5", visible: "0.75", solid: "1" },
-    transitionProperty: { none: "none", all: "all", DEFAULT: "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter", colors: "color, background-color, border-color, text-decoration-color, fill, stroke", opacity: "opacity", shadow: "box-shadow", transform: "transform" },
+    transitionProperty: { none: "none", all: "all", DEFAULT: "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events", colors: "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to", opacity: "opacity", shadow: "box-shadow", transform: "transform, translate, scale, rotate" },
     animationDuration: { instant: "75ms", quick: "100ms", fast: "150ms", normal: "200ms", slow: "300ms", slower: "500ms", lazy: "700ms" },
     animationDelay: { instant: "75ms", quick: "100ms", fast: "150ms", normal: "200ms", slow: "300ms", slower: "500ms", lazy: "700ms" },
     perspective: { none: "none", dramatic: "100px", near: "300px", normal: "500px", midrange: "800px", far: "1000px", distant: "1200px" }
@@ -11071,31 +12182,25 @@ function fail(code, message, suggestion = null) {
 function ok(css, usedVars) {
   return { css, error: null, usedVars };
 }
-function dropShadowCSS(value) {
-  if (value === "none") return "filter: none;";
-  const shadows = [];
-  let depth = 0;
-  let quote = null;
-  let start = 0;
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = null;
-    } else if (character === '"' || character === "'") {
-      quote = character;
-    } else if (character === "(") {
-      depth++;
-    } else if (character === ")") {
-      depth--;
-    } else if (character === "," && depth === 0) {
-      shadows.push(value.slice(start, index).trim());
-      start = index + 1;
-    }
-  }
-  shadows.push(value.slice(start).trim());
-  return `filter: ${shadows.map((shadow) => `drop-shadow(${shadow})`).join(" ")};`;
+function dropShadowList(value) {
+  if (value === "none" || !value.trim()) return " ";
+  return splitTopLevel(value).map((shadow) => `drop-shadow(${shadow})`).join(" ");
 }
+function postValue(entry, v) {
+  if (v === "none" && entry.shadowColorVar && /box-shadow:/.test(entry.template || "")) return "0 0 #0000";
+  if (entry.shadowColorVar) v = replaceShadowColors(v, entry.shadowColorVar);
+  if (entry.dropShadowList) v = dropShadowList(v);
+  return v;
+}
+function twSpacing(key) {
+  if (!key.startsWith("tw-")) return null;
+  const k = key.slice(3).replace(/\./g, "-");
+  if (k in TW_SPACING) return `var(--tw-${k})`;
+  const n = key.slice(3);
+  if (/^\d+(\.\d+)?$/.test(n)) return `calc(0.25rem * ${n})`;
+  return null;
+}
+var FRACTION = /^(\d+)\/(\d+)$/;
 function varsIn(css) {
   const out = [];
   const re = /var\((--[A-Za-z0-9_-]+)/g;
@@ -11110,6 +12215,10 @@ function lookupScale(entry, key, ctx) {
     const tw = TW_TABLES[scale];
     const k = tw.normalize ? tw.normalize(key.slice(3)) : key.slice(3);
     if (k in tw.table) return { value: `var(${tw.varPrefix}${k})`, key: k, tw: true };
+    if (scale === "spacing") {
+      const dyn = twSpacing(key);
+      if (dyn) return { value: dyn, key: k, tw: true };
+    }
     return null;
   }
   const scaleObj = theme[scale];
@@ -11197,7 +12306,7 @@ function resolveNumeric(entry, key) {
   if (n.integer && !/^-?\d+$/.test(key)) return null;
   const num = parseFloat(key);
   if (n.divide) return String(num / n.divide);
-  if (num === 0) return n.unit === "deg" || n.unit === "px" ? `0${n.unit}` : "0";
+  if (num === 0) return ["deg", "px", "%", "ms"].includes(n.unit) ? `0${n.unit}` : "0";
   return `${key}${n.unit || ""}`;
 }
 function resolveDeclarations(entry, token, ctx) {
@@ -11221,9 +12330,11 @@ function resolveDeclarations(entry, token, ctx) {
     } else if (entry.quote) {
       v = quoteValue(v);
     }
-    const template2 = entry.arbitraryTemplate || entry.template;
+    let template2 = entry.arbitraryTemplate || entry.template;
+    if (entry.arbitraryTextTemplate && !/^(\d+|calc\(.*\))$/.test(value)) template2 = entry.arbitraryTextTemplate;
     if (!template2) return fail(CODES.UNKNOWN_VALUE, `"${entry.key}" does not accept arbitrary values`);
-    const css = entry.scale === "dropShadow" ? dropShadowCSS(v) : fillTemplate(template2, v, v);
+    if (!entry.color) v = postValue(entry, v);
+    const css = fillTemplate(template2, v, v);
     return ok(css, varsIn(css));
   }
   if (entry.enum && Object.prototype.hasOwnProperty.call(entry.enum, value)) {
@@ -11265,19 +12376,39 @@ function resolveDeclarations(entry, token, ctx) {
   }
   const template = entry.template;
   if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, key) && template) {
-    let v = entry.literals[key];
+    let v = postValue(entry, entry.literals[key]);
     if (negative) v = negateLiteral(v);
     const tpl = entry.arbitraryWrap === "url" && entry.arbitraryTemplate ? entry.arbitraryTemplate : template;
     const css = fillTemplate(tpl, v, key);
     return ok(css, varsIn(css));
   }
+  const frac = FRACTION.exec(key);
+  if (frac && template && Number(frac[2]) > 0) {
+    if (entry.ratio) {
+      const css = fillTemplate(template, `${frac[1]} / ${frac[2]}`, key);
+      return ok(css, varsIn(css));
+    }
+    if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, "1/2")) {
+      let v = `calc(${frac[1]} / ${frac[2]} * 100%)`;
+      if (negative) v = `calc(${frac[1]} / ${frac[2]} * -100%)`;
+      const css = fillTemplate(template, v, key);
+      return ok(css, varsIn(css));
+    }
+  }
+  if (entry.twSpacing && template && entry.scale !== "spacing") {
+    const tw = twSpacing(key);
+    if (tw) {
+      const css = fillTemplate(template, negative ? `calc(${tw} * -1)` : tw, key);
+      return ok(css, varsIn(css));
+    }
+  }
   if (entry.scale && template) {
     const hit = lookupScale(entry, key, ctx);
     if (hit) {
-      let v = hit.value;
+      let v = postValue(entry, hit.value);
       if (negative) v = `calc(${v} * -1)`;
       const tpl = hit.tw && entry.twTemplate ? entry.twTemplate : template;
-      const css = entry.scale === "dropShadow" ? dropShadowCSS(v) : fillTemplate(tpl, v, hit.key);
+      const css = fillTemplate(tpl, v, hit.key);
       return ok(css, varsIn(css));
     }
   }
@@ -11584,6 +12715,7 @@ function isValidCSSRule(declaration) {
   return true;
 }
 var ruleCache = /* @__PURE__ */ new WeakMap();
+var activeCapabilities = null;
 function generateRule(token, config, skipDarkWrapper = false, interactIds = /* @__PURE__ */ new Set()) {
   if (!token || typeof token !== "object" || !config || typeof config !== "object") {
     return generateRuleUncached(token, config, skipDarkWrapper, interactIds);
@@ -11594,7 +12726,8 @@ function generateRule(token, config, skipDarkWrapper = false, interactIds = /* @
     ruleCache.set(config, perConfig);
   }
   const peers = interactIds && interactIds.size ? [...interactIds].sort().join(",") : "";
-  const key = `${token.attrType}\0${token.raw}\0${skipDarkWrapper ? 1 : 0}\0${peers}`;
+  const caps = activeCapabilities ? [...activeCapabilities].sort().join(",") : "*";
+  const key = `${token.attrType}\0${token.raw}\0${skipDarkWrapper ? 1 : 0}\0${peers}\0${caps}`;
   const hit = perConfig.get(key);
   if (hit !== void 0) return hit;
   const rule = generateRuleUncached(token, config, skipDarkWrapper, interactIds);
@@ -11626,13 +12759,16 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
     const isDivide = raw && (/(^|:)divide/.test(raw) || /(^|:)space-[xy]:/.test(raw));
     let selector = "";
     if (isDivide) {
-      selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))`;
+      selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))`;
     } else {
       selector = `[${attrName(attrType, config)}~="${escapeCSSString(raw)}"]`;
     }
     const parsed = tokenVariants(token).map((v) => parseVariant(v, config)).filter(Boolean);
     const stateVs = parsed.filter((p) => p.type === "state");
     const mediaVs = parsed.filter((p) => p.type === "media");
+    const relationVs = parsed.filter((p) => p.type === "relation");
+    const childV = parsed.find((p) => p.type === "child");
+    if (childV && !isDivide) selector = `:is(${selector}${childV.combinator})`;
     if (stateVs.length === 0 && state && state !== "dark" && !Array.isArray(token.variants)) {
       const p = parseVariant(state, config);
       if (p && p.type === "state") stateVs.push(p);
@@ -11645,7 +12781,7 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
         cssDeclaration = `content: var(--ss-content, ""); ${cssDeclaration}`;
       }
       if (isDivide) {
-        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))${suffix}`;
+        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))${suffix}`;
       } else {
         const selectors = [`${selector}${suffix}`];
         const groupTriggers = {
@@ -11657,7 +12793,8 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
           selected: ["selectable", '[aria-selected="true"]'],
           checked: ["checkable", ":checked"]
         };
-        const only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+        let only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+        if (only && activeCapabilities && !activeCapabilities.has(only[0]) && !(interactIds && interactIds.size)) only = null;
         const L = attrName("layout", config);
         if (only) {
           const [parentAttr, trigger] = only;
@@ -11672,11 +12809,28 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
         selector = selectors.join(",\n");
       }
     }
+    if (relationVs.length) {
+      const L = attrName("layout", config);
+      for (const r of relationVs.slice().reverse()) {
+        const marker = r.label ? `${r.relation}/${r.label}` : r.relation;
+        selector = selector.split(",\n").map((sel) => {
+          if (r.relation === "in") {
+            return r.selector.includes("&") ? `:where(${r.selector.replace(/&/g, "*")}) ${sel}` : `:where(*${r.selector}) ${sel}`;
+          }
+          const m = `[${L}~="${escapeCSSString(marker)}"]`;
+          const trigger = r.selector.includes("&") ? r.selector.replace(/&/g, m) : `${m}${r.selector}`;
+          return r.relation === "group" ? `:where(${trigger}) ${sel}` : `:where(${trigger}) ~ ${sel}`;
+        }).join(",\n");
+      }
+    }
     if (token.important) {
       cssDeclaration = cssDeclaration.split(";").map((d) => d.trim()).filter(Boolean).map((d) => `${d} !important`).join("; ") + ";";
     }
     const containerVs = parsed.filter((p) => p.type === "container");
+    const supportsVs = parsed.filter((p) => p.type === "supports");
+    const starting = parsed.some((p) => p.type === "starting");
     let rule = `${selector} { ${cssDeclaration} }`;
+    if (starting) rule = `@starting-style { ${rule} }`;
     for (const p of containerVs) {
       rule = `@container ${p.container ? `${p.container} ` : ""}${p.query} { ${rule} }`;
     }
@@ -11684,7 +12838,8 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
       const query = mediaVs.map((p) => p.query).join(" and ");
       rule = `@media ${query} { ${rule} }`;
     }
-    if (containerVs.length || mediaVs.length) return `${rule}
+    for (const p of supportsVs) rule = `@supports ${p.query} { ${rule} }`;
+    if (containerVs.length || mediaVs.length || supportsVs.length || starting) return `${rule}
 `;
     return `${selector} { ${cssDeclaration} }
 `;
@@ -11732,12 +12887,12 @@ function prefixRuleSelectors(rule, darkSelector) {
   const selectorPart = rule.slice(0, braceIndex);
   const rest = rule.slice(braceIndex);
   const wrapper = `:where(${darkSelector}, :is(${darkSelector}) *)`;
-  const prefixed = splitSelectorList(selectorPart).map((sel) => {
+  const prefixed2 = splitSelectorList(selectorPart).map((sel) => {
     const trimmed = sel.trim();
     if (!trimmed || trimmed.startsWith("@")) return sel;
     return `${wrapper}${trimmed}`;
   }).join(",\n");
-  return `${prefixed} ${rest}`;
+  return `${prefixed2} ${rest}`;
 }
 function indentCSS(css, indent) {
   return css.split("\n").map((line) => line.trim() ? indent + line : line).join("\n");
@@ -11854,7 +13009,7 @@ function safeRule(token, config, skipDark, interactIds, errors, errorType, defin
     return "";
   }
   if (!rule) {
-    if (token.attrType === "layout" && MARKER_KEYWORDS.has(token.raw)) return "";
+    if (token.attrType === "layout" && (MARKER_KEYWORDS.has(token.raw) || /^(group|peer)(\/[A-Za-z][\w-]*)?$/.test(token.raw))) return "";
     const preset = token.attrType === "visual" ? PRESET_KEYWORDS[token.raw] : void 0;
     if (preset) {
       if (enabledPresets(config).has(preset)) return "";
@@ -11877,7 +13032,7 @@ function safeRule(token, config, skipDark, interactIds, errors, errorType, defin
   }
   return rule;
 }
-var MARKER_KEYWORDS = /* @__PURE__ */ new Set(["hoverable", "focusable", "pressable", "expandable", "selectable", "disabled"]);
+var MARKER_KEYWORDS = /* @__PURE__ */ new Set(["hoverable", "focusable", "pressable", "expandable", "selectable", "disabled", "checkable"]);
 function screenToPx(value) {
   if (typeof value !== "string") return Number.POSITIVE_INFINITY;
   const m = value.trim().match(/^(-?\d*\.?\d+)(px|rem|em)?$/);
@@ -11891,6 +13046,8 @@ function breakpointQuery(bp, screens, config) {
     const px = screenToPx(screens && screens[name]);
     return Number.isFinite(px) ? `(max-width: ${+(px - 0.02).toFixed(2)}px)` : `not all and (min-width: ${screens[name]})`;
   };
+  if (p && p.type === "max" && p.value) return `@media (width < ${p.value})`;
+  if (p && p.type === "breakpoint" && p.value) return `@media (min-width: ${p.value})`;
   if (p && p.type === "max") return `@media ${below(p.to)}`;
   if (p && p.type === "range") return `@media (min-width: ${screens[p.from]}) and ${below(p.to)}`;
   const value = screens && screens[bp] ? screens[bp] : bp;
@@ -11900,6 +13057,7 @@ function breakpointQuery(bp, screens, config) {
 function breakpointOrder(bp, screens, config) {
   const p = parseVariant(bp, config);
   const px = (n) => screenToPx(screens && screens[n]);
+  if (p && p.value) return p.type === "max" ? [1, -screenToPx(p.value)] : [0, screenToPx(p.value)];
   if (p && p.type === "max") return [1, -px(p.to)];
   if (p && p.type === "range") return [2, px(p.from), px(p.to)];
   const v = px(bp);
@@ -11968,6 +13126,13 @@ ${css}}
 }
 var LAYER_ORDER = "@layer senangstart.theme, senangstart.base, senangstart.components, senangstart.utilities;\n";
 function generateCSSWithErrors(tokens, config) {
+  try {
+    return generateCSSWithErrorsInner(tokens, config);
+  } finally {
+    activeCapabilities = null;
+  }
+}
+function generateCSSWithErrorsInner(tokens, config) {
   const errors = [];
   try {
     if (!config || typeof config !== "object") {
@@ -12037,6 +13202,11 @@ function generateCSSWithErrors(tokens, config) {
     }
     const interactIds = /* @__PURE__ */ new Set();
     const listenIds = /* @__PURE__ */ new Set();
+    const CAPABILITIES = ["hoverable", "focusable", "pressable", "expandable", "selectable", "checkable"];
+    activeCapabilities = /* @__PURE__ */ new Set();
+    for (const token of tokens) {
+      if (token && token.attrType === "layout" && CAPABILITIES.includes(token.raw)) activeCapabilities.add(token.raw);
+    }
     for (const token of tokens) {
       if (token && token.attrType === "listens" && token.raw) listenIds.add(token.raw);
     }
@@ -12147,6 +13317,12 @@ function minifyCSS(css) {
   return collapsed.replace(/\u0000(\d+)\u0000/g, (_, i) => preserved[Number(i)] ?? "");
 }
 
+// src/compiler/directives.js
+var compileFn = null;
+function setApplyCompiler(fn) {
+  compileFn = fn;
+}
+
 // src/compiler/index.js
 function tokenDiagnostics(tokens) {
   return tokens.filter((token) => token.error).map((token) => ({
@@ -12207,6 +13383,12 @@ function compileMultiple(files, config) {
     minifiedCSS: !hasErrors && config.output?.minify ? minifyCSS(css) : null
   };
 }
+setApplyCompiler((byAttr, cfg) => {
+  const config = resolveConfig(cfg);
+  const tokens = tokenizeAll({ ...byAttr, interact: [], listens: [] }, config);
+  const { css, errors } = generateWithDiagnostics(tokens, config);
+  return { css, errors };
+});
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   compileMultiple,

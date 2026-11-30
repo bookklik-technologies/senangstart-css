@@ -19,6 +19,7 @@ import { TW_SPACING, TW_RADIUS, TW_SHADOW, TW_FONT_SIZE, TW_FONT_WEIGHT, CSS_COL
 import { validateValue, isValidScaleKey } from '../core/value-grammar.js';
 import { CODES, suggest } from './diagnostics.js';
 import { COLOR_PALETTE } from '../config/colors.js';
+import { replaceShadowColors, splitTopLevel } from './tailwind-compat.js';
 
 // The bundled palette is the framework's canonical colour vocabulary; keys are
 // always present after mergeConfig() so they never produce dangling var() refs.
@@ -49,31 +50,40 @@ function ok(css, usedVars) {
   return { css, error: null, usedVars };
 }
 
-function dropShadowCSS(value) {
-  if (value === 'none') return 'filter: none;';
-  const shadows = [];
-  let depth = 0;
-  let quote = null;
-  let start = 0;
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index];
-    if (quote) {
-      if (character === '\\') index++;
-      else if (character === quote) quote = null;
-    } else if (character === '"' || character === "'") {
-      quote = character;
-    } else if (character === '(') {
-      depth++;
-    } else if (character === ')') {
-      depth--;
-    } else if (character === ',' && depth === 0) {
-      shadows.push(value.slice(start, index).trim());
-      start = index + 1;
-    }
-  }
-  shadows.push(value.slice(start).trim());
-  return `filter: ${shadows.map(shadow => `drop-shadow(${shadow})`).join(' ')};`;
+/** `a, b` → `drop-shadow(a) drop-shadow(b)` (`none` → empty). */
+function dropShadowList(value) {
+  if (value === 'none' || !value.trim()) return ' ';
+  return splitTopLevel(value).map((shadow) => `drop-shadow(${shadow})`).join(' ');
 }
+
+/**
+ * Value post-processing shared by every resolution path:
+ *  shadowColorVar  → colours become var(--ss-*-color, colour) so *-color utilities recolour them
+ *  dropShadowList  → a shadow list becomes drop-shadow() functions
+ */
+function postValue(entry, v) {
+  // a `none` layer inside the composed box-shadow list must be an empty shadow
+  if (v === 'none' && entry.shadowColorVar && /box-shadow:/.test(entry.template || '')) return '0 0 #0000';
+  if (entry.shadowColorVar) v = replaceShadowColors(v, entry.shadowColorVar);
+  if (entry.dropShadowList) v = dropShadowList(v);
+  return v;
+}
+
+/**
+ * Tailwind spacing value for a `tw-*` key: theme keys (tw-4, tw-0.5, tw-px) or
+ * any other multiple of the 0.25rem base (tw-13 → calc(0.25rem * 13)).
+ * @returns {string|null}
+ */
+function twSpacing(key) {
+  if (!key.startsWith('tw-')) return null;
+  const k = key.slice(3).replace(/\./g, '-');
+  if (k in TW_SPACING) return `var(--tw-${k})`;
+  const n = key.slice(3);
+  if (/^\d+(\.\d+)?$/.test(n)) return `calc(0.25rem * ${n})`;
+  return null;
+}
+
+const FRACTION = /^(\d+)\/(\d+)$/;
 
 /** Collect var(--x) names in a declaration list. */
 function varsIn(css) {
@@ -101,6 +111,10 @@ function lookupScale(entry, key, ctx) {
     const tw = TW_TABLES[scale];
     const k = tw.normalize ? tw.normalize(key.slice(3)) : key.slice(3);
     if (k in tw.table) return { value: `var(${tw.varPrefix}${k})`, key: k, tw: true };
+    if (scale === 'spacing') {
+      const dyn = twSpacing(key);
+      if (dyn) return { value: dyn, key: k, tw: true };
+    }
     return null;
   }
 
@@ -214,7 +228,7 @@ function resolveNumeric(entry, key) {
   if (n.integer && !/^-?\d+$/.test(key)) return null;
   const num = parseFloat(key);
   if (n.divide) return String(num / n.divide);
-  if (num === 0) return n.unit === 'deg' || n.unit === 'px' ? `0${n.unit}` : '0';
+  if (num === 0) return ['deg', 'px', '%', 'ms'].includes(n.unit) ? `0${n.unit}` : '0';
   return `${key}${n.unit || ''}`;
 }
 
@@ -252,9 +266,11 @@ export function resolveDeclarations(entry, token, ctx) {
     } else if (entry.quote) {
       v = quoteValue(v);
     }
-    const template = entry.arbitraryTemplate || entry.template;
+    let template = entry.arbitraryTemplate || entry.template;
+    if (entry.arbitraryTextTemplate && !/^(\d+|calc\(.*\))$/.test(value)) template = entry.arbitraryTextTemplate;
     if (!template) return fail(CODES.UNKNOWN_VALUE, `"${entry.key}" does not accept arbitrary values`);
-    const css = entry.scale === 'dropShadow' ? dropShadowCSS(v) : fillTemplate(template, v, v);
+    if (!entry.color) v = postValue(entry, v);
+    const css = fillTemplate(template, v, v);
     return ok(css, varsIn(css));
   }
 
@@ -308,7 +324,7 @@ export function resolveDeclarations(entry, token, ctx) {
 
   // ---- literals (auto, full → 100%, min → min-content) -------------------
   if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, key) && template) {
-    let v = entry.literals[key];
+    let v = postValue(entry, entry.literals[key]);
     if (negative) v = negateLiteral(v);
     // url()-wrapped utilities: keywords such as `none` must not become url(none)
     const tpl = entry.arbitraryWrap === 'url' && entry.arbitraryTemplate ? entry.arbitraryTemplate : template;
@@ -316,14 +332,39 @@ export function resolveDeclarations(entry, token, ctx) {
     return ok(css, varsIn(css));
   }
 
+  // ---- fractions (w:1/5 → calc(1 / 5 * 100%), aspect:3/2 → 3 / 2) --------
+  const frac = FRACTION.exec(key);
+  if (frac && template && Number(frac[2]) > 0) {
+    if (entry.ratio) {
+      const css = fillTemplate(template, `${frac[1]} / ${frac[2]}`, key);
+      return ok(css, varsIn(css));
+    }
+    if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, '1/2')) {
+      let v = `calc(${frac[1]} / ${frac[2]} * 100%)`;
+      if (negative) v = `calc(${frac[1]} / ${frac[2]} * -100%)`;
+      const css = fillTemplate(template, v, key);
+      return ok(css, varsIn(css));
+    }
+  }
+
+  // ---- Tailwind spacing on non-spacing utilities (leading:tw-6) ------------
+  // (entries on a non-spacing theme scale, e.g. leading → lineHeight, still take tw-N spacing)
+  if (entry.twSpacing && template && entry.scale !== 'spacing') {
+    const tw = twSpacing(key);
+    if (tw) {
+      const css = fillTemplate(template, negative ? `calc(${tw} * -1)` : tw, key);
+      return ok(css, varsIn(css));
+    }
+  }
+
   // ---- scale -------------------------------------------------------------
   if (entry.scale && template) {
     const hit = lookupScale(entry, key, ctx);
     if (hit) {
-      let v = hit.value;
+      let v = postValue(entry, hit.value);
       if (negative) v = `calc(${v} * -1)`;
       const tpl = hit.tw && entry.twTemplate ? entry.twTemplate : template;
-      const css = entry.scale === 'dropShadow' ? dropShadowCSS(v) : fillTemplate(tpl, v, hit.key);
+      const css = fillTemplate(tpl, v, hit.key);
       return ok(css, varsIn(css));
     }
   }

@@ -33,6 +33,31 @@ describe('postcss plugin', () => {
     assert.ok(!/@import\s+["']senangstart/.test(result.css), 'directive removed');
   });
 
+  it('processes CSS-first directives: @theme, @utility, @source, @apply, @variant, theme()', async () => {
+    write('src/index.html', '<div visual="bg:brand glass">x</div>');
+    const result = await run(`@import "senangstart";
+@source "./**/*.html";
+@theme { --color-brand: #ff6600; }
+@utility glass { backdrop-filter: blur(12px); }
+.btn { @apply p:big hover:bg:brand; color: theme(--color-brand); @variant dark { color: white; } }`);
+    const css = result.css.replace(/\s+/g, ' ');
+    assert.ok(css.includes('[visual~="bg:brand"] { background-color: var(--c-brand); }'));
+    assert.ok(css.includes('[visual~="glass"] { backdrop-filter: blur(12px); }'));
+    assert.ok(css.includes('.btn { padding: var(--s-big);'));
+    assert.ok(css.includes('&:hover { background-color: var(--c-brand); }'));
+    assert.ok(css.includes('color: #ff6600;'));
+    assert.ok(css.includes('@media (prefers-color-scheme: dark)'));
+    assert.ok(!/@(theme|utility|source|apply)/.test(css), 'directives consumed');
+    assert.ok(result.messages.some((m) => m.type === 'dependency' && m.file.endsWith('index.html')));
+  });
+
+  it('a stylesheet with only @apply (no @senangstart) is expanded in place', async () => {
+    write('src/index.html', '<i></i>');
+    const result = await run('.card { @apply rounded:big shadow:big; }', { content: ['./src/**/*.html'] });
+    assert.ok(result.css.includes('border-radius: var(--r-big)'));
+    assert.ok(!result.css.includes('[visual~='), 'no utility rules emitted without @senangstart');
+  });
+
   it('supports @senangstart; and only expands the first of several directives', async () => {
     write('index.html', '<div layout="grid">x</div>');
     const result = await run("@senangstart;\n@import 'senangstart';", { content: ['./**/*.html'] });

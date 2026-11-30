@@ -6,7 +6,26 @@ export interface ConvertOptions {
   prefix?: string;
   /** Keep the original `class` attribute next to the converted attributes. */
   keepClass?: boolean;
+  /** Project token names from a Tailwind `@theme` block / `@utility` rules (see `themeFromCSS`). */
+  theme?: ConvertTheme;
 }
+
+/** Token names declared in a Tailwind stylesheet, so `bg-brand`, `font-display`, `glass` … convert. */
+export interface ConvertTheme {
+  colors?: Set<string>;
+  spacing?: Set<string>;
+  fontFamily?: Set<string>;
+  radius?: Set<string>;
+  shadow?: Set<string>;
+  fontSize?: Set<string>;
+  screens?: Set<string>;
+  utilities?: Set<string>;
+  functionalUtilities?: Set<string>;
+}
+/** Read `@theme` token names and `@utility` names from a Tailwind stylesheet. */
+export function themeFromCSS(css: string): ConvertTheme;
+/** Convert a Tailwind stylesheet (`@import "tailwindcss"`, `@apply`, `@variant`, `@tailwind`, …). */
+export function convertCSS(css: string, options?: ConvertOptions): { css: string; converted: number; unknown: Map<string, number> };
 export interface ConvertedToken { cat: 'layout' | 'space' | 'visual' | 'interact' | 'listens' | 'meta'; val: string }
 export interface ConvertedClasses { layout: string[]; space: string[]; visual: string[]; interact: string[]; listens: string[]; unknown: string[] }
 export function convertClass(twClass: string, options?: ConvertOptions | boolean): ConvertedToken[] | null;

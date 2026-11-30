@@ -545,6 +545,72 @@
     "supportsArbitrary": false
   },
   {
+    "name": "logical-inset",
+    "property": "layout",
+    "syntax": "layout=\"inset-{s|e|bs|be}:[value]\"",
+    "category": "layout",
+    "values": [
+      "inset-s",
+      "inset-e",
+      "inset-bs",
+      "inset-be"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "display-extended",
+    "property": "layout",
+    "syntax": "layout=\"flow-root | inline-table | table-caption | table-column | table-column-group | table-header-group | table-row-group | table-footer-group\"",
+    "category": "layout",
+    "values": [
+      "inline-table",
+      "table-caption",
+      "table-column",
+      "table-column-group",
+      "table-footer-group",
+      "table-header-group",
+      "table-row-group",
+      "flow-root"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "screen-reader",
+    "property": "layout",
+    "syntax": "layout=\"sr-only | not-sr-only\"",
+    "category": "layout",
+    "values": [
+      "sr-only",
+      "not-sr-only"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "grid-placement",
+    "property": "layout",
+    "syntax": "layout=\"col:[n|auto|full|span-n] row:[n|auto|full|span-n]\"",
+    "category": "layout",
+    "values": [
+      "col",
+      "col",
+      "col",
+      "row"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "fragmentation",
+    "property": "layout",
+    "syntax": "layout=\"break-before:[value] break-after:[value] break-inside:[value] box-decoration:[slice|clone]\"",
+    "category": "layout",
+    "values": [
+      "break-before",
+      "break-inside",
+      "box-decoration"
+    ],
+    "supportsArbitrary": false
+  },
+  {
     "name": "padding",
     "property": "space",
     "syntax": "space=\"p:[value]\" or space=\"p-{side}:[value]\"",
@@ -621,6 +687,47 @@
       "size"
     ],
     "supportsArbitrary": true
+  },
+  {
+    "name": "logical-padding",
+    "property": "space",
+    "syntax": "space=\"p-{s|e|bs|be}:[value]\"",
+    "category": "space",
+    "values": [
+      "p-s",
+      "p-e",
+      "p-bs",
+      "p-be"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "logical-margin",
+    "property": "space",
+    "syntax": "space=\"m-{s|e|bs|be}:[value]\"",
+    "category": "space",
+    "values": [
+      "m-s",
+      "m-e",
+      "m-bs",
+      "m-be"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "logical-size",
+    "property": "space",
+    "syntax": "space=\"{inline|block|min-inline|max-inline|min-block|max-block}:[value]\"",
+    "category": "space",
+    "values": [
+      "inline",
+      "block",
+      "min-inline",
+      "max-inline",
+      "min-block",
+      "max-block"
+    ],
+    "supportsArbitrary": false
   },
   {
     "name": "background-color",
@@ -2219,6 +2326,125 @@
       "vertical-lr",
       "sideways-rl",
       "sideways-lr"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "shadow-layers",
+    "property": "visual",
+    "syntax": "visual=\"shadow-color:[color] inset-shadow:[size] inset-shadow-color:[color] inset-ring:[width] inset-ring-color:[color]\"",
+    "category": "visual",
+    "values": [
+      "shadow-color",
+      "inset-shadow",
+      "inset-ring"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "effect-colors",
+    "property": "visual",
+    "syntax": "visual=\"text-shadow-color:[color] drop-shadow-color:[color]\"",
+    "category": "visual",
+    "values": [
+      "text-shadow-color",
+      "drop-shadow-color"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "filter-reset",
+    "property": "visual",
+    "syntax": "visual=\"filter:none backdrop-filter:none filter:[value] backdrop-filter:[value]\"",
+    "category": "visual",
+    "values": [
+      "filter",
+      "filter"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "logical-borders",
+    "property": "visual",
+    "syntax": "visual=\"border-{s|e|bs|be}:[color] border-{s|e|bs|be}-w:[width]\"",
+    "category": "visual",
+    "values": [
+      "border-s",
+      "border-e",
+      "border-bs",
+      "border-be"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "logical-radius",
+    "property": "visual",
+    "syntax": "visual=\"rounded-{s|e|ss|se|es|ee}:[value]\"",
+    "category": "visual",
+    "values": [
+      "rounded-s",
+      "rounded-e",
+      "rounded-ss",
+      "rounded-se",
+      "rounded-es",
+      "rounded-ee"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "typography-details",
+    "property": "visual",
+    "syntax": "visual=\"font-stretch:[value] font-features:[value] tab-size:[n] list-image:[url] wrap-anywhere diagonal-fractions\"",
+    "category": "visual",
+    "values": [
+      "font-stretch",
+      "font-features",
+      "font-family",
+      "tab-size",
+      "list-image",
+      "wrap-anywhere",
+      "diagonal-fractions"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "transform-extras",
+    "property": "visual",
+    "syntax": "visual=\"translate:[value] skew:[deg] scale-z:[n] zoom:[n] transform-box:[box] transform-gpu | transform-cpu | transform-none | scale-3d\"",
+    "category": "visual",
+    "values": [
+      "translate",
+      "skew",
+      "scale-z",
+      "zoom",
+      "transform-gpu"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "scroll-extras",
+    "property": "visual",
+    "syntax": "visual=\"scrollbar:[auto|thin|none] scrollbar-gutter:[auto|stable|both] scrollbar-thumb:[color] scrollbar-track:[color] snap-axis:[x|y|both|none] snap-mandatory | snap-proximity scroll-{m|p}-{s|e|bs|be}:[value]\"",
+    "category": "visual",
+    "values": [
+      "scrollbar",
+      "scrollbar-thumb",
+      "snap-axis"
+    ],
+    "supportsArbitrary": false
+  },
+  {
+    "name": "gradient-masks",
+    "property": "visual",
+    "syntax": "visual=\"mask-{t|r|b|l|x|y}-{from|to}:[pos] mask-{linear|radial|conic}-{from|to}:[pos] …-color:[color] mask-linear:[deg] mask-radial-at:[position]\"",
+    "category": "visual",
+    "values": [
+      "mask-b-from",
+      "mask-x-to",
+      "mask-radial-from",
+      "mask-linear",
+      "mask-conic-from",
+      "mask-t-from-color"
     ],
     "supportsArbitrary": false
   }

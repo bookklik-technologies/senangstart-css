@@ -47,12 +47,14 @@ const enSidebar = {
         { text: 'CLI Build', link: '/guide/cli' },
         { text: 'Vite, Laravel & PostCSS', link: '/guide/integrations' },
         { text: 'Extending (plugins)', link: '/guide/plugins' },
+        { text: 'CSS-first Config & Directives', link: '/guide/css-first' },
         { text: 'Presets: prose & forms', link: '/guide/presets' },
         { text: 'Configuration', link: '/guide/configuration' },
         { text: 'Content Scanning', link: '/guide/content-scanning' },
         { text: 'TypeScript', link: '/guide/typescript' },
         { text: 'Editor Support', link: '/guide/editor-support' },
-        { text: 'Migration', link: '/guide/migration' }
+        { text: 'Migration', link: '/guide/migration' },
+        { text: 'Tailwind CSS Parity', link: '/guide/tailwind-parity' }
       ]
     }
   ],
@@ -63,6 +65,7 @@ const enSidebar = {
       collapsed: false,
       items: [
         { text: 'Display', link: '/reference/layout/display' },
+        { text: 'Display (extended)', link: '/reference/layout/display-extended' },
         { text: 'Container', link: '/reference/layout/container' },
         {
           text: 'Flex',
@@ -100,6 +103,7 @@ const enSidebar = {
             { text: 'Grid Rows', link: '/reference/layout/grid-rows' },
             { text: 'Column Span', link: '/reference/layout/grid-column-span' },
             { text: 'Row Span', link: '/reference/layout/grid-row-span' },
+            { text: 'Grid Placement', link: '/reference/layout/grid-placement' },
             { text: 'Auto Flow', link: '/reference/layout/grid-auto-flow' },
             { text: 'Auto Sizing', link: '/reference/layout/grid-auto-sizing' }
           ]
@@ -110,6 +114,7 @@ const enSidebar = {
           items: [
             { text: 'Position', link: '/reference/layout/position' },
             { text: 'Inset', link: '/reference/layout/inset' },
+            { text: 'Logical Inset', link: '/reference/layout/logical-inset' },
             { text: 'Z-Index', link: '/reference/layout/z-index' }
           ]
         },
@@ -118,10 +123,12 @@ const enSidebar = {
           collapsed: true,
           items: [
             { text: 'Visibility', link: '/reference/layout/visibility' },
+            { text: 'Screen Reader Only', link: '/reference/layout/screen-reader' },
             { text: 'Overflow', link: '/reference/layout/overflow' },
             { text: 'Overscroll', link: '/reference/layout/overscroll' },
             { text: 'Aspect Ratio', link: '/reference/layout/aspect-ratio' },
             { text: 'Columns', link: '/reference/layout/columns' },
+            { text: 'Breaks & Fragments', link: '/reference/layout/fragmentation' },
             { text: 'Object Fit', link: '/reference/layout/object-fit' },
             { text: 'Object Position', link: '/reference/layout/object-position' },
             { text: 'Float & Clear', link: '/reference/layout/float-clear' },
@@ -147,10 +154,13 @@ const enSidebar = {
       collapsed: false,
       items: [
         { text: 'Padding', link: '/reference/space/padding' },
+        { text: 'Logical Padding', link: '/reference/space/logical-padding' },
         { text: 'Margin', link: '/reference/space/margin' },
+        { text: 'Logical Margin', link: '/reference/space/logical-margin' },
         { text: 'Gap', link: '/reference/space/gap' },
         { text: 'Width', link: '/reference/space/width' },
         { text: 'Height', link: '/reference/space/height' },
+        { text: 'Inline & Block Size', link: '/reference/space/logical-size' },
         {
           text: 'Reference',
           collapsed: true,
@@ -196,7 +206,8 @@ const enSidebar = {
             { text: 'Letter Spacing', link: '/reference/visual/letter-spacing' },
             { text: 'Line Height', link: '/reference/visual/line-height' },
             { text: 'Line Clamp', link: '/reference/visual/line-clamp' },
-            { text: 'Typography Keywords', link: '/reference/visual/typography-keywords' }
+            { text: 'Typography Keywords', link: '/reference/visual/typography-keywords' },
+            { text: 'Typography Details', link: '/reference/visual/typography-details' }
           ]
         },
         {
@@ -231,7 +242,9 @@ const enSidebar = {
             { text: 'Border Color', link: '/reference/visual/border' },
             { text: 'Border Width', link: '/reference/visual/border-width' },
             { text: 'Border Radius', link: '/reference/visual/border-radius' },
+            { text: 'Logical Radius', link: '/reference/visual/logical-radius' },
             { text: 'Border Style', link: '/reference/visual/border-style' },
+            { text: 'Logical Borders', link: '/reference/visual/logical-borders' },
             { text: 'Divide Color', link: '/reference/visual/divide' },
             { text: 'Divide Width', link: '/reference/visual/divide-width' },
             { text: 'Divide Style', link: '/reference/visual/divide-style' },
@@ -243,11 +256,14 @@ const enSidebar = {
           collapsed: true,
           items: [
             { text: 'Box Shadow', link: '/reference/visual/box-shadow' },
+            { text: 'Shadow Layers & Rings', link: '/reference/visual/shadow-layers' },
             { text: 'Outline', link: '/reference/visual/outline' },
             { text: 'Text Shadow', link: '/reference/visual/text-shadow' },
+            { text: 'Shadow Colours', link: '/reference/visual/effect-colors' },
             { text: 'Opacity', link: '/reference/visual/opacity' },
             { text: 'Blend Modes', link: '/reference/visual/blend-modes' },
-            { text: 'Mask', link: '/reference/visual/mask' }
+            { text: 'Mask', link: '/reference/visual/mask' },
+            { text: 'Gradient Masks', link: '/reference/visual/gradient-masks' }
           ]
         },
         {
@@ -262,7 +278,8 @@ const enSidebar = {
             { text: 'Hue Rotate', link: '/reference/visual/filter-hue-rotate' },
             { text: 'Invert', link: '/reference/visual/filter-invert' },
             { text: 'Saturate', link: '/reference/visual/filter-saturate' },
-            { text: 'Sepia', link: '/reference/visual/filter-sepia' }
+            { text: 'Sepia', link: '/reference/visual/filter-sepia' },
+            { text: 'Filter Reset', link: '/reference/visual/filter-reset' }
           ]
         },
         {
@@ -311,7 +328,8 @@ const enSidebar = {
             { text: 'Rotate', link: '/reference/visual/transform-rotate' },
             { text: 'Translate', link: '/reference/visual/transform-translate' },
             { text: 'Skew', link: '/reference/visual/transform-skew' },
-            { text: 'Origin', link: '/reference/visual/transform-origin' }
+            { text: 'Origin', link: '/reference/visual/transform-origin' },
+            { text: 'Transform Extras', link: '/reference/visual/transform-extras' }
           ]
         },
         {
@@ -344,6 +362,7 @@ const enSidebar = {
             { text: 'Scroll Snap Align', link: '/reference/visual/scroll-snap-align' },
             { text: 'Scroll Snap Stop', link: '/reference/visual/scroll-snap-stop' },
             { text: 'Scroll Snap Type', link: '/reference/visual/scroll-snap-type' },
+            { text: 'Scrollbars & Snap', link: '/reference/visual/scroll-extras' },
             { text: 'Touch Action', link: '/reference/visual/touch-action' },
             { text: 'User Select', link: '/reference/visual/user-select' },
             { text: 'Will Change', link: '/reference/visual/will-change' },
@@ -426,7 +445,9 @@ const msSidebar = {
         { text: 'Pratetap Prosa dan Borang (EN)', link: '/guide/presets' },
         { text: 'TypeScript (EN)', link: '/guide/typescript' },
         { text: 'Sokongan Editor (EN)', link: '/guide/editor-support' },
-        { text: 'Migrasi (EN)', link: '/guide/migration' }
+        { text: 'Migrasi (EN)', link: '/guide/migration' },
+        { text: 'Pariti Tailwind CSS (EN)', link: '/guide/tailwind-parity' },
+        { text: 'Konfigurasi CSS & Direktif (EN)', link: '/guide/css-first' }
       ]
     }
   ],
@@ -437,6 +458,7 @@ const msSidebar = {
       collapsed: false,
       items: [
         { text: 'Paparan', link: '/ms/reference/layout/display' },
+        { text: 'Paparan (lanjutan)', link: '/ms/reference/layout/display-extended' },
         { text: 'Bekas', link: '/ms/reference/layout/container' },
         {
           text: 'Flex',
@@ -474,6 +496,7 @@ const msSidebar = {
             { text: 'Grid Rows', link: '/ms/reference/layout/grid-rows' },
             { text: 'Column Span', link: '/ms/reference/layout/grid-column-span' },
             { text: 'Row Span', link: '/ms/reference/layout/grid-row-span' },
+            { text: 'Penempatan Grid', link: '/ms/reference/layout/grid-placement' },
             { text: 'Auto Flow', link: '/ms/reference/layout/grid-auto-flow' },
             { text: 'Auto Sizing', link: '/ms/reference/layout/grid-auto-sizing' }
           ]
@@ -484,6 +507,7 @@ const msSidebar = {
           items: [
             { text: 'Kedudukan', link: '/ms/reference/layout/position' },
             { text: 'Inset', link: '/ms/reference/layout/inset' },
+            { text: 'Inset Logik', link: '/ms/reference/layout/logical-inset' },
             { text: 'Z-Index', link: '/ms/reference/layout/z-index' }
           ]
         },
@@ -492,10 +516,12 @@ const msSidebar = {
           collapsed: true,
           items: [
             { text: 'Keterlihatan', link: '/ms/reference/layout/visibility' },
+            { text: 'Pembaca Skrin Sahaja', link: '/ms/reference/layout/screen-reader' },
             { text: 'Overflow', link: '/ms/reference/layout/overflow' },
             { text: 'Overscroll', link: '/ms/reference/layout/overscroll' },
             { text: 'Nisbah Aspek', link: '/ms/reference/layout/aspect-ratio' },
             { text: 'Columns', link: '/ms/reference/layout/columns' },
+            { text: 'Pemisah & Serpihan', link: '/ms/reference/layout/fragmentation' },
             { text: 'Object Fit', link: '/ms/reference/layout/object-fit' },
             { text: 'Object Position', link: '/ms/reference/layout/object-position' },
             { text: 'Float & Clear', link: '/ms/reference/layout/float-clear' },
@@ -521,10 +547,13 @@ const msSidebar = {
       collapsed: false,
       items: [
         { text: 'Padding', link: '/ms/reference/space/padding' },
+        { text: 'Padding Logik', link: '/ms/reference/space/logical-padding' },
         { text: 'Margin', link: '/ms/reference/space/margin' },
+        { text: 'Margin Logik', link: '/ms/reference/space/logical-margin' },
         { text: 'Gap', link: '/ms/reference/space/gap' },
         { text: 'Lebar', link: '/ms/reference/space/width' },
         { text: 'Tinggi', link: '/ms/reference/space/height' },
+        { text: 'Saiz Sebaris & Blok', link: '/ms/reference/space/logical-size' },
         {
           text: 'Rujukan',
           collapsed: true,
@@ -577,7 +606,8 @@ const msSidebar = {
             { text: 'Jarak Huruf', link: '/ms/reference/visual/letter-spacing' },
             { text: 'Ketinggian Baris', link: '/ms/reference/visual/line-height' },
             { text: 'Line Clamp', link: '/ms/reference/visual/line-clamp' },
-            { text: 'Kata Kunci Tipografi', link: '/ms/reference/visual/typography-keywords' }
+            { text: 'Kata Kunci Tipografi', link: '/ms/reference/visual/typography-keywords' },
+            { text: 'Butiran Tipografi', link: '/ms/reference/visual/typography-details' }
           ]
         },
         {
@@ -611,7 +641,9 @@ const msSidebar = {
             { text: 'Warna Sempadan', link: '/ms/reference/visual/border' },
             { text: 'Lebar Sempadan', link: '/ms/reference/visual/border-width' },
             { text: 'Radius Sempadan', link: '/ms/reference/visual/border-radius' },
+            { text: 'Jejari Logik', link: '/ms/reference/visual/logical-radius' },
             { text: 'Gaya Sempadan', link: '/ms/reference/visual/border-style' },
+            { text: 'Sempadan Logik', link: '/ms/reference/visual/logical-borders' },
             { text: 'Warna Pemisah', link: '/ms/reference/visual/divide-color' },
             { text: 'Lebar Pemisah', link: '/ms/reference/visual/divide-width' },
             { text: 'Gaya Pemisah', link: '/ms/reference/visual/divide-style' },
@@ -623,11 +655,14 @@ const msSidebar = {
           collapsed: true,
           items: [
             { text: 'Bayang Kotak', link: '/ms/reference/visual/box-shadow' },
+            { text: 'Lapisan Bayang & Cincin', link: '/ms/reference/visual/shadow-layers' },
             { text: 'Garis Luar', link: '/ms/reference/visual/outline' },
             { text: 'Bayang Teks', link: '/ms/reference/visual/text-shadow' },
+            { text: 'Warna Bayang', link: '/ms/reference/visual/effect-colors' },
             { text: 'Kelegapan', link: '/ms/reference/visual/opacity' },
             { text: 'Mod Campuran', link: '/ms/reference/visual/blend-modes' },
-            { text: 'Topeng', link: '/ms/reference/visual/mask' }
+            { text: 'Topeng', link: '/ms/reference/visual/mask' },
+            { text: 'Topeng Kecerunan', link: '/ms/reference/visual/gradient-masks' }
           ]
         },
         {
@@ -642,7 +677,8 @@ const msSidebar = {
             { text: 'Putar Hue', link: '/ms/reference/visual/filter-hue-rotate' },
             { text: 'Songsang', link: '/ms/reference/visual/filter-invert' },
             { text: 'Ketepuan', link: '/ms/reference/visual/filter-saturate' },
-            { text: 'Sepia', link: '/ms/reference/visual/filter-sepia' }
+            { text: 'Sepia', link: '/ms/reference/visual/filter-sepia' },
+            { text: 'Set Semula Penapis', link: '/ms/reference/visual/filter-reset' }
           ]
         },
         {
@@ -691,7 +727,8 @@ const msSidebar = {
             { text: 'Putar', link: '/ms/reference/visual/transform-rotate' },
             { text: 'Terjemah', link: '/ms/reference/visual/transform-translate' },
             { text: 'Senget', link: '/ms/reference/visual/transform-skew' },
-            { text: 'Asal', link: '/ms/reference/visual/transform-origin' }
+            { text: 'Asal', link: '/ms/reference/visual/transform-origin' },
+            { text: 'Transform Tambahan', link: '/ms/reference/visual/transform-extras' }
           ]
         },
         {
@@ -724,6 +761,7 @@ const msSidebar = {
             { text: 'Penjajaran Snap', link: '/ms/reference/visual/scroll-snap-align' },
             { text: 'Hentian Snap', link: '/ms/reference/visual/scroll-snap-stop' },
             { text: 'Jenis Snap', link: '/ms/reference/visual/scroll-snap-type' },
+            { text: 'Bar Skrol & Snap', link: '/ms/reference/visual/scroll-extras' },
             { text: 'Tindakan Sentuh', link: '/ms/reference/visual/touch-action' },
             { text: 'Pilihan Pengguna', link: '/ms/reference/visual/user-select' },
             { text: 'Will Change', link: '/ms/reference/visual/will-change' },

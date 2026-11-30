@@ -17,6 +17,7 @@ import borderDefinitions from './visual-borders.js';
 import divideDefinitions from './visual-divide.js';
 import svgDefinitions from './visual-svg.js';
 import performanceDefinitions from './visual-performance.js';
+import { modernLayoutDefinitions, modernSpaceDefinitions, modernVisualDefinitions } from './modern.js';
 
 // Split layout definitions are re-exported below
 
@@ -33,8 +34,13 @@ const allVisualDefinitions = {
   ...borderDefinitions,
   ...divideDefinitions,
   ...svgDefinitions,
-  ...performanceDefinitions
+  ...performanceDefinitions,
+  ...modernVisualDefinitions
 };
+
+// Layout / space definitions including the modern (Tailwind v4 parity) set
+const allLayoutDefinitions = { ...layoutDefinitions, ...modernLayoutDefinitions };
+const allSpaceDefinitions = { ...spaceDefinitions, ...modernSpaceDefinitions };
 
 // Re-export all definitions
 export { layoutDefinitions } from './layout.js';
@@ -51,6 +57,7 @@ export { borderDefinitions } from './visual-borders.js';
 export { divideDefinitions } from './visual-divide.js';
 export { svgDefinitions } from './visual-svg.js';
 export { performanceDefinitions } from './visual-performance.js';
+export { modernLayoutDefinitions, modernSpaceDefinitions, modernVisualDefinitions } from './modern.js';
 
 // Re-export split layout definitions
 export { flexDefinitions } from './layout-flex.js';
@@ -70,8 +77,8 @@ export { buildTypographyKeywordsMap } from './visual.js';
  */
 export function getAllDefinitions() {
   return [
-    ...Object.values(layoutDefinitions),
-    ...Object.values(spaceDefinitions),
+    ...Object.values(allLayoutDefinitions),
+    ...Object.values(allSpaceDefinitions),
     ...Object.values(allVisualDefinitions)
   ];
 }
@@ -81,8 +88,8 @@ export function getAllDefinitions() {
  */
 export function getDefinitionsByCategory() {
   return {
-    layout: Object.values(layoutDefinitions),
-    space: Object.values(spaceDefinitions),
+    layout: Object.values(allLayoutDefinitions),
+    space: Object.values(allSpaceDefinitions),
     visual: Object.values(allVisualDefinitions)
   };
 }
@@ -93,8 +100,8 @@ let _mergedDefsCache = null;
 function getMergedDefs() {
   if (!_mergedDefsCache) {
     _mergedDefsCache = {
-      ...layoutDefinitions,
-      ...spaceDefinitions,
+      ...allLayoutDefinitions,
+      ...allSpaceDefinitions,
       ...allVisualDefinitions
     };
   }
@@ -167,8 +174,8 @@ export function buildAllMaps() {
 }
 
 export default {
-  layout: layoutDefinitions,
-  space: spaceDefinitions,
+  layout: allLayoutDefinitions,
+  space: allSpaceDefinitions,
   visual: allVisualDefinitions,
   getAllDefinitions,
   getDefinitionsByCategory,

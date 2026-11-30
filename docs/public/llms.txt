@@ -611,6 +611,72 @@ Syntax: `layout="caption:[value]"`
 - `top`: Caption on top (`caption-side: top;`)
 - `bottom`: Caption on bottom (`caption-side: bottom;`)
 
+### logical-inset (layout)
+
+Position offsets on logical sides (inset-inline-start/end, inset-block-start/end)
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/layout/logical-inset)
+
+Syntax: `layout="inset-{s|e|bs|be}:[value]"`
+
+- `inset-s`: Inline start (left in LTR) (`inset-inline-start: var(--s-{value});`)
+- `inset-e`: Inline end (right in LTR) (`inset-inline-end: var(--s-{value});`)
+- `inset-bs`: Block start (top) (`inset-block-start: var(--s-{value});`)
+- `inset-be`: Block end (bottom) (`inset-block-end: var(--s-{value});`)
+
+### display-extended (layout)
+
+Additional display types: flow-root (new block formatting context) and the remaining table parts
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/layout/display-extended)
+
+Syntax: `layout="flow-root | inline-table | table-caption | table-column | table-column-group | table-header-group | table-row-group | table-footer-group"`
+
+- `inline-table`: inline-table (`display: inline-table;`)
+- `table-caption`: table-caption (`display: table-caption;`)
+- `table-column`: table-column (`display: table-column;`)
+- `table-column-group`: table-column-group (`display: table-column-group;`)
+- `table-footer-group`: table-footer-group (`display: table-footer-group;`)
+- `table-header-group`: table-header-group (`display: table-header-group;`)
+- `table-row-group`: table-row-group (`display: table-row-group;`)
+- `flow-root`: flow-root (`display: flow-root;`)
+
+### screen-reader (layout)
+
+Hide an element visually while keeping it available to screen readers
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/layout/screen-reader)
+
+Syntax: `layout="sr-only | not-sr-only"`
+
+- `sr-only`: Visually hidden, still announced (`position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;`)
+- `not-sr-only`: Undo sr-only (e.g. on focus) (`position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal;`)
+
+### grid-placement (layout)
+
+Shorthand grid-column / grid-row placement (line number, auto, full width or span)
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/layout/grid-placement)
+
+Syntax: `layout="col:[n|auto|full|span-n] row:[n|auto|full|span-n]"`
+
+- `col`: `col:3` — Start at line 3 (col:3) (`grid-column: 3;`)
+- `col`: `col:span-2` — Span two tracks (col:span-2) (`grid-column: span 2 / span 2;`)
+- `col`: `col:full` — Every track (col:full) (`grid-column: 1 / -1;`)
+- `row`: `row:auto` — Automatic placement (`grid-row: auto;`)
+
+### fragmentation (layout)
+
+Control page/column breaks and how box decorations render across fragments
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/layout/fragmentation)
+
+Syntax: `layout="break-before:[value] break-after:[value] break-inside:[value] box-decoration:[slice|clone]"`
+
+- `break-before`: `break-before:page` — break-before:page / break-after:page (`break-before: page;`)
+- `break-inside`: `break-inside:avoid` — break-inside:avoid keeps a block together (`break-inside: avoid;`)
+- `box-decoration`: `box-decoration:clone` — box-decoration:clone repeats padding/border per line (`box-decoration-break: clone;`)
+
 ### padding (space)
 
 Add padding to elements
@@ -701,6 +767,47 @@ Scale: none, thin, regular, thick, tiny, tiny-2x, small, small-2x, small-3x, sma
 
 - `size`: Size (width + height) (`width: var(--s-{value}); height: var(--s-{value});`)
 
+### logical-padding (space)
+
+Padding on logical sides (inline start/end, block start/end) that follows writing direction
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/space/logical-padding)
+
+Syntax: `space="p-{s|e|bs|be}:[value]"`
+
+- `p-s`: Inline start (left in LTR) (`padding-inline-start: var(--s-{value});`)
+- `p-e`: Inline end (right in LTR) (`padding-inline-end: var(--s-{value});`)
+- `p-bs`: Block start (top) (`padding-block-start: var(--s-{value});`)
+- `p-be`: Block end (bottom) (`padding-block-end: var(--s-{value});`)
+
+### logical-margin (space)
+
+Margin on logical sides that follows writing direction (supports negative values and auto)
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/space/logical-margin)
+
+Syntax: `space="m-{s|e|bs|be}:[value]"`
+
+- `m-s`: Inline start (`margin-inline-start: var(--s-{value});`)
+- `m-e`: Inline end (`margin-inline-end: var(--s-{value});`)
+- `m-bs`: Block start (`margin-block-start: var(--s-{value});`)
+- `m-be`: Block end (`margin-block-end: var(--s-{value});`)
+
+### logical-size (space)
+
+Inline size (width in horizontal writing) and block size (height), with min/max variants
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/space/logical-size)
+
+Syntax: `space="{inline|block|min-inline|max-inline|min-block|max-block}:[value]"`
+
+- `inline`: Inline size (`inline-size: var(--s-{value});`)
+- `block`: Block size (`block-size: var(--s-{value});`)
+- `min-inline`: Minimum inline size (`min-inline-size: var(--s-{value});`)
+- `max-inline`: Maximum inline size (`max-inline-size: var(--s-{value});`)
+- `min-block`: Minimum block size (`min-block-size: var(--s-{value});`)
+- `max-block`: Maximum block size (`max-block-size: var(--s-{value});`)
+
 ### background-color (visual)
 
 Set background color
@@ -759,9 +866,9 @@ Set font family
 
 Syntax: `visual="font:[family]"`
 
-- `sans`: Sans-serif (`font-family: ui-sans-serif, system-ui, sans-serif;`)
-- `serif`: Serif (`font-family: ui-serif, Georgia, serif;`)
-- `mono`: Monospace (`font-family: ui-monospace, monospace;`)
+- `sans`: Sans-serif (`font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";`)
+- `serif`: Serif (`font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;`)
+- `mono`: Monospace (`font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;`)
 
 ### typography-keywords (visual)
 
@@ -2302,3 +2409,122 @@ Syntax: `visual="writing-mode:[value]"`
 - `vertical-lr`: Top to bottom LTR (`writing-mode: vertical-lr;`)
 - `sideways-rl`: Sideways RTL (`writing-mode: sideways-rl;`)
 - `sideways-lr`: Sideways LTR (`writing-mode: sideways-lr;`)
+
+### shadow-layers (visual)
+
+Recolour shadows and add inset shadows / inset rings. All box-shadow utilities (shadow, inset-shadow, ring, ring-offset, inset-ring) stack instead of overriding each other
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/shadow-layers)
+
+Syntax: `visual="shadow-color:[color] inset-shadow:[size] inset-shadow-color:[color] inset-ring:[width] inset-ring-color:[color]"`
+
+- `shadow-color`: `shadow-color:primary/50` — Tint the element's shadow (`--ss-shadow-color: color-mix(in srgb, var(--c-primary) 50%, transparent);`)
+- `inset-shadow`: `inset-shadow:tw-sm` — Inset shadow (tw-2xs, tw-xs, tw-sm, small, medium, big) (`--ss-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);`)
+- `inset-ring`: `inset-ring:thin` — Inset ring (any number = px) (`--ss-inset-ring-shadow: inset 0 0 0 1px var(--ss-inset-ring-color, currentcolor);`)
+
+### effect-colors (visual)
+
+Recolour text shadows and drop shadows (sizes keep their offsets and blur)
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/effect-colors)
+
+Syntax: `visual="text-shadow-color:[color] drop-shadow-color:[color]"`
+
+- `text-shadow-color`: `text-shadow-color:primary` — text-shadow-color:primary (`--ss-text-shadow-color: var(--c-primary);`)
+- `drop-shadow-color`: `drop-shadow-color:black/25` — drop-shadow-color:black/25 (`--ss-drop-shadow-color: color-mix(in srgb, black 25%, transparent);`)
+
+### filter-reset (visual)
+
+Remove every filter / backdrop filter at once, or set a raw filter list
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/filter-reset)
+
+Syntax: `visual="filter:none backdrop-filter:none filter:[value] backdrop-filter:[value]"`
+
+- `filter`: `filter:none` — Remove all filters (`filter: none;`)
+- `filter`: `filter:[url(#goo)]` — Arbitrary filter list (`filter: url(#goo);`)
+
+### logical-borders (visual)
+
+Border colour and width on logical sides (follow writing direction)
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/logical-borders)
+
+Syntax: `visual="border-{s|e|bs|be}:[color] border-{s|e|bs|be}-w:[width]"`
+
+- `border-s`: inline-start side (`border-inline-start-color: …; border-inline-start-width: …;`)
+- `border-e`: inline-end side (`border-inline-end-color: …; border-inline-end-width: …;`)
+- `border-bs`: block-start side (`border-block-start-color: …; border-block-start-width: …;`)
+- `border-be`: block-end side (`border-block-end-color: …; border-block-end-width: …;`)
+
+### logical-radius (visual)
+
+Border radius on logical corners (start/end), mirroring in right-to-left layouts
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/logical-radius)
+
+Syntax: `visual="rounded-{s|e|ss|se|es|ee}:[value]"`
+
+- `rounded-s`: rounded-s corners (`border-start-start-radius: var(--r-{value}); border-end-start-radius: var(--r-{value});`)
+- `rounded-e`: rounded-e corners (`border-start-end-radius: var(--r-{value}); border-end-end-radius: var(--r-{value});`)
+- `rounded-ss`: rounded-ss corners (`border-start-start-radius: var(--r-{value});`)
+- `rounded-se`: rounded-se corners (`border-start-end-radius: var(--r-{value});`)
+- `rounded-es`: rounded-es corners (`border-end-start-radius: var(--r-{value});`)
+- `rounded-ee`: rounded-ee corners (`border-end-end-radius: var(--r-{value});`)
+
+### typography-details (visual)
+
+Font stretch, OpenType features, tab size, list marker images, overflow wrapping and fraction glyphs
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/typography-details)
+
+Syntax: `visual="font-stretch:[value] font-features:[value] tab-size:[n] list-image:[url] wrap-anywhere diagonal-fractions"`
+
+- `font-stretch`: `font-stretch:condensed` — Keyword or percentage (font-stretch:75) (`font-stretch: condensed;`)
+- `font-features`: `font-features:["smcp"]` — OpenType feature settings (`font-feature-settings: "smcp";`)
+- `font-family`: `font-family:[Inter,sans-serif]` — Any font stack (also font:[Inter] and font-family:sans|serif|mono) (`font-family: Inter,sans-serif;`)
+- `tab-size`: `tab-size:4` — Width of tab characters (`tab-size: 4;`)
+- `list-image`: `list-image:[url(/check.svg)]` — Image list markers (`list-style-image: url(/check.svg);`)
+- `wrap-anywhere`: `wrap-anywhere` — Break long words anywhere (also wrap-break-word, wrap-normal) (`overflow-wrap: anywhere;`)
+- `diagonal-fractions`: `diagonal-fractions` — 1/2 → ½ (also stacked-fractions) (`font-variant-numeric: diagonal-fractions;`)
+
+### transform-extras (visual)
+
+Translate/skew both axes at once, 3D scale, zoom, transform-box and transform resets; all compose with the other transform utilities
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/transform-extras)
+
+Syntax: `visual="translate:[value] skew:[deg] scale-z:[n] zoom:[n] transform-box:[box] transform-gpu | transform-cpu | transform-none | scale-3d"`
+
+- `translate`: `translate:tw-4` — Move on both axes (negatives, fractions, none) (`--ss-translate-x: var(--tw-4); --ss-translate-y: var(--tw-4);`)
+- `skew`: `skew:6` — Skew both axes (`--ss-skew-x: skewX(6deg); --ss-skew-y: skewY(6deg);`)
+- `scale-z`: `scale-z:150` — Scale along Z (with scale-3d) (`--ss-scale-z: 1.5;`)
+- `zoom`: `zoom:125` — CSS zoom (`zoom: 125%;`)
+- `transform-gpu`: `transform-gpu` — Force GPU compositing (`transform: translateZ(0) …;`)
+
+### scroll-extras (visual)
+
+Scrollbar width, gutter and colours; composable scroll-snap axis and strictness; logical scroll margin/padding
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/scroll-extras)
+
+Syntax: `visual="scrollbar:[auto|thin|none] scrollbar-gutter:[auto|stable|both] scrollbar-thumb:[color] scrollbar-track:[color] snap-axis:[x|y|both|none] snap-mandatory | snap-proximity scroll-{m|p}-{s|e|bs|be}:[value]"`
+
+- `scrollbar`: `scrollbar:thin` — Thin scrollbar (`scrollbar-width: thin;`)
+- `scrollbar-thumb`: `scrollbar-thumb:neutral-400` — Thumb colour (scrollbar-track for the track) (`--ss-scrollbar-thumb: var(--c-neutral-400); scrollbar-color: …;`)
+- `snap-axis`: `snap-axis:x` — Snap on x; add snap-mandatory to force (`scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);`)
+
+### gradient-masks (visual)
+
+Composable gradient masks: fade any edge, or mask with linear, radial and conic gradients. Layers intersect, so they combine
+
+[Reference](https://bookklik-technologies.github.io/senangstart-css/reference/visual/gradient-masks)
+
+Syntax: `visual="mask-{t|r|b|l|x|y}-{from|to}:[pos] mask-{linear|radial|conic}-{from|to}:[pos] …-color:[color] mask-linear:[deg] mask-radial-at:[position]"`
+
+- `mask-b-from`: `mask-b-from:50` — Fade out the bottom edge from 50% (numbers are %, tw-N is spacing) (`--ss-mask-bottom-from-position: 50%;`)
+- `mask-x-to`: `mask-x-to:tw-8` — Fade both horizontal edges (`--ss-mask-left-to-position: calc(0.25rem * 8); --ss-mask-right-to-position: …;`)
+- `mask-radial-from`: `mask-radial-from:40` — Radial vignette (shape: mask-radial-shape, size: mask-radial-size, position: mask-radial-at) (`--ss-mask-radial-from-position: 40%;`)
+- `mask-linear`: `mask-linear:45` — Angle of the linear mask (use with mask-linear-from/to) (`--ss-mask-linear-position: 45deg;`)
+- `mask-conic-from`: `mask-conic-from:75` — Conic mask (pie / progress) (`--ss-mask-conic-from-position: 75%;`)
+- `mask-t-from-color`: `mask-t-from-color:black/50` — Colours set the mask alpha (black = visible) (`--ss-mask-top-from-color: …;`)

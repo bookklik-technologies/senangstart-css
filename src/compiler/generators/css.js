@@ -161,6 +161,15 @@ function isValidCSSRule(declaration) {
 const ruleCache = new WeakMap();
 
 /**
+ * Capability markers (hoverable, focusable, …) present in the current token
+ * set, or null = unknown (emit every capability fallback). generateCSS sets it
+ * for the duration of one synchronous generation so hover:/focus: rules only
+ * carry the `[layout~="hoverable"] …` fallback when some element uses it.
+ * @type {Set<string>|null}
+ */
+let activeCapabilities = null;
+
+/**
  * Memoised wrapper: rules are pure functions of (token, config, interactIds),
  * so repeated compiles (JIT mutations, CLI watch) only pay for assembly.
  */
@@ -171,7 +180,8 @@ export function generateRule(token, config, skipDarkWrapper = false, interactIds
   let perConfig = ruleCache.get(config);
   if (!perConfig) { perConfig = new Map(); ruleCache.set(config, perConfig); }
   const peers = interactIds && interactIds.size ? [...interactIds].sort().join(',') : '';
-  const key = `${token.attrType}\u0000${token.raw}\u0000${skipDarkWrapper ? 1 : 0}\u0000${peers}`;
+  const caps = activeCapabilities ? [...activeCapabilities].sort().join(',') : '*';
+  const key = `${token.attrType}\u0000${token.raw}\u0000${skipDarkWrapper ? 1 : 0}\u0000${peers}\u0000${caps}`;
   const hit = perConfig.get(key);
   if (hit !== undefined) return hit;
   const rule = generateRuleUncached(token, config, skipDarkWrapper, interactIds);
@@ -218,7 +228,7 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
     }
 
     // Check if this is a divide utility (needs special selector)
-    // divide-* and space-x/space-y style the children after the first
+    // divide-* and space-x/space-y style every child but the last (Tailwind v4 model)
     const isDivide = raw && (/(^|:)divide/.test(raw) || /(^|:)space-[xy]:/.test(raw));
 
     // Build selector
@@ -226,7 +236,7 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
 
     if (isDivide) {
       // Divide utilities use special child selector pattern
-      selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))`;
+      selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))`;
     } else {
       selector = `[${attrName(attrType, config)}~="${escapeCSSString(raw)}"]`;
     }
@@ -237,6 +247,10 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
     const parsed = tokenVariants(token).map((v) => parseVariant(v, config)).filter(Boolean);
     const stateVs = parsed.filter((p) => p.type === 'state');
     const mediaVs = parsed.filter((p) => p.type === 'media');
+    const relationVs = parsed.filter((p) => p.type === 'relation');
+    const childV = parsed.find((p) => p.type === 'child');
+    // *: / **: style the children / descendants (specificity of the attribute selector)
+    if (childV && !isDivide) selector = `:is(${selector}${childV.combinator})`;
     if (stateVs.length === 0 && state && state !== 'dark' && !Array.isArray(token.variants)) {
       // hand-built legacy token without a variants array
       const p = parseVariant(state, config);
@@ -252,7 +266,7 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
       }
 
       if (isDivide) {
-        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))${suffix}`;
+        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))${suffix}`;
       } else {
         const selectors = [`${selector}${suffix}`];
 
@@ -266,7 +280,10 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
           selected: ['selectable', '[aria-selected="true"]'],
           checked: ['checkable', ':checked']
         };
-        const only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+        let only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+        // skip the parent-capability fallback when no element uses that capability
+        // (peer selectors still need it when an interact/listens pair exists)
+        if (only && activeCapabilities && !activeCapabilities.has(only[0]) && !(interactIds && interactIds.size)) only = null;
         const L = attrName('layout', config);
         if (only) {
           const [parentAttr, trigger] = only;
@@ -284,15 +301,35 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
       }
     }
 
+    // group-* / peer-* / in-*: the state lives on an ancestor or preceding sibling.
+    // :where() keeps the trigger at zero specificity.
+    if (relationVs.length) {
+      const L = attrName('layout', config);
+      for (const r of relationVs.slice().reverse()) {
+        const marker = r.label ? `${r.relation}/${r.label}` : r.relation;
+        selector = selector.split(',\n').map((sel) => {
+          if (r.relation === 'in') {
+            return r.selector.includes('&') ? `:where(${r.selector.replace(/&/g, '*')}) ${sel}` : `:where(*${r.selector}) ${sel}`;
+          }
+          const m = `[${L}~="${escapeCSSString(marker)}"]`;
+          const trigger = r.selector.includes('&') ? r.selector.replace(/&/g, m) : `${m}${r.selector}`;
+          return r.relation === 'group' ? `:where(${trigger}) ${sel}` : `:where(${trigger}) ~ ${sel}`;
+        }).join(',\n');
+      }
+    }
+
     if (token.important) {
       cssDeclaration = cssDeclaration
         .split(';').map((d) => d.trim()).filter(Boolean)
         .map((d) => `${d} !important`).join('; ') + ';';
     }
 
-    // At-rule wrappers: container queries (innermost) and media features
+    // At-rule wrappers: @starting-style (innermost), container queries, media features, @supports
     const containerVs = parsed.filter((p) => p.type === 'container');
+    const supportsVs = parsed.filter((p) => p.type === 'supports');
+    const starting = parsed.some((p) => p.type === 'starting');
     let rule = `${selector} { ${cssDeclaration} }`;
+    if (starting) rule = `@starting-style { ${rule} }`;
     for (const p of containerVs) {
       rule = `@container ${p.container ? `${p.container} ` : ''}${p.query} { ${rule} }`;
     }
@@ -300,7 +337,8 @@ function generateRuleUncached(token, config, _skipDarkWrapper = false, interactI
       const query = mediaVs.map((p) => p.query).join(' and ');
       rule = `@media ${query} { ${rule} }`;
     }
-    if (containerVs.length || mediaVs.length) return `${rule}\n`;
+    for (const p of supportsVs) rule = `@supports ${p.query} { ${rule} }`;
+    if (containerVs.length || mediaVs.length || supportsVs.length || starting) return `${rule}\n`;
 
     return `${selector} { ${cssDeclaration} }\n`;
   } catch {
@@ -542,7 +580,7 @@ function safeRule(token, config, skipDark, interactIds, errors, errorType, defin
   }
   if (!rule) {
     // Marker keywords (hoverable, focusable…) intentionally produce no CSS
-    if (token.attrType === 'layout' && MARKER_KEYWORDS.has(token.raw)) return '';
+    if (token.attrType === 'layout' && (MARKER_KEYWORDS.has(token.raw) || /^(group|peer)(\/[A-Za-z][\w-]*)?$/.test(token.raw))) return '';
     // Preset keywords (prose, prose-lg, …): styled by the components layer when enabled
     const preset = token.attrType === 'visual' ? PRESET_KEYWORDS[token.raw] : undefined;
     if (preset) {
@@ -562,7 +600,7 @@ function safeRule(token, config, skipDark, interactIds, errors, errorType, defin
   return rule;
 }
 
-const MARKER_KEYWORDS = new Set(['hoverable', 'focusable', 'pressable', 'expandable', 'selectable', 'disabled']);
+const MARKER_KEYWORDS = new Set(['hoverable', 'focusable', 'pressable', 'expandable', 'selectable', 'disabled', 'checkable']);
 
 /**
  * Convert a screen value to pixels for ordering ('print' and unknowns sort last).
@@ -588,6 +626,8 @@ function breakpointQuery(bp, screens, config) {
     const px = screenToPx(screens && screens[name]);
     return Number.isFinite(px) ? `(max-width: ${+(px - 0.02).toFixed(2)}px)` : `not all and (min-width: ${screens[name]})`;
   };
+  if (p && p.type === 'max' && p.value) return `@media (width < ${p.value})`;
+  if (p && p.type === 'breakpoint' && p.value) return `@media (min-width: ${p.value})`;
   if (p && p.type === 'max') return `@media ${below(p.to)}`;
   if (p && p.type === 'range') return `@media (min-width: ${screens[p.from]}) and ${below(p.to)}`;
   const value = screens && screens[bp] ? screens[bp] : bp;
@@ -602,6 +642,7 @@ function breakpointQuery(bp, screens, config) {
 function breakpointOrder(bp, screens, config) {
   const p = parseVariant(bp, config);
   const px = (n) => screenToPx(screens && screens[n]);
+  if (p && p.value) return p.type === 'max' ? [1, -screenToPx(p.value)] : [0, screenToPx(p.value)];
   if (p && p.type === 'max') return [1, -px(p.to)];
   if (p && p.type === 'range') return [2, px(p.from), px(p.to)];
   const v = px(bp);
@@ -687,6 +728,14 @@ function inLayer(name, css, config) {
 export const LAYER_ORDER = '@layer senangstart.theme, senangstart.base, senangstart.components, senangstart.utilities;\n';
 
 export function generateCSSWithErrors(tokens, config) {
+  try {
+    return generateCSSWithErrorsInner(tokens, config);
+  } finally {
+    activeCapabilities = null; // back to "emit every fallback" for direct generateRule() callers
+  }
+}
+
+function generateCSSWithErrorsInner(tokens, config) {
   const errors = [];
   try {
     if (!config || typeof config !== 'object') {
@@ -772,6 +821,11 @@ export function generateCSSWithErrors(tokens, config) {
     // (previously every hover utility got one selector per interact id — M4).
     const interactIds = new Set();
     const listenIds = new Set();
+    const CAPABILITIES = ['hoverable', 'focusable', 'pressable', 'expandable', 'selectable', 'checkable'];
+    activeCapabilities = new Set();
+    for (const token of tokens) {
+      if (token && token.attrType === 'layout' && CAPABILITIES.includes(token.raw)) activeCapabilities.add(token.raw);
+    }
     for (const token of tokens) {
       if (token && token.attrType === 'listens' && token.raw) listenIds.add(token.raw);
     }

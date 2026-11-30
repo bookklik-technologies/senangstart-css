@@ -172,6 +172,32 @@ jobs:
         run: npx playwright test --config playwright.jit.config.js --project=${{ matrix.browser }}
       - name: Tailwind → SenangStart conformance (computed styles)
         run: npx playwright test --config playwright.conformance.config.js --project=${{ matrix.browser }}
+      - name: Tailwind v4 parity — every class converts and compiles
+        if: matrix.browser == 'chromium'
+        run: npm run parity
+      - name: Tailwind v4 parity — every class computes identical styles
+        run: npm run parity:matrix -- --browser ${{ matrix.browser }}
+
+  editor:
+    name: VS Code extension (minimum supported host)
+    runs-on: ubuntu-24.04
+    env:
+      VSCODE_VERSION: '1.90.2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:editor
+      - run: xvfb-run -a npm run test:editor
+      - run: npm run package:editor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode-extension
+          path: .release/*.vsix
+          retention-days: 7
 
   visual:
     name: Visual Regression

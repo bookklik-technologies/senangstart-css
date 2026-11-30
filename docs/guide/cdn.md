@@ -106,7 +106,7 @@ For production applications, consider the [CLI build](/guide/cli) for:
 - **Shadow DOM.** Open and declarative shadow roots are scanned and share the
   same stylesheet; roots attached later (custom elements upgrading, including
   closed roots) are picked up automatically.
-- **40 KB gzip budget.** CI checks the minified JIT bundle size. The bundle contains only the engine-relevant parts of
+- **55 KB gzip budget.** CI checks the minified JIT bundle size. The bundle contains only the engine-relevant parts of
   the utility definitions.
 
 ### Runtime API

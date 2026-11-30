@@ -80,7 +80,7 @@ describe('CSS Generator - Visual Core', () => {
   describe('Shadow', () => {
     it('generates box-shadow', () => {
       const css = generateCSS([{ property: 'shadow', value: 'medium', attrType: 'visual', raw: 'shadow:medium' }], createTestConfig());
-      assert.ok(css.includes('box-shadow: var(--shadow-medium)'));
+      assert.ok(css.includes('--ss-shadow: 0 4px 6px var(--ss-shadow-color, rgba(0,0,0,0.1))') && css.includes('box-shadow: var(--ss-inset-shadow'));
     });
   });
 

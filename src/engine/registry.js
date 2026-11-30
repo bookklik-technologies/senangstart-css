@@ -37,6 +37,7 @@
 import definitionsIndex from '../definitions/index.js';
 import { extensionsFor } from './plugins.js';
 import { STATE_VARIANTS } from './variants.js';
+import { applyTailwindCompat, COMPAT_PROPERTIES, GENERATED_UTILITIES } from './tailwind-compat.js';
 
 const SCALE_VAR_PREFIX = {
   spacing: '--s-',
@@ -240,7 +241,11 @@ export class Registry {
 
   /** Keyword entry for `attr="key"` or null. */
   keyword(attr, key) {
-    return this.keywords.get(attr)?.get(key) || null;
+    const hit = this.keywords.get(attr)?.get(key);
+    if (hit) return hit;
+    // named group/peer markers (`group/card`, `peer/email`) produce no CSS
+    if (attr === 'layout' && /^(group|peer)\/[A-Za-z][\w-]*$/.test(key)) return this.keywords.get('layout')?.get(key.split('/')[0]) || null;
+    return null;
   }
 
   /** Utility entry for `attr="key:value"` or null. */
@@ -340,6 +345,12 @@ function applyEngineMeta(entry, meta, key) {
   if (meta.quote !== undefined) entry.quote = meta.quote;
   if (meta.scaleValues) entry.scaleValues = [...new Set([...entry.scaleValues, ...meta.scaleValues])];
   if (meta.props) entry.props = meta.props.slice();
+  // Tailwind-compat value flags (see engine/tailwind-compat.js + resolve.js)
+  if (meta.ratio !== undefined) entry.ratio = meta.ratio;
+  if (meta.twSpacing !== undefined) entry.twSpacing = meta.twSpacing;
+  if (meta.shadowColorVar !== undefined) entry.shadowColorVar = meta.shadowColorVar;
+  if (meta.dropShadowList !== undefined) entry.dropShadowList = meta.dropShadowList;
+  if (meta.arbitraryTextTemplate !== undefined) entry.arbitraryTextTemplate = meta.arbitraryTextTemplate;
   return entry;
 }
 
@@ -383,7 +394,8 @@ export const TRANSFORM_PROPERTIES = {
   '--ss-scale-x': '1', '--ss-scale-y': '1',
   '--ss-rotate-x': null, '--ss-rotate-y': null, '--ss-rotate-z': null,
   '--ss-skew-x': null, '--ss-skew-y': null,
-  '--ss-outline-style': 'solid'
+  '--ss-outline-style': 'solid',
+  ...COMPAT_PROPERTIES
 };
 
 function applyComposableTransforms(registry) {
@@ -441,19 +453,22 @@ export function registryFor(config) {
   }
   for (const [key, spec] of Object.entries(ext.utilities)) {
     if (!spec || typeof spec !== 'object' || !/^[a-zA-Z][\w-]*$/.test(key)) continue;
-    const attr = ['layout', 'space', 'visual'].includes(spec.attr) ? spec.attr : 'visual';
-    const def = { name: `plugin:${key}`, property: attr, category: attr };
-    if (typeof spec.css === 'string') {
-      registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: 'keyword', css: spec.css }));
-      continue;
+    // attr: 'any' (CSS @utility) registers the utility in every attribute
+    const attrs = spec.attr === 'any' ? ['layout', 'space', 'visual'] : [['layout', 'space', 'visual'].includes(spec.attr) ? spec.attr : 'visual'];
+    for (const attr of attrs) {
+      const def = { name: `plugin:${key}`, property: attr, category: attr };
+      if (typeof spec.css === 'string') {
+        registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: 'keyword', css: spec.css }));
+        continue;
+      }
+      const e = baseEntry(def, attr, key);
+      e.scale = spec.scale || null;
+      const meta = { ...spec, templates: null, arbitraryTemplates: null };
+      if (meta.arbitrary === undefined && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
+      applyEngineMeta(e, meta, key);
+      if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false; // custom scales are inlined
+      registry.addUtility(finalize(e));
     }
-    const e = baseEntry(def, attr, key);
-    e.scale = spec.scale || null;
-    const meta = { ...spec, templates: null, arbitraryTemplates: null };
-    if (meta.arbitrary === undefined && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
-    applyEngineMeta(e, meta, key);
-    if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false; // custom scales are inlined
-    registry.addUtility(finalize(e));
   }
   configRegistries.set(config, registry);
   return registry;
@@ -473,7 +488,7 @@ export function buildRegistry(definitions) {
   const registry = new Registry();
 
   // Capability markers (hoverable, focusable, …) produce no CSS and no diagnostics.
-  const markers = new Set(['disabled', 'checkable']);
+  const markers = new Set(['disabled', 'checkable', 'group', 'peer']);
   for (const v of Object.values(STATE_VARIANTS)) if (v.group) markers.add(v.group);
   for (const key of markers) {
     registry.addKeyword({ ...baseEntry({ name: 'state-capability' }, 'layout', key), kind: 'marker', css: null, order: 0, group: key });
@@ -496,6 +511,7 @@ export function buildRegistry(definitions) {
   }
 
   applyComposableTransforms(registry);
+  applyTailwindCompat(registry);
   return registry;
 }
 
@@ -506,8 +522,9 @@ function addDefinition(registry, def, attr, meta) {
   const keywordSyntax = prefixes.length === 0 && isKeywordSyntax(def.syntax, def.property || attr);
 
   // Explicit extra utilities: engine.utilities = { key: { template, numeric, passthrough, … } }
-  if (meta && meta.utilities) {
-    for (const [key, spec] of Object.entries(meta.utilities)) {
+  const generated = meta && meta.generate && GENERATED_UTILITIES[meta.generate] ? GENERATED_UTILITIES[meta.generate]() : null;
+  if (meta && (meta.utilities || generated)) {
+    for (const [key, spec] of Object.entries({ ...(generated || {}), ...(meta.utilities || {}) })) {
       const e = baseEntry(def, attr, key);
       e.scale = spec.scale !== undefined ? spec.scale : (def.usesScale || null);
       applyEngineMeta(e, { ...spec, templates: null, arbitraryTemplates: null }, key);
@@ -521,6 +538,10 @@ function addDefinition(registry, def, attr, meta) {
       registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: 'keyword', css }));
     }
   }
+
+  // engine.explicit: utilities/keywords above are the whole registry footprint;
+  // `values` are documentation examples only.
+  if (meta && meta.explicit) return;
 
   // ---- Shape A: bare keywords ------------------------------------------
   if (prefixes.length === 0) {

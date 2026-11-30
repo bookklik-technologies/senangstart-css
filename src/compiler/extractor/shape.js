@@ -10,8 +10,9 @@
 import { LIMITS } from '../../core/constants.js';
 
 // Overall shape once arbitrary-value brackets have been collapsed to "[]".
-// Must start with an alphanumeric (optionally prefixed with "!").
-const TOKEN_SHAPE = /^!?(?:@?[a-zA-Z0-9]|\[\])[\w./%#()\[\],+*:@-]*!?$/;
+// Must start with an alphanumeric (optionally prefixed with "!", the `*:` / `**:`
+// child variants, or `@` for container queries).
+const TOKEN_SHAPE = /^!?(?:\*{1,2}:)?(?:@?[a-zA-Z0-9]|@?\[\])[\w./%#()\[\],+*:@-]*!?$/;
 
 // Characters that are only allowed inside [...] arbitrary values.
 const BANNED_OUTSIDE_BRACKETS = /[{}$?<>;=`'"\\|&^~\s]/;

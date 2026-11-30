@@ -15,13 +15,16 @@ The `space` attribute controls sizing and spacing.
 ## Spacing
 
 - [Padding](./space/padding) - Inner spacing (`p`, `p-t`, `p-r`, `p-b`, `p-l`, `p-x`, `p-y`)
+- [Logical Padding](./space/logical-padding) - Padding along inline and block axes
 - [Margin](./space/margin) - Outer spacing (`m`, `m-t`, `m-r`, `m-b`, `m-l`, `m-x`, `m-y`)
+- [Logical Margin](./space/logical-margin) - Margins along inline and block axes
 - [Gap](./space/gap) - Flex/grid spacing (`g`, `g-x`, `g-y`)
 
 ## Dimensions
 
 - [Width](./space/width) - Element width (`w`, `min-w`, `max-w`)
 - [Height](./space/height) - Element height (`h`, `min-h`, `max-h`)
+- [Inline & Block Size](./space/logical-size) - Inline and block dimensions
 
 ## Reference
 

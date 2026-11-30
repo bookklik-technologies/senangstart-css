@@ -72,6 +72,7 @@ export function createProgram() {
     .option('--no-preflight', 'Exclude Preflight base styles')
     .option('--ignore-invalid', 'Warn instead of failing on invalid tokens')
     .option('-c, --config <path>', 'Path to config file (default: auto-discover senangstart.config.{js,mjs,cjs,json})')
+    .option('-i, --input <css>', 'Input stylesheet with directives (@senangstart, @theme, @apply, @utility, …)')
     .option('-o, --output <path>', 'Output CSS file path (relative to cwd or absolute)')
     .option('--content <glob...>', 'Override content globs')
     .option('--safelist <token...>', 'Extra tokens to always include (e.g. visual=bg:primary)')
@@ -84,6 +85,7 @@ export function createProgram() {
     .option('--no-preflight', 'Exclude Preflight base styles')
     .option('--ignore-invalid', 'Warn instead of failing on invalid tokens')
     .option('-c, --config <path>', 'Path to config file (default: auto-discover)')
+    .option('-i, --input <css>', 'Input stylesheet with directives (@senangstart, @theme, @apply, @utility, …)')
     .option('-o, --output <path>', 'Output CSS file path')
     .option('--content <glob...>', 'Override content globs')
     .option('--cwd <dir>', 'Project root (default: current directory)')
@@ -99,6 +101,7 @@ export function createProgram() {
     .option('--exact', "Keep Tailwind's numeric scale (p:tw-4) instead of the semantic scale")
     .option('--prefix <prefix>', 'Attribute prefix to emit (matches config.prefix)')
     .option('--keep-class', 'Keep the original class attribute alongside the converted attributes')
+    .option('--theme-css <file...>', 'Tailwind stylesheet(s) whose @theme tokens (bg-brand, font-display…) should convert')
     .option('--cwd <dir>', 'Project root (default: current directory)')
     .action(async (inputs, opts, cmd) => { process.exitCode = await convert(inputs, { ...opts, ...pickGlobals(cmd) }); });
 

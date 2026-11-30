@@ -31,8 +31,8 @@ describe('plugin API', () => {
     const { u, errors } = run('<b visual="glass text-shadow:soft text-shadow:[1px_1px_red]" layout="gap-cols:big"></b>');
     assert.deepEqual(errors, []);
     assert.ok(u.includes('[visual~="glass"] { backdrop-filter: blur(12px); }'));
-    assert.ok(u.includes('[visual~="text-shadow:soft"] { text-shadow: 0 1px 2px rgb(0 0 0 / .3); }'));
-    assert.ok(u.includes('[visual~="text-shadow:[1px_1px_red]"] { text-shadow: 1px 1px red; }'));
+    assert.ok(u.includes('[visual~="text-shadow:soft"] { text-shadow: 0 1px 2px var(--ss-text-shadow-color, rgb(0 0 0 / .3)); }'));
+    assert.ok(u.includes('[visual~="text-shadow:[1px_1px_red]"] { text-shadow: 1px 1px var(--ss-text-shadow-color, red); }'));
     assert.ok(u.includes('[layout~="gap-cols:big"] { column-gap: var(--s-big); }'));
   });
   test('unknown value of a custom utility is a diagnostic', () => {

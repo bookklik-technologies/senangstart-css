@@ -18,7 +18,7 @@ test('generatePreflight', async (t) => {
     
     assert.ok(css.includes('line-height: 1.5'), 'Should set default line-height');
     assert.ok(css.includes('tab-size: 4'), 'Should set tab-size');
-    assert.ok(css.includes('font-family: ui-sans-serif'), 'Should set default font stack');
+    assert.ok(css.includes('font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"'), 'Should set default font stack');
   });
   
   await t.test('should handle modern-normalize styles', () => {

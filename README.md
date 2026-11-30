@@ -100,6 +100,17 @@ await watcher.close();
 
 `build()` throws `ConfigError` (missing/invalid config) or `BuildError` (no sources, generation failure). The CLI is a thin wrapper over this API. Integrations: `@bookklik/senangstart-css/vite`, `@bookklik/senangstart-css/postcss`; JSON schema at `@bookklik/senangstart-css/schema`.
 
+## Tailwind CSS v4 parity
+
+SenangStart covers the whole Tailwind CSS v4 utility surface, and CI checks it on every change:
+
+- `npm run parity`: all **23,357** classes and variants in Tailwind v4.3's design system convert and compile without diagnostics.
+- `npm run parity:matrix`: each class, plus composition combinations and arbitrary `[…]`/`(--var)` values (**23,402** probes), is rendered with Tailwind's CSS and with SenangStart's in Chromium, Firefox and WebKit. Every computed property matches.
+
+This covers logical properties, composable shadows/rings/filters/transforms, gradient masks, text shadows, `group-*`/`peer-*`/`in-*`/`*`/`nth-*`/`supports-*`/`starting:` variants, arbitrary breakpoints and container queries.
+
+Tailwind v4's **CSS-first authoring** works with the same syntax: `@theme`, `@utility`, `@custom-variant`, `@variant`, `@apply`, `@source`, `@config`, `@plugin`, `theme()`, `--spacing()`, `--alpha()` and `@layer`, through PostCSS, Vite, `senangstart build --input app.css` and the CDN (`<style type="text/senangstart">`). A browser test compiles a Tailwind stylesheet using all of them, converts it with `sen convert` and checks the computed styles match ([docs/guide/css-first.md](docs/guide/css-first.md)). See [docs/guide/tailwind-parity.md](docs/guide/tailwind-parity.md) for the mapping table and the few intentional differences.
+
 ## Tailwind CSS Converter
 
 Preview a migration without writing: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. It lists files that would change. Exit 0 means no changes; exit 1 means pending changes or an input error. Unknown classes alone are not a failure. Use the same patterns with `--write` after reviewing the selection.
@@ -122,15 +133,17 @@ npx senangstart convert --string '<div class="flex p-4 md:hover:bg-blue-500">'
 <div layout="flex items:center" space="p:large" visual="bg:blue-500 text:white rounded:medium tw-md:dark:hover:bg:blue-600">
 ```
 
-Stacked variants, `!important`, `max-*`, `@container`, `aria-*`/`data-*`/`has-[]`, `group-*`/`peer-*`,
-arbitrary values and arbitrary properties are converted. Classes SenangStart cannot express stay in
-`class=""` and are listed at the end. Comments, `<script>`/`<style>` content, `data-class` and dynamic
+Every Tailwind v4 utility and variant is converted, including stacked variants, `!important`,
+`group-*`/`peer-*` (named too), `*:`, `nth-*`, `supports-*`, container queries, arbitrary values and
+arbitrary properties. Classes SenangStart cannot express (custom theme names, CSS-variable names
+containing `_`) stay in `class=""` and are listed at the end. Comments, `<script>`/`<style>` content, `data-class` and dynamic
 bindings are left untouched.
 
 ### Exact mode
 
-`--exact` keeps Tailwind's numeric scale for supported conversions (`p-4` → `p:tw-4`,
-`rounded-lg` → `rounded:tw-lg`). Review unsupported classes and project-specific theme or cascade differences. Without it, values map to SenangStart's semantic scale (`p-4` → `p:medium`).
+`--exact` keeps Tailwind's values (`p-4` → `p:tw-4`, `rounded-lg` → `rounded:tw-lg`,
+`shadow-lg` → `shadow:tw-lg`), so the converted page renders like the original. Without it, values map
+to SenangStart's semantic scale where a close value exists (`p-4` → `p:medium`).
 A Playwright **conformance suite** (`npm run test:conformance`) renders Tailwind markup with Tailwind v4 CSS
 and the exact-mode conversion with SenangStart CSS and compares computed styles.
 

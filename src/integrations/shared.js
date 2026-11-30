@@ -6,6 +6,18 @@
 import { resolve, isAbsolute, relative, sep } from 'path';
 import { build, BuildError } from '../node.js';
 import { splitPatterns, DEFAULT_CONTENT, DEFAULT_IGNORE } from '../cli/lib/files.js';
+import { hasCSSDirectives } from '../compiler/directives.js';
+
+/**
+ * Does the stylesheet use authoring directives beyond `@senangstart;` /
+ * `@import "senangstart";` (@theme, @apply, @utility, theme(), …)? Such files
+ * are processed as a whole by build({ css }).
+ */
+export function hasAuthoringDirectives(code) {
+  if (!hasCSSDirectives(code)) return false;
+  const rest = code.replace(CSS_DIRECTIVE_PATTERN, (match, directive) => (directive ? '' : match));
+  return hasCSSDirectives(rest);
+}
 
 /** Plugin name used for Vite/PostCSS messages. */
 export const PLUGIN_NAME = 'senangstart';

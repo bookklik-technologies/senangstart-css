@@ -6,13 +6,16 @@
  *   convertClasses('flex p-4 bg-blue-500') → { layout: [...], space: [...], visual: [...], interact, listens, unknown }
  *   convertHTML('<div class="flex p-4">')  → '<div layout="flex" space="p:medium">'
  *
- * options: { exact?: boolean }  exact keeps Tailwind's numeric scale (`p:tw-4`).
+ * options: { exact?: boolean, theme?: {...} }  exact keeps Tailwind's numeric scale (`p:tw-4`);
+ * theme lists project token names from a Tailwind `@theme` block (see themeFromCSS).
  */
 import { convertBase } from './base.js';
 import { convertVariant, splitClass } from './variants.js';
 import { convertExtra, convertArbitrary } from './extra.js';
+import { convertTailwind } from './tailwind.js';
 
 export { convertHTML, rewriteClassAttributes } from './html.js';
+export { convertCSS } from './css.js';
 export { spacingScale, radiusScale, shadowScale, fontSizeScale, layoutMappings, visualKeywords } from './base.js';
 
 function normalizeOptions(options) {
@@ -44,9 +47,16 @@ export function convertClass(twClass, options) {
     if (r.needsGroup) needsGroup = true;
   }
 
-  // Base class
-  let result = convertExtra(base, exact);
-  if (result === undefined) result = convertBase(base, exact);
+  // Base class. Exact mode follows Tailwind v4 precisely, so the spec-driven
+  // table wins; semantic mode keeps the hand-tuned adjective mappings first.
+  let result;
+  const theme = normalizeOptions(options).theme;
+  if (exact && !/^\[(?:--)?[a-zA-Z][\w-]*:.+\]$/.test(base) && !/^prose(-|$)/.test(base)) result = convertTailwind(base, true, theme);
+  if (!result) {
+    result = convertExtra(base, exact);
+    if (result === undefined) result = convertBase(base, exact);
+  }
+  if (!result) result = convertTailwind(base, exact, theme);
   if (!result) result = convertArbitrary(base, exact);
   if (!result) return null;
   const list = Array.isArray(result) ? result : [result];
@@ -84,7 +94,40 @@ export function convertClasses(classString, options) {
       if (out[r.cat]) push(out[r.cat], r.val);
     }
   }
+  // Tailwind v4 rings default to currentColor; SenangStart's default ring colour is
+  // the theme primary. Exact mode keeps Tailwind's look when no base colour is set.
+  if (normalizeOptions(options).exact
+    && out.visual.some((t) => /(^|:)ring:/.test(t))
+    && !out.visual.some((t) => /^!?ring-color:/.test(t))) {
+    push(out.visual, 'ring-color:current');
+  }
   return out;
 }
 
-export default { convertClass, convertClasses };
+/**
+ * Token names declared in Tailwind `@theme` blocks, for the converter's `theme` option.
+ * @param {string} css
+ */
+export function themeFromCSS(css) {
+  const map = { '--color-': 'colors', '--spacing-': 'spacing', '--font-': 'fontFamily', '--radius-': 'radius', '--shadow-': 'shadow', '--text-': 'fontSize', '--breakpoint-': 'screens' };
+  const out = {};
+  for (const block of String(css).matchAll(/@theme[^{]*\{([^}]*)\}/g)) {
+    for (const m of block[1].matchAll(/(--[\w-]+)\s*:/g)) {
+      const name = m[1];
+      if (/--(line-height|letter-spacing|font-weight)$/.test(name) || name.startsWith('--font-weight-')) continue;
+      for (const [prefix, key] of Object.entries(map)) {
+        if (name.startsWith(prefix) && name.length > prefix.length && !name.endsWith('*')) {
+          (out[key] = out[key] || new Set()).add(name.slice(prefix.length));
+          break;
+        }
+      }
+    }
+  }
+  // @utility glass { … } / @utility tab-* { … }  → classes `glass`, `tab-4`
+  for (const m of String(css).matchAll(/@utility\s+([a-zA-Z][\w-]*?)(-\*)?\s*\{/g)) {
+    (out[m[2] ? 'functionalUtilities' : 'utilities'] = out[m[2] ? 'functionalUtilities' : 'utilities'] || new Set()).add(m[1]);
+  }
+  return out;
+}
+
+export default { convertClass, convertClasses, themeFromCSS };

@@ -198,9 +198,9 @@ export const fontFamily = {
   descriptionMs: 'Tetapkan keluarga fon',
   category: 'visual',
   values: [
-    { value: 'sans', css: 'font-family: ui-sans-serif, system-ui, sans-serif;', description: 'Sans-serif', descriptionMs: 'Sans-serif' },
-    { value: 'serif', css: 'font-family: ui-serif, Georgia, serif;', description: 'Serif', descriptionMs: 'Serif' },
-    { value: 'mono', css: 'font-family: ui-monospace, monospace;', description: 'Monospace', descriptionMs: 'Monospace' }
+    { value: 'sans', css: 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";', description: 'Sans-serif', descriptionMs: 'Sans-serif' },
+    { value: 'serif', css: 'font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;', description: 'Serif', descriptionMs: 'Serif' },
+    { value: 'mono', css: 'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;', description: 'Monospace', descriptionMs: 'Monospace' }
   ],
   examples: [
     { code: '<div visual="font:mono">Monospace text</div>', description: 'Monospace font' }

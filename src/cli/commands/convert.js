@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
 import { isUtf8 } from 'node:buffer';
-import { convertHTML, rewriteClassAttributes } from '../../converter/index.js';
+import { convertHTML, rewriteClassAttributes, convertCSS, themeFromCSS } from '../../converter/index.js';
 import { logger } from '../../utils/logger.js';
 import { findFiles } from '../lib/files.js';
 
@@ -48,6 +48,16 @@ export async function convert(inputs, opts = {}) {
     logger.error('Multiple input files require --write.');
     return 1;
   }
+  // Project tokens declared in Tailwind @theme blocks (bg-brand, font-display, …)
+  // from the stylesheets being converted and/or --theme-css files.
+  const themeFiles = [...files.filter((f) => /\.(css|pcss|postcss)$/i.test(f)), ...[].concat(opts.themeCss || []).map((f) => resolve(cwd, f))];
+  for (const f of themeFiles) {
+    try {
+      const t = themeFromCSS(readFileSync(f, 'utf8'));
+      options.theme = options.theme || {};
+      for (const [k, set] of Object.entries(t)) options.theme[k] = new Set([...(options.theme[k] || []), ...set]);
+    } catch { /* unreadable: reported below */ }
+  }
   const stdoutOnly = !opts.write && !opts.output && !opts.check;
   let wouldChange = false;
   let invalidInput = false;
@@ -60,7 +70,11 @@ export async function convert(inputs, opts = {}) {
       continue;
     }
     const src = bytes.toString('utf8');
-    const { html, converted, unknown } = rewriteClassAttributes(src, options);
+    // Stylesheets: @import "tailwindcss", @apply, @variant … ; everything else: class attributes
+    const isCSS = /\.(css|pcss|postcss)$/i.test(file);
+    const { html, converted, unknown } = isCSS
+      ? (({ css, converted: n, unknown: u }) => ({ html: css, converted: n, unknown: u }))(convertCSS(src, { exact: true, theme: options.theme }))
+      : rewriteClassAttributes(src, options);
     for (const [k, n] of unknown) unknownTotal.set(k, (unknownTotal.get(k) || 0) + n);
     if (opts.check) {
       if (src !== html) {

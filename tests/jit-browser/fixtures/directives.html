@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SenangStart JIT - CSS directives</title>
+  <style type="text/senangstart">
+    @theme {
+      --color-brand: #ff6600;
+      --breakpoint-3xl: 1920px;
+    }
+    @utility glass { backdrop-filter: blur(12px); }
+    @custom-variant theme-midnight (&:where([data-theme=midnight] *));
+    .btn {
+      @apply p:medium rounded:big bg:brand text:white;
+      margin-top: --spacing(2);
+      @variant theme-midnight { color: navy; }
+    }
+  </style>
+  <script src="/dist/senangstart-css.min.js"></script>
+</head>
+<body data-theme="midnight">
+  <button id="btn" class="btn">Button</button>
+  <div id="glass" visual="glass bg:brand">Glass</div>
+</body>
+</html>

@@ -41,6 +41,14 @@ export interface BuildOptions {
   typescript?: string | false;
   /** Cache-bust the config import (watch mode). */
   fresh?: boolean;
+  /**
+   * A stylesheet to process with CSS-first directives (`@senangstart`, `@theme`, `@utility`,
+   * `@custom-variant`, `@source`, `@config`, `@plugin`, `@apply`, `@variant`, `theme()`, `--spacing()`, `--alpha()`).
+   * The result's `css` is the processed stylesheet.
+   */
+  css?: string;
+  /** Path of that stylesheet (relative paths in `@source`/`@config`/`@plugin` resolve from it). Read from disk when `css` is omitted. */
+  cssFrom?: string;
 }
 
 export interface WatchOptions extends BuildOptions {

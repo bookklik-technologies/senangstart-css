@@ -45,4 +45,7 @@ docs/.vitepress/cache/
 
 .build/
 /.release/
+/editors/vscode/dist/
+/editors/vscode/LICENSE.md
+/.vscode-test/
 tests/conformance/.generated/

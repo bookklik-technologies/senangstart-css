@@ -26,6 +26,7 @@ export function toBuildOptions(options = {}) {
     output: options.output,
     fresh: options.watch === true || options.fresh === true
   };
+  if (typeof options.input === 'string' && options.input) buildOptions.cssFrom = options.input;
   if (options.minify === true) buildOptions.minify = true;
   if (options.preflight === false) buildOptions.preflight = false;
   if (options.ignoreInvalid === true) buildOptions.ignoreInvalid = true;

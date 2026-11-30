@@ -14,6 +14,7 @@ import { generateCSS } from '../compiler/generators/css.js';
 import { mergeConfig } from '../config/defaults.js';
 import { splitSafeTokens } from './scan.js';
 import { attrPrefix } from '../core/constants.js';
+import { extractCSSConfig, applyCSSConfig, applyCSSDirectives, setApplyCompiler } from '../compiler/directives.js';
 
 try {
 (function() {
@@ -58,9 +59,43 @@ try {
     }
   }
 
+  // <style type="text/senangstart"> — the CSS-first config (like Tailwind's text/tailwindcss):
+  // @theme, @utility, @custom-variant, @apply, @variant, theme(), --spacing() …
+  let styleText = '';
+  let styleExt = null;
+  let directiveCSS = '';
+
+  function readStyleTags() {
+    const els = document.querySelectorAll('style[type="text/senangstart"]');
+    let text = '';
+    for (let i = 0; i < els.length; i++) text += (els[i].textContent || '') + '\n';
+    return text.length > 200000 ? '' : text;
+  }
+
   function getFinalConfig() {
     const user = loadInlineConfig();
-    return mergeConfig(user);
+    let merged = mergeConfig(user);
+    styleText = readStyleTags();
+    styleExt = styleText.trim() ? extractCSSConfig(styleText) : null;
+    if (styleExt) merged = applyCSSConfig(merged, styleExt);
+    return merged;
+  }
+
+  setApplyCompiler(function (byAttr, cfg) {
+    const sets = { layout: new Set(byAttr.layout), space: new Set(byAttr.space), visual: new Set(byAttr.visual), interact: new Set(), listens: new Set() };
+    return { css: generateCSS(tokenizeAll(sets, cfg), cfg), errors: [] };
+  });
+
+  function renderDirectives() {
+    if (!styleExt) { directiveCSS = ''; return; }
+    try {
+      const r = applyCSSDirectives(styleText, config, { generated: '', themeVars: styleExt.themeVars });
+      directiveCSS = r.css;
+      for (const e of r.errors) console.warn('[SenangStart] ' + e);
+    } catch (e) {
+      console.error('[SenangStart] <style type="text/senangstart">: ' + e.message);
+      directiveCSS = '';
+    }
   }
 
   // ============================================
@@ -185,7 +220,7 @@ try {
     if (!dirty) return;
     dirty = false;
     const list = tokenizeAll(tokens, config);
-    injectStyles(generateCSS(list, config));
+    injectStyles(generateCSS(list, config) + directiveCSS);
   }
 
   // Compile synchronously after the current mutation batch (microtask), so new
@@ -224,6 +259,7 @@ try {
       return;
     }
 
+    renderDirectives();
     observer = new MutationObserver(onMutations);
     hookAttachShadow();
     registerRoot(document);           // adopts the sheet + observes the document

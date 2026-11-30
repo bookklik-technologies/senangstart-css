@@ -11,9 +11,9 @@ visual="font:[family]"
 
 | Value | CSS Output | Description |
 |-------|------------|-------------|
-| `sans` | `font-family: ui-sans-serif, system-ui, sans-serif` | Sans-serif |
-| `serif` | `font-family: ui-serif, Georgia, serif` | Serif |
-| `mono` | `font-family: ui-monospace, monospace` | Monospace |
+| `sans` | `font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"` | Sans-serif |
+| `serif` | `font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif` | Serif |
+| `mono` | `font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace` | Monospace |
 
 ## Examples
 

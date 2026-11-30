@@ -25,6 +25,7 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 - [Line Height](./visual/line-height) - `leading:tight`, `leading:relaxed`
 - [Line Clamp](./visual/line-clamp) - `line-clamp:1`, `line-clamp:2`, `line-clamp:3`
 - [Typography Keywords](./visual/typography-keywords) - `prose`, `heading`, `body`
+- [Typography Details](./visual/typography-details) - Font stretch, features and text wrapping
 
 ## Text Formatting
 
@@ -50,7 +51,9 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 - [Border Color](./visual/border) - `border:grey`, `border:primary`
 - [Border Width](./visual/border-width) - `border-w:thin`, `border-w:thick`
 - [Border Radius](./visual/border-radius) - `rounded:small`, `rounded:big`, `rounded:round`
+- [Logical Radius](./visual/logical-radius) - Corners relative to writing direction
 - [Border Style](./visual/border-style) - `border-solid`, `border-dashed`, `border-dotted`
+- [Logical Borders](./visual/logical-borders) - Borders on inline and block sides
  
 ## Divide
  
@@ -61,11 +64,14 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 ## Effects
 
 - [Box Shadow](./visual/box-shadow) - `shadow:small`, `shadow:medium`, `shadow:big`
+- [Shadow Layers & Rings](./visual/shadow-layers) - Compose shadows, rings and inset layers
 - [Outline](./visual/outline) - `outline:none`, `outline:primary`
 - [Text Shadow](./visual/text-shadow) - `text-shadow:small`, `text-shadow:medium`
+- [Shadow Colours](./visual/effect-colors) - Colours for shadow effects
 - [Opacity](./visual/opacity) - `opacity:[0.5]`, `opacity:[0]`
 - [Blend Modes](./visual/blend-modes) - `mix-blend:multiply`, `mix-blend:overlay`
 - [Mask](./visual/mask) - `mask-image:[url]`
+- [Gradient Masks](./visual/gradient-masks) - Linear, radial and edge fades
 
 ## Filter
 
@@ -78,6 +84,7 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 - [Invert](./visual/filter-invert) - `invert`, `invert:[0.5]`
 - [Saturate](./visual/filter-saturate) - `saturate:[0.5]`, `saturate:[2]`
 - [Sepia](./visual/filter-sepia) - `sepia`, `sepia:[0.5]`
+- [Filter Reset](./visual/filter-reset) - Reset filters and backdrop filters
 
 ## Backdrop Filter
 
@@ -115,6 +122,7 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 - [Translate](./visual/transform-translate) - `translate-x:[10px]`, `translate-y:[20px]`
 - [Skew](./visual/transform-skew) - `skew-x:[5deg]`, `skew-y:[10deg]`
 - [Origin](./visual/transform-origin) - `origin:center`, `origin:top-left`
+- [Transform Extras](./visual/transform-extras) - Combined axes and transform rendering
 
 ## 3D Transform
 
@@ -140,6 +148,7 @@ The `visual` attribute controls colors, textures, typography, and appearance.
 - [Scroll Snap Align](./visual/scroll-snap-align) - `snap:start`, `snap:center`
 - [Scroll Snap Stop](./visual/scroll-snap-stop) - `snap-stop:normal`, `snap-stop:always`
 - [Scroll Snap Type](./visual/scroll-snap-type) - `snap:x`, `snap:y`, `snap:mandatory`
+- [Scrollbars & Snap](./visual/scroll-extras) - Scrollbar styling and scroll snapping
 - [Touch Action](./visual/touch-action) - `touch:none`, `touch:pan-x`
 - [User Select](./visual/user-select) - `select:none`, `select:all`
 - [Will Change](./visual/will-change) - `will-change:transform`, `will-change:opacity`

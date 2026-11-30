@@ -156,7 +156,10 @@
       "green",
       "indigo",
       "lime",
+      "mauve",
+      "mist",
       "neutral",
+      "olive",
       "orange",
       "pink",
       "purple",
@@ -165,6 +168,7 @@
       "sky",
       "slate",
       "stone",
+      "taupe",
       "teal",
       "violet",
       "yellow",
@@ -261,6 +265,11 @@
           "group": "display"
         },
         {
+          "name": "flow-root",
+          "description": "flow-root",
+          "group": "display-extended"
+        },
+        {
           "name": "grid",
           "description": "Grid container",
           "group": "display"
@@ -301,6 +310,11 @@
           "group": "display"
         },
         {
+          "name": "inline-table",
+          "description": "inline-table",
+          "group": "display-extended"
+        },
+        {
           "name": "invisible",
           "description": "Element is invisible but takes space",
           "group": "visibility"
@@ -309,6 +323,11 @@
           "name": "list-item",
           "description": "List item element",
           "group": "display"
+        },
+        {
+          "name": "not-sr-only",
+          "description": "Undo sr-only (e.g. on focus)",
+          "group": "screen-reader"
         },
         {
           "name": "nowrap",
@@ -346,6 +365,11 @@
           "group": "flex-items"
         },
         {
+          "name": "sr-only",
+          "description": "Visually hidden, still announced",
+          "group": "screen-reader"
+        },
+        {
           "name": "start",
           "description": "Align to start",
           "group": "shorthand-alignment"
@@ -366,14 +390,44 @@
           "group": "display"
         },
         {
+          "name": "table-caption",
+          "description": "table-caption",
+          "group": "display-extended"
+        },
+        {
           "name": "table-cell",
           "description": "Table cell element",
           "group": "display"
         },
         {
+          "name": "table-column",
+          "description": "table-column",
+          "group": "display-extended"
+        },
+        {
+          "name": "table-column-group",
+          "description": "table-column-group",
+          "group": "display-extended"
+        },
+        {
+          "name": "table-footer-group",
+          "description": "table-footer-group",
+          "group": "display-extended"
+        },
+        {
+          "name": "table-header-group",
+          "description": "table-header-group",
+          "group": "display-extended"
+        },
+        {
           "name": "table-row",
           "description": "Table row element",
           "group": "display"
+        },
+        {
+          "name": "table-row-group",
+          "description": "table-row-group",
+          "group": "display-extended"
         },
         {
           "name": "visible",

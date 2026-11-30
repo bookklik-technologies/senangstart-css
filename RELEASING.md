@@ -2,7 +2,7 @@
 
 ## Prepare a release
 
-1. Choose the next semantic version. Update `package.json` and both root version entries in `package-lock.json`. Do not change dependency versions just to bump the package version.
+1. Choose the next semantic version. Update `package.json`, `editors/vscode/package.json`, and both root version entries in `package-lock.json`. Do not change dependency versions just to bump the package version.
 2. Finalize the corresponding section in `CHANGELOG.md` with the version and release date.
 3. Run the local release gate:
 
@@ -31,7 +31,17 @@
 
    The package allowlist includes `dist`, `src`, `types`, `templates`, `schema`, the README, changelog, and license. Tests, examples, development scripts, and local release artifacts must not ship. For an isolated consumer smoke check, install the resulting `.tgz` into a temporary project and verify the ESM/CJS API, Node build API, converter, integration factories, and CLI.
 
-6. Review the complete diff, including generated `dist/` files and `docs/public/assets/`. Distribution banners and the JIT runtime version are read from `package.json`; do not edit their generated versions manually. Preserve any unrelated working-tree changes.
+6. Build and verify the VS Code extension (development tooling needs Node 22+):
+
+   ```bash
+   npm run lint:editor
+   npm run test:editor
+   npm run package:editor
+   ```
+
+   The extension host check uses an isolated profile. Set `VSCODE_EXECUTABLE` to use a specific installation, or `VSCODE_VERSION` to download/test a version. CI checks the minimum supported VS Code version. The self-contained VSIX is written to `.release/`; do not include it in the npm package. Marketplace publication is a separate, explicitly authorized action.
+
+7. Review the complete diff, including generated `dist/` files and `docs/public/assets/`. Distribution banners and the JIT runtime version are read from `package.json`; do not edit their generated versions manually. Preserve any unrelated working-tree changes.
 
 Preparation does not create a commit, tag, GitHub release, or npm publication.
 

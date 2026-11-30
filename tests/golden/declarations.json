@@ -838,6 +838,102 @@
  "layout=caption:bottom": [
   "caption-side: bottom"
  ],
+ "layout=inset-s:small": [
+  "inset-inline-start: var(--s-small)"
+ ],
+ "layout=inset-s:medium": [
+  "inset-inline-start: var(--s-medium)"
+ ],
+ "layout=inset-s:big": [
+  "inset-inline-start: var(--s-big)"
+ ],
+ "layout=inset-e:small": [
+  "inset-inline-end: var(--s-small)"
+ ],
+ "layout=inset-e:medium": [
+  "inset-inline-end: var(--s-medium)"
+ ],
+ "layout=inset-e:big": [
+  "inset-inline-end: var(--s-big)"
+ ],
+ "layout=inset-bs:small": [
+  "inset-block-start: var(--s-small)"
+ ],
+ "layout=inset-bs:medium": [
+  "inset-block-start: var(--s-medium)"
+ ],
+ "layout=inset-bs:big": [
+  "inset-block-start: var(--s-big)"
+ ],
+ "layout=inset-be:small": [
+  "inset-block-end: var(--s-small)"
+ ],
+ "layout=inset-be:medium": [
+  "inset-block-end: var(--s-medium)"
+ ],
+ "layout=inset-be:big": [
+  "inset-block-end: var(--s-big)"
+ ],
+ "layout=inline-table": [
+  "display: inline-table"
+ ],
+ "layout=table-caption": [
+  "display: table-caption"
+ ],
+ "layout=table-column": [
+  "display: table-column"
+ ],
+ "layout=table-column-group": [
+  "display: table-column-group"
+ ],
+ "layout=table-footer-group": [
+  "display: table-footer-group"
+ ],
+ "layout=table-header-group": [
+  "display: table-header-group"
+ ],
+ "layout=table-row-group": [
+  "display: table-row-group"
+ ],
+ "layout=flow-root": [
+  "display: flow-root"
+ ],
+ "layout=sr-only": [
+  "border-width: 0",
+  "clip-path: inset(50%)",
+  "height: 1px",
+  "margin: -1px",
+  "overflow: hidden",
+  "padding: 0",
+  "position: absolute",
+  "white-space: nowrap",
+  "width: 1px"
+ ],
+ "layout=not-sr-only": [
+  "clip-path: none",
+  "height: auto",
+  "margin: 0",
+  "overflow: visible",
+  "padding: 0",
+  "position: static",
+  "white-space: normal",
+  "width: auto"
+ ],
+ "layout=col:small": null,
+ "layout=col:medium": null,
+ "layout=col:big": null,
+ "layout=row:small": null,
+ "layout=row:medium": null,
+ "layout=row:big": null,
+ "layout=break-before:small": null,
+ "layout=break-before:medium": null,
+ "layout=break-before:big": null,
+ "layout=break-inside:small": null,
+ "layout=break-inside:medium": null,
+ "layout=break-inside:big": null,
+ "layout=box-decoration:small": null,
+ "layout=box-decoration:medium": null,
+ "layout=box-decoration:big": null,
  "space=p:none": [
   "padding: var(--s-none)"
  ],
@@ -1808,7 +1904,7 @@
   "min-width: 13px"
  ],
  "space=max-w:none": [
-  "max-width: var(--s-none)"
+  "max-width: none"
  ],
  "space=max-w:thin": [
   "max-width: var(--s-thin)"
@@ -1952,7 +2048,7 @@
   "min-height: 13px"
  ],
  "space=max-h:none": [
-  "max-height: var(--s-none)"
+  "max-height: none"
  ],
  "space=max-h:thin": [
   "max-height: var(--s-thin)"
@@ -2077,6 +2173,132 @@
   "height: var(--s-vast)",
   "width: var(--s-vast)"
  ],
+ "space=p-s:small": [
+  "padding-inline-start: var(--s-small)"
+ ],
+ "space=p-s:medium": [
+  "padding-inline-start: var(--s-medium)"
+ ],
+ "space=p-s:big": [
+  "padding-inline-start: var(--s-big)"
+ ],
+ "space=p-e:small": [
+  "padding-inline-end: var(--s-small)"
+ ],
+ "space=p-e:medium": [
+  "padding-inline-end: var(--s-medium)"
+ ],
+ "space=p-e:big": [
+  "padding-inline-end: var(--s-big)"
+ ],
+ "space=p-bs:small": [
+  "padding-block-start: var(--s-small)"
+ ],
+ "space=p-bs:medium": [
+  "padding-block-start: var(--s-medium)"
+ ],
+ "space=p-bs:big": [
+  "padding-block-start: var(--s-big)"
+ ],
+ "space=p-be:small": [
+  "padding-block-end: var(--s-small)"
+ ],
+ "space=p-be:medium": [
+  "padding-block-end: var(--s-medium)"
+ ],
+ "space=p-be:big": [
+  "padding-block-end: var(--s-big)"
+ ],
+ "space=m-s:small": [
+  "margin-inline-start: var(--s-small)"
+ ],
+ "space=m-s:medium": [
+  "margin-inline-start: var(--s-medium)"
+ ],
+ "space=m-s:big": [
+  "margin-inline-start: var(--s-big)"
+ ],
+ "space=m-e:small": [
+  "margin-inline-end: var(--s-small)"
+ ],
+ "space=m-e:medium": [
+  "margin-inline-end: var(--s-medium)"
+ ],
+ "space=m-e:big": [
+  "margin-inline-end: var(--s-big)"
+ ],
+ "space=m-bs:small": [
+  "margin-block-start: var(--s-small)"
+ ],
+ "space=m-bs:medium": [
+  "margin-block-start: var(--s-medium)"
+ ],
+ "space=m-bs:big": [
+  "margin-block-start: var(--s-big)"
+ ],
+ "space=m-be:small": [
+  "margin-block-end: var(--s-small)"
+ ],
+ "space=m-be:medium": [
+  "margin-block-end: var(--s-medium)"
+ ],
+ "space=m-be:big": [
+  "margin-block-end: var(--s-big)"
+ ],
+ "space=inline:small": [
+  "inline-size: var(--s-small)"
+ ],
+ "space=inline:medium": [
+  "inline-size: var(--s-medium)"
+ ],
+ "space=inline:big": [
+  "inline-size: var(--s-big)"
+ ],
+ "space=block:small": [
+  "block-size: var(--s-small)"
+ ],
+ "space=block:medium": [
+  "block-size: var(--s-medium)"
+ ],
+ "space=block:big": [
+  "block-size: var(--s-big)"
+ ],
+ "space=min-inline:small": [
+  "min-inline-size: var(--s-small)"
+ ],
+ "space=min-inline:medium": [
+  "min-inline-size: var(--s-medium)"
+ ],
+ "space=min-inline:big": [
+  "min-inline-size: var(--s-big)"
+ ],
+ "space=max-inline:small": [
+  "max-inline-size: var(--s-small)"
+ ],
+ "space=max-inline:medium": [
+  "max-inline-size: var(--s-medium)"
+ ],
+ "space=max-inline:big": [
+  "max-inline-size: var(--s-big)"
+ ],
+ "space=min-block:small": [
+  "min-block-size: var(--s-small)"
+ ],
+ "space=min-block:medium": [
+  "min-block-size: var(--s-medium)"
+ ],
+ "space=min-block:big": [
+  "min-block-size: var(--s-big)"
+ ],
+ "space=max-block:small": [
+  "max-block-size: var(--s-small)"
+ ],
+ "space=max-block:medium": [
+  "max-block-size: var(--s-medium)"
+ ],
+ "space=max-block:big": [
+  "max-block-size: var(--s-big)"
+ ],
  "visual=bg:primary": [
   "background-color: var(--c-primary)"
  ],
@@ -2193,13 +2415,13 @@
   "font-weight: var(--fw-bold)"
  ],
  "visual=font:sans": [
-  "font-family: ui-sans-serif, system-ui, sans-serif"
+  "font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
  ],
  "visual=font:serif": [
-  "font-family: ui-serif, Georgia, serif"
+  "font-family: ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif"
  ],
  "visual=font:mono": [
-  "font-family: ui-monospace, monospace"
+  "font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
  ],
  "visual=decoration-solid": [
   "text-decoration-style: solid"
@@ -2408,19 +2630,24 @@
   "border-bottom-right-radius: var(--r-round)"
  ],
  "visual=shadow:none": [
-  "box-shadow: var(--shadow-none)"
+  "--ss-shadow: 0 0 #0000",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=shadow:small": [
-  "box-shadow: var(--shadow-small)"
+  "--ss-shadow: 0 1px 2px var(--ss-shadow-color, rgba(0,0,0,0.05))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=shadow:medium": [
-  "box-shadow: var(--shadow-medium)"
+  "--ss-shadow: 0 4px 6px var(--ss-shadow-color, rgba(0,0,0,0.1))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=shadow:big": [
-  "box-shadow: var(--shadow-big)"
+  "--ss-shadow: 0 10px 15px var(--ss-shadow-color, rgba(0,0,0,0.15))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=shadow:giant": [
-  "box-shadow: var(--shadow-giant)"
+  "--ss-shadow: 0 25px 50px var(--ss-shadow-color, rgba(0,0,0,0.25))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=opacity:0": [
   "opacity: 0"
@@ -2438,25 +2665,32 @@
   "opacity: 1"
  ],
  "visual=blur:none": [
-  "filter: none"
+  "--ss-blur:",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:tiny": [
-  "filter: blur(2px)"
+  "--ss-blur: blur(2px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:small": [
-  "filter: blur(4px)"
+  "--ss-blur: blur(4px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:medium": [
-  "filter: blur(8px)"
+  "--ss-blur: blur(8px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:big": [
-  "filter: blur(12px)"
+  "--ss-blur: blur(12px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:giant": [
-  "filter: blur(24px)"
+  "--ss-blur: blur(24px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=blur:vast": [
-  "filter: blur(48px)"
+  "--ss-blur: blur(48px)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=cursor:auto": [
   "cursor: auto"
@@ -2486,15 +2720,19 @@
   "cursor: grabbing"
  ],
  "visual=select:none": [
+  "-webkit-user-select: none",
   "user-select: none"
  ],
  "visual=select:text": [
+  "-webkit-user-select: text",
   "user-select: text"
  ],
  "visual=select:all": [
+  "-webkit-user-select: all",
   "user-select: all"
  ],
  "visual=select:auto": [
+  "-webkit-user-select: auto",
   "user-select: auto"
  ],
  "visual=pointer-events:none": [
@@ -2830,115 +3068,189 @@
   "--ss-gradient-to: 13px"
  ],
  "visual=backdrop-blur:none": [
-  "backdrop-filter: blur(0)"
+  "--ss-backdrop-blur:",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:tiny": [
-  "backdrop-filter: blur(2px)"
+  "--ss-backdrop-blur: blur(2px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:small": [
-  "backdrop-filter: blur(4px)"
+  "--ss-backdrop-blur: blur(4px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:medium": [
-  "backdrop-filter: blur(8px)"
+  "--ss-backdrop-blur: blur(8px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:big": [
-  "backdrop-filter: blur(12px)"
+  "--ss-backdrop-blur: blur(12px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:giant": [
-  "backdrop-filter: blur(24px)"
+  "--ss-backdrop-blur: blur(24px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-blur:vast": [
-  "backdrop-filter: blur(48px)"
+  "--ss-backdrop-blur: blur(48px)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-brightness:dim": [
-  "backdrop-filter: brightness(0.5)"
+  "--ss-backdrop-brightness: brightness(0.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-brightness:dark": [
-  "backdrop-filter: brightness(0.75)"
+  "--ss-backdrop-brightness: brightness(0.75)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-brightness:normal": [
-  "backdrop-filter: brightness(1)"
+  "--ss-backdrop-brightness: brightness(1)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-brightness:bright": [
-  "backdrop-filter: brightness(1.25)"
+  "--ss-backdrop-brightness: brightness(1.25)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-brightness:vivid": [
-  "backdrop-filter: brightness(1.5)"
+  "--ss-backdrop-brightness: brightness(1.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-contrast:low": [
-  "backdrop-filter: contrast(0.5)"
+  "--ss-backdrop-contrast: contrast(0.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-contrast:reduced": [
-  "backdrop-filter: contrast(0.75)"
+  "--ss-backdrop-contrast: contrast(0.75)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-contrast:normal": [
-  "backdrop-filter: contrast(1)"
+  "--ss-backdrop-contrast: contrast(1)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-contrast:high": [
-  "backdrop-filter: contrast(1.25)"
+  "--ss-backdrop-contrast: contrast(1.25)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-contrast:max": [
-  "backdrop-filter: contrast(1.5)"
+  "--ss-backdrop-contrast: contrast(1.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-grayscale:none": [
-  "backdrop-filter: grayscale(0%)"
+  "--ss-backdrop-grayscale: grayscale(0%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-grayscale:partial": [
-  "backdrop-filter: grayscale(50%)"
+  "--ss-backdrop-grayscale: grayscale(50%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-grayscale:full": [
-  "backdrop-filter: grayscale(100%)"
+  "--ss-backdrop-grayscale: grayscale(100%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-hue-rotate:0": [
-  "backdrop-filter: hue-rotate(0deg)"
+  "--ss-backdrop-hue-rotate: hue-rotate(0deg)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-hue-rotate:90": [
-  "backdrop-filter: hue-rotate(90deg)"
+  "--ss-backdrop-hue-rotate: hue-rotate(90deg)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-hue-rotate:180": [
-  "backdrop-filter: hue-rotate(180deg)"
+  "--ss-backdrop-hue-rotate: hue-rotate(180deg)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-invert:none": [
-  "backdrop-filter: invert(0%)"
+  "--ss-backdrop-invert: invert(0%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-invert:partial": [
-  "backdrop-filter: invert(50%)"
+  "--ss-backdrop-invert: invert(50%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-invert:full": [
-  "backdrop-filter: invert(100%)"
+  "--ss-backdrop-invert: invert(100%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-opacity:0": [
-  "backdrop-filter: opacity(0)"
+  "--ss-backdrop-opacity: opacity(0)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-opacity:50": [
-  "backdrop-filter: opacity(0.5)"
+  "--ss-backdrop-opacity: opacity(0.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-opacity:100": [
-  "backdrop-filter: opacity(1)"
+  "--ss-backdrop-opacity: opacity(1)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-saturate:none": [
-  "backdrop-filter: saturate(0)"
+  "--ss-backdrop-saturate: saturate(0)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-saturate:low": [
-  "backdrop-filter: saturate(0.5)"
+  "--ss-backdrop-saturate: saturate(0.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-saturate:normal": [
-  "backdrop-filter: saturate(1)"
+  "--ss-backdrop-saturate: saturate(1)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-saturate:high": [
-  "backdrop-filter: saturate(1.5)"
+  "--ss-backdrop-saturate: saturate(1.5)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-saturate:vivid": [
-  "backdrop-filter: saturate(2)"
+  "--ss-backdrop-saturate: saturate(2)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-sepia:none": [
-  "backdrop-filter: sepia(0%)"
+  "--ss-backdrop-sepia: sepia(0%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-sepia:partial": [
-  "backdrop-filter: sepia(50%)"
+  "--ss-backdrop-sepia: sepia(50%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=backdrop-sepia:full": [
-  "backdrop-filter: sepia(100%)"
+  "--ss-backdrop-sepia: sepia(100%)",
+  "-webkit-backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)",
+  "backdrop-filter: var(--ss-backdrop-blur,) var(--ss-backdrop-brightness,) var(--ss-backdrop-contrast,) var(--ss-backdrop-grayscale,) var(--ss-backdrop-hue-rotate,) var(--ss-backdrop-invert,) var(--ss-backdrop-opacity,) var(--ss-backdrop-saturate,) var(--ss-backdrop-sepia,)"
  ],
  "visual=scroll-behavior:auto": [
   "scroll-behavior: auto"
@@ -3242,12 +3554,15 @@
   "word-break: keep-all"
  ],
  "visual=hyphens:none": [
+  "-webkit-hyphens: none",
   "hyphens: none"
  ],
  "visual=hyphens:manual": [
+  "-webkit-hyphens: manual",
   "hyphens: manual"
  ],
  "visual=hyphens:auto": [
+  "-webkit-hyphens: auto",
   "hyphens: auto"
  ],
  "visual=indent:0": [
@@ -3364,13 +3679,13 @@
   "text-shadow: none"
  ],
  "visual=text-shadow:small": [
-  "text-shadow: 0 1px 2px rgba(0,0,0,0.1)"
+  "text-shadow: 0 1px 2px var(--ss-text-shadow-color, rgba(0,0,0,0.1))"
  ],
  "visual=text-shadow:medium": [
-  "text-shadow: 0 2px 4px rgba(0,0,0,0.15)"
+  "text-shadow: 0 2px 4px var(--ss-text-shadow-color, rgba(0,0,0,0.15))"
  ],
  "visual=text-shadow:big": [
-  "text-shadow: 0 4px 8px rgba(0,0,0,0.2)"
+  "text-shadow: 0 4px 8px var(--ss-text-shadow-color, rgba(0,0,0,0.2))"
  ],
  "visual=normal-nums": [
   "font-variant-numeric: normal"
@@ -3532,108 +3847,139 @@
  "visual=hover:odd:": null,
  "visual=hover:even:": null,
  "visual=brightness:dim": [
-  "filter: brightness(0.5)"
+  "--ss-brightness: brightness(0.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=brightness:dark": [
-  "filter: brightness(0.75)"
+  "--ss-brightness: brightness(0.75)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=brightness:normal": [
-  "filter: brightness(1)"
+  "--ss-brightness: brightness(1)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=brightness:bright": [
-  "filter: brightness(1.25)"
+  "--ss-brightness: brightness(1.25)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=brightness:vivid": [
-  "filter: brightness(1.5)"
+  "--ss-brightness: brightness(1.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=contrast:low": [
-  "filter: contrast(0.5)"
+  "--ss-contrast: contrast(0.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=contrast:reduced": [
-  "filter: contrast(0.75)"
+  "--ss-contrast: contrast(0.75)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=contrast:normal": [
-  "filter: contrast(1)"
+  "--ss-contrast: contrast(1)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=contrast:high": [
-  "filter: contrast(1.25)"
+  "--ss-contrast: contrast(1.25)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=contrast:max": [
-  "filter: contrast(1.5)"
+  "--ss-contrast: contrast(1.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=grayscale:none": [
-  "filter: grayscale(0%)"
+  "--ss-grayscale: grayscale(0%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=grayscale:partial": [
-  "filter: grayscale(50%)"
+  "--ss-grayscale: grayscale(50%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=grayscale:full": [
-  "filter: grayscale(100%)"
+  "--ss-grayscale: grayscale(100%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=hue-rotate:0": [
-  "filter: hue-rotate(0deg)"
+  "--ss-hue-rotate: hue-rotate(0deg)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=hue-rotate:90": [
-  "filter: hue-rotate(90deg)"
+  "--ss-hue-rotate: hue-rotate(90deg)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=hue-rotate:180": [
-  "filter: hue-rotate(180deg)"
+  "--ss-hue-rotate: hue-rotate(180deg)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=invert:none": [
-  "filter: invert(0%)"
+  "--ss-invert: invert(0%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=invert:partial": [
-  "filter: invert(50%)"
+  "--ss-invert: invert(50%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=invert:full": [
-  "filter: invert(100%)"
+  "--ss-invert: invert(100%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=saturate:none": [
-  "filter: saturate(0)"
+  "--ss-saturate: saturate(0)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=saturate:low": [
-  "filter: saturate(0.5)"
+  "--ss-saturate: saturate(0.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=saturate:normal": [
-  "filter: saturate(1)"
+  "--ss-saturate: saturate(1)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=saturate:high": [
-  "filter: saturate(1.5)"
+  "--ss-saturate: saturate(1.5)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=saturate:vivid": [
-  "filter: saturate(2)"
+  "--ss-saturate: saturate(2)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=sepia:none": [
-  "filter: sepia(0%)"
+  "--ss-sepia: sepia(0%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=sepia:partial": [
-  "filter: sepia(50%)"
+  "--ss-sepia: sepia(50%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=sepia:full": [
-  "filter: sepia(100%)"
+  "--ss-sepia: sepia(100%)",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:none": [
-  "filter: none"
+  "--ss-drop-shadow:",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:tiny": [
-  "filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05))"
+  "--ss-drop-shadow: drop-shadow(0 1px 1px var(--ss-drop-shadow-color, rgba(0,0,0,0.05)))",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:small": [
-  "filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)) drop-shadow(0 1px 1px rgba(0,0,0,0.06))"
+  "--ss-drop-shadow: drop-shadow(0 1px 2px var(--ss-drop-shadow-color, rgba(0,0,0,0.1))) drop-shadow(0 1px 1px var(--ss-drop-shadow-color, rgba(0,0,0,0.06)))",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:medium": [
-  "filter: drop-shadow(0 4px 3px rgba(0,0,0,0.07)) drop-shadow(0 2px 2px rgba(0,0,0,0.06))"
+  "--ss-drop-shadow: drop-shadow(0 4px 3px var(--ss-drop-shadow-color, rgba(0,0,0,0.07))) drop-shadow(0 2px 2px var(--ss-drop-shadow-color, rgba(0,0,0,0.06)))",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:big": [
-  "filter: drop-shadow(0 10px 8px rgba(0,0,0,0.04)) drop-shadow(0 4px 3px rgba(0,0,0,0.1))"
+  "--ss-drop-shadow: drop-shadow(0 10px 8px var(--ss-drop-shadow-color, rgba(0,0,0,0.04))) drop-shadow(0 4px 3px var(--ss-drop-shadow-color, rgba(0,0,0,0.1)))",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=drop-shadow:giant": [
-  "filter: drop-shadow(0 20px 13px rgba(0,0,0,0.03)) drop-shadow(0 8px 5px rgba(0,0,0,0.08))"
+  "--ss-drop-shadow: drop-shadow(0 20px 13px var(--ss-drop-shadow-color, rgba(0,0,0,0.03))) drop-shadow(0 8px 5px var(--ss-drop-shadow-color, rgba(0,0,0,0.08)))",
+  "filter: var(--ss-blur,) var(--ss-brightness,) var(--ss-contrast,) var(--ss-grayscale,) var(--ss-hue-rotate,) var(--ss-invert,) var(--ss-saturate,) var(--ss-sepia,) var(--ss-drop-shadow,)"
  ],
  "visual=transition:none": [
-  "transition-duration: 150ms",
-  "transition-property: none",
-  "transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1)"
+  "transition-property: none"
  ],
  "visual=transition:all": [
   "transition-duration: 150ms",
@@ -3642,7 +3988,7 @@
  ],
  "visual=transition:colors": [
   "transition-duration: 150ms",
-  "transition-property: color, background-color, border-color, text-decoration-color, fill, stroke",
+  "transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to",
   "transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1)"
  ],
  "visual=transition:opacity": [
@@ -3657,7 +4003,7 @@
  ],
  "visual=transition:transform": [
   "transition-duration: 150ms",
-  "transition-property: transform",
+  "transition-property: transform, translate, scale, rotate",
   "transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1)"
  ],
  "visual=duration:instant": [
@@ -4055,645 +4401,758 @@
  ],
  "visual=border:primary": [
   "border-color: var(--c-primary)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:primary": [
   "border-top-color: var(--c-primary)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:primary": [
   "border-bottom-color: var(--c-primary)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:primary": [
   "border-left-color: var(--c-primary)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:primary": [
   "border-right-color: var(--c-primary)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:primary": [
   "border-left-color: var(--c-primary)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-primary)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:primary": [
   "border-bottom-color: var(--c-primary)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-primary)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border:gray-300": [
   "border-color: var(--c-gray-300)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:gray-300": [
   "border-top-color: var(--c-gray-300)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:gray-300": [
   "border-bottom-color: var(--c-gray-300)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:gray-300": [
   "border-left-color: var(--c-gray-300)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:gray-300": [
   "border-right-color: var(--c-gray-300)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:gray-300": [
   "border-left-color: var(--c-gray-300)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-gray-300)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:gray-300": [
   "border-bottom-color: var(--c-gray-300)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-gray-300)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border:danger": [
   "border-color: var(--c-danger)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:danger": [
   "border-top-color: var(--c-danger)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:danger": [
   "border-bottom-color: var(--c-danger)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:danger": [
   "border-left-color: var(--c-danger)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:danger": [
   "border-right-color: var(--c-danger)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:danger": [
   "border-left-color: var(--c-danger)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-danger)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:danger": [
   "border-bottom-color: var(--c-danger)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-danger)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border:white": [
   "border-color: var(--c-white)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:black": [
   "border-color: var(--c-black)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:blue-500": [
   "border-color: var(--c-blue-500)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:gray-100": [
   "border-color: var(--c-gray-100)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:transparent": [
   "border-color: transparent",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:current": [
   "border-color: currentColor",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:primary/50": [
   "border-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border:[13px]": [
   "border-color: 13px",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:white": [
   "border-top-color: var(--c-white)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:black": [
   "border-top-color: var(--c-black)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:blue-500": [
   "border-top-color: var(--c-blue-500)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:gray-100": [
   "border-top-color: var(--c-gray-100)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:transparent": [
   "border-top-color: transparent",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:current": [
   "border-top-color: currentColor",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:primary/50": [
   "border-top-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-t:[13px]": [
   "border-top-color: 13px",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:white": [
   "border-bottom-color: var(--c-white)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:black": [
   "border-bottom-color: var(--c-black)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:blue-500": [
   "border-bottom-color: var(--c-blue-500)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:gray-100": [
   "border-bottom-color: var(--c-gray-100)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:transparent": [
   "border-bottom-color: transparent",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:current": [
   "border-bottom-color: currentColor",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:primary/50": [
   "border-bottom-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-b:[13px]": [
   "border-bottom-color: 13px",
-  "border-bottom-style: solid"
+  "border-bottom-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:white": [
   "border-left-color: var(--c-white)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:black": [
   "border-left-color: var(--c-black)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:blue-500": [
   "border-left-color: var(--c-blue-500)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:gray-100": [
   "border-left-color: var(--c-gray-100)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:transparent": [
   "border-left-color: transparent",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:current": [
   "border-left-color: currentColor",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:primary/50": [
   "border-left-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-l:[13px]": [
   "border-left-color: 13px",
-  "border-left-style: solid"
+  "border-left-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:white": [
   "border-right-color: var(--c-white)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:black": [
   "border-right-color: var(--c-black)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:blue-500": [
   "border-right-color: var(--c-blue-500)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:gray-100": [
   "border-right-color: var(--c-gray-100)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:transparent": [
   "border-right-color: transparent",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:current": [
   "border-right-color: currentColor",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:primary/50": [
   "border-right-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-r:[13px]": [
   "border-right-color: 13px",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:white": [
   "border-left-color: var(--c-white)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-white)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:black": [
   "border-left-color: var(--c-black)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-black)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:blue-500": [
   "border-left-color: var(--c-blue-500)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-blue-500)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:gray-100": [
   "border-left-color: var(--c-gray-100)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-gray-100)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:transparent": [
   "border-left-color: transparent",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: transparent",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:current": [
   "border-left-color: currentColor",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: currentColor",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:primary/50": [
   "border-left-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-x:[13px]": [
   "border-left-color: 13px",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: 13px",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:white": [
   "border-bottom-color: var(--c-white)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-white)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:black": [
   "border-bottom-color: var(--c-black)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-black)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:blue-500": [
   "border-bottom-color: var(--c-blue-500)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-blue-500)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:gray-100": [
   "border-bottom-color: var(--c-gray-100)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-gray-100)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:transparent": [
   "border-bottom-color: transparent",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: transparent",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:current": [
   "border-bottom-color: currentColor",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: currentColor",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:primary/50": [
   "border-bottom-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-y:[13px]": [
   "border-bottom-color: 13px",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: 13px",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=border-w:none": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-none)"
  ],
  "visual=border-t-w:none": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-none)"
  ],
  "visual=border-b-w:none": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-none)"
  ],
  "visual=border-l-w:none": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-none)"
  ],
  "visual=border-r-w:none": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-none)"
  ],
  "visual=border-x-w:none": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-none)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-none)"
  ],
  "visual=border-y-w:none": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-none)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-none)"
  ],
  "visual=border-w:thin": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-thin)"
  ],
  "visual=border-t-w:thin": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-thin)"
  ],
  "visual=border-b-w:thin": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-thin)"
  ],
  "visual=border-l-w:thin": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-thin)"
  ],
  "visual=border-r-w:thin": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-thin)"
  ],
  "visual=border-x-w:thin": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-thin)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-thin)"
  ],
  "visual=border-y-w:thin": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-thin)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-thin)"
  ],
  "visual=border-w:regular": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-regular)"
  ],
  "visual=border-t-w:regular": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-regular)"
  ],
  "visual=border-b-w:regular": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-regular)"
  ],
  "visual=border-l-w:regular": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-regular)"
  ],
  "visual=border-r-w:regular": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-regular)"
  ],
  "visual=border-x-w:regular": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-regular)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-regular)"
  ],
  "visual=border-y-w:regular": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-regular)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-regular)"
  ],
  "visual=border-w:thick": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-thick)"
  ],
  "visual=border-t-w:thick": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-thick)"
  ],
  "visual=border-b-w:thick": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-thick)"
  ],
  "visual=border-l-w:thick": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-thick)"
  ],
  "visual=border-r-w:thick": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-thick)"
  ],
  "visual=border-x-w:thick": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-thick)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-thick)"
  ],
  "visual=border-y-w:thick": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-thick)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-thick)"
  ],
  "visual=border-w:tiny": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-tiny)"
  ],
  "visual=border-w:small": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-small)"
  ],
  "visual=border-w:medium": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-medium)"
  ],
  "visual=border-w:big": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-big)"
  ],
  "visual=border-w:giant": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-giant)"
  ],
  "visual=border-w:vast": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-vast)"
  ],
  "visual=border-w:small-2x": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: var(--s-small-2x)"
  ],
  "visual=border-w:[13px]": [
+  "border-style: var(--ss-border-style, solid)",
   "border-width: 13px"
  ],
  "visual=border-t-w:tiny": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-tiny)"
  ],
  "visual=border-t-w:small": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-small)"
  ],
  "visual=border-t-w:medium": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-medium)"
  ],
  "visual=border-t-w:big": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-big)"
  ],
  "visual=border-t-w:giant": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-giant)"
  ],
  "visual=border-t-w:vast": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-vast)"
  ],
  "visual=border-t-w:small-2x": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-small-2x)"
  ],
  "visual=border-t-w:[13px]": [
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: 13px"
  ],
  "visual=border-b-w:tiny": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-tiny)"
  ],
  "visual=border-b-w:small": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-small)"
  ],
  "visual=border-b-w:medium": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-medium)"
  ],
  "visual=border-b-w:big": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-big)"
  ],
  "visual=border-b-w:giant": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-giant)"
  ],
  "visual=border-b-w:vast": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-vast)"
  ],
  "visual=border-b-w:small-2x": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-small-2x)"
  ],
  "visual=border-b-w:[13px]": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: 13px"
  ],
  "visual=border-l-w:tiny": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-tiny)"
  ],
  "visual=border-l-w:small": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-small)"
  ],
  "visual=border-l-w:medium": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-medium)"
  ],
  "visual=border-l-w:big": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-big)"
  ],
  "visual=border-l-w:giant": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-giant)"
  ],
  "visual=border-l-w:vast": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-vast)"
  ],
  "visual=border-l-w:small-2x": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-small-2x)"
  ],
  "visual=border-l-w:[13px]": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: 13px"
  ],
  "visual=border-r-w:tiny": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-tiny)"
  ],
  "visual=border-r-w:small": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-small)"
  ],
  "visual=border-r-w:medium": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-medium)"
  ],
  "visual=border-r-w:big": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-big)"
  ],
  "visual=border-r-w:giant": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-giant)"
  ],
  "visual=border-r-w:vast": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-vast)"
  ],
  "visual=border-r-w:small-2x": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-small-2x)"
  ],
  "visual=border-r-w:[13px]": [
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: 13px"
  ],
  "visual=border-x-w:tiny": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-tiny)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-tiny)"
  ],
  "visual=border-x-w:small": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-small)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-small)"
  ],
  "visual=border-x-w:medium": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-medium)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-medium)"
  ],
  "visual=border-x-w:big": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-big)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-big)"
  ],
  "visual=border-x-w:giant": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-giant)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-giant)"
  ],
  "visual=border-x-w:vast": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-vast)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-vast)"
  ],
  "visual=border-x-w:small-2x": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: var(--s-small-2x)",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: var(--s-small-2x)"
  ],
  "visual=border-x-w:[13px]": [
+  "border-left-style: var(--ss-border-style, solid)",
   "border-left-width: 13px",
+  "border-right-style: var(--ss-border-style, solid)",
   "border-right-width: 13px"
  ],
  "visual=border-y-w:tiny": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-tiny)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-tiny)"
  ],
  "visual=border-y-w:small": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-small)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-small)"
  ],
  "visual=border-y-w:medium": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-medium)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-medium)"
  ],
  "visual=border-y-w:big": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-big)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-big)"
  ],
  "visual=border-y-w:giant": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-giant)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-giant)"
  ],
  "visual=border-y-w:vast": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-vast)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-vast)"
  ],
  "visual=border-y-w:small-2x": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: var(--s-small-2x)",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: var(--s-small-2x)"
  ],
  "visual=border-y-w:[13px]": [
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-bottom-width: 13px",
+  "border-top-style: var(--ss-border-style, solid)",
   "border-top-width: 13px"
  ],
  "visual=border-style:solid": [
+  "--ss-border-style: solid",
   "border-style: solid"
  ],
  "visual=border-style:dashed": [
+  "--ss-border-style: dashed",
   "border-style: dashed"
  ],
  "visual=border-style:dotted": [
+  "--ss-border-style: dotted",
   "border-style: dotted"
  ],
  "visual=border-style:double": [
+  "--ss-border-style: double",
   "border-style: double"
  ],
  "visual=border-style:none": [
+  "--ss-border-style: none",
   "border-style: none"
  ],
  "visual=outline-w:none": [
@@ -4822,27 +5281,33 @@
   "outline-style: none"
  ],
  "visual=ring:none": [
-  "box-shadow: 0 0 #0000"
+  "--ss-ring-shadow: 0 0 #0000",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring:thin": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 1px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring:regular": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 2px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring:small": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 4px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring:medium": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 6px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring:big": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 8px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=ring-color:primary": [
   "--ss-ring-color: var(--c-primary)"
@@ -4872,371 +5337,415 @@
   "--ss-ring-color: 13px"
  ],
  "visual=ring-offset:0": [
+  "--ss-ring-offset-shadow: var(--ring-inset,) 0 0 0 var(--ss-ring-offset-width) var(--ss-ring-offset-color, #fff)",
   "--ss-ring-offset-width: 0px"
  ],
  "visual=ring-offset:2": [
+  "--ss-ring-offset-shadow: var(--ring-inset,) 0 0 0 var(--ss-ring-offset-width) var(--ss-ring-offset-color, #fff)",
   "--ss-ring-offset-width: 2px"
  ],
  "visual=ring-offset:4": [
+  "--ss-ring-offset-shadow: var(--ring-inset,) 0 0 0 var(--ss-ring-offset-width) var(--ss-ring-offset-color, #fff)",
   "--ss-ring-offset-width: 4px"
  ],
  "visual=divide:primary": [
   "border-color: var(--c-primary)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:primary": [
   "border-left-color: var(--c-primary)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-primary)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:primary": [
   "border-bottom-color: var(--c-primary)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-primary)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:gray-300": [
   "border-color: var(--c-gray-300)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:gray-300": [
   "border-left-color: var(--c-gray-300)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-gray-300)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:gray-300": [
   "border-bottom-color: var(--c-gray-300)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-gray-300)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:danger": [
   "border-color: var(--c-danger)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:danger": [
   "border-left-color: var(--c-danger)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-danger)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:danger": [
   "border-bottom-color: var(--c-danger)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-danger)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:white": [
   "border-color: var(--c-white)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:black": [
   "border-color: var(--c-black)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:blue-500": [
   "border-color: var(--c-blue-500)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:gray-100": [
   "border-color: var(--c-gray-100)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:transparent": [
   "border-color: transparent",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:current": [
   "border-color: currentColor",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:primary/50": [
   "border-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide:[13px]": [
   "border-color: 13px",
-  "border-style: solid"
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:white": [
   "border-left-color: var(--c-white)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-white)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:black": [
   "border-left-color: var(--c-black)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-black)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:blue-500": [
   "border-left-color: var(--c-blue-500)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-blue-500)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:gray-100": [
   "border-left-color: var(--c-gray-100)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: var(--c-gray-100)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:transparent": [
   "border-left-color: transparent",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: transparent",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:current": [
   "border-left-color: currentColor",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: currentColor",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:primary/50": [
   "border-left-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x:[13px]": [
   "border-left-color: 13px",
-  "border-left-style: solid",
+  "border-left-style: var(--ss-border-style, solid)",
   "border-right-color: 13px",
-  "border-right-style: solid"
+  "border-right-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:white": [
   "border-bottom-color: var(--c-white)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-white)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:black": [
   "border-bottom-color: var(--c-black)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-black)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:blue-500": [
   "border-bottom-color: var(--c-blue-500)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-blue-500)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:gray-100": [
   "border-bottom-color: var(--c-gray-100)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: var(--c-gray-100)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:transparent": [
   "border-bottom-color: transparent",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: transparent",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:current": [
   "border-bottom-color: currentColor",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: currentColor",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:primary/50": [
   "border-bottom-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: color-mix(in srgb, var(--c-primary) 50%, transparent)",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y:[13px]": [
   "border-bottom-color: 13px",
-  "border-bottom-style: solid",
+  "border-bottom-style: var(--ss-border-style, solid)",
   "border-top-color: 13px",
-  "border-top-style: solid"
+  "border-top-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:none": [
-  "border-bottom-width: calc(var(--s-none) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-none) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-none) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-none) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-none) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-none) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-none) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-none) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:none": [
-  "border-left-width: calc(var(--s-none) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-none) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-none) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-none) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:none": [
-  "border-bottom-width: calc(var(--s-none) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-none) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-none) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-none) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:thin": [
-  "border-bottom-width: calc(var(--s-thin) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-thin) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-thin) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-thin) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-thin) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-thin) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:thin": [
-  "border-left-width: calc(var(--s-thin) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-thin) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-thin) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:thin": [
-  "border-bottom-width: calc(var(--s-thin) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-thin) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-thin) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-thin) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:regular": [
-  "border-bottom-width: calc(var(--s-regular) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-regular) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-regular) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-regular) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-regular) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-regular) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-regular) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-regular) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:regular": [
-  "border-left-width: calc(var(--s-regular) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-regular) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-regular) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-regular) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:regular": [
-  "border-bottom-width: calc(var(--s-regular) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-regular) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-regular) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-regular) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:thick": [
-  "border-bottom-width: calc(var(--s-thick) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-thick) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-thick) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-thick) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-thick) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-thick) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-thick) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-thick) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:thick": [
-  "border-left-width: calc(var(--s-thick) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-thick) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-thick) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-thick) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:thick": [
-  "border-bottom-width: calc(var(--s-thick) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-thick) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-thick) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-thick) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:tiny": [
-  "border-bottom-width: calc(var(--s-tiny) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-tiny) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-tiny) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-tiny) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-tiny) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-tiny) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-tiny) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-tiny) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:small": [
-  "border-bottom-width: calc(var(--s-small) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-small) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-small) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-small) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-small) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-small) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-small) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-small) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:medium": [
-  "border-bottom-width: calc(var(--s-medium) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-medium) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-medium) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-medium) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-medium) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-medium) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-medium) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-medium) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:big": [
-  "border-bottom-width: calc(var(--s-big) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-big) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-big) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-big) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-big) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-big) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-big) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-big) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:giant": [
-  "border-bottom-width: calc(var(--s-giant) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-giant) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-giant) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-giant) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-giant) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-giant) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-giant) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-giant) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:vast": [
-  "border-bottom-width: calc(var(--s-vast) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-vast) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-vast) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-vast) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-vast) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-vast) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-vast) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-vast) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:small-2x": [
-  "border-bottom-width: calc(var(--s-small-2x) * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(var(--s-small-2x) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-small-2x) * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(var(--s-small-2x) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-small-2x) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-small-2x) * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(var(--s-small-2x) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-small-2x) * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-w:[13px]": [
-  "border-bottom-width: calc(13px * var(--ss-divide-y-reverse))",
-  "border-left-width: calc(13px * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(13px * var(--ss-divide-x-reverse))",
-  "border-top-width: calc(13px * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(13px * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(13px * var(--ss-divide-y-reverse, 0))",
+  "border-inline-end-width: calc(13px * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(13px * var(--ss-divide-x-reverse, 0))",
+  "border-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:tiny": [
-  "border-left-width: calc(var(--s-tiny) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-tiny) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-tiny) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-tiny) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:small": [
-  "border-left-width: calc(var(--s-small) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-small) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-small) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-small) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:medium": [
-  "border-left-width: calc(var(--s-medium) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-medium) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-medium) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-medium) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:big": [
-  "border-left-width: calc(var(--s-big) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-big) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-big) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-big) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:giant": [
-  "border-left-width: calc(var(--s-giant) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-giant) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-giant) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-giant) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:vast": [
-  "border-left-width: calc(var(--s-vast) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-vast) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-vast) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-vast) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:small-2x": [
-  "border-left-width: calc(var(--s-small-2x) * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(var(--s-small-2x) * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(var(--s-small-2x) * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(var(--s-small-2x) * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-x-w:[13px]": [
-  "border-left-width: calc(13px * (1 - var(--ss-divide-x-reverse)))",
-  "border-right-width: calc(13px * var(--ss-divide-x-reverse))"
+  "border-inline-end-width: calc(13px * calc(1 - var(--ss-divide-x-reverse, 0)))",
+  "border-inline-start-width: calc(13px * var(--ss-divide-x-reverse, 0))",
+  "border-inline-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:tiny": [
-  "border-bottom-width: calc(var(--s-tiny) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-tiny) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-tiny) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-tiny) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:small": [
-  "border-bottom-width: calc(var(--s-small) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-small) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-small) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-small) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:medium": [
-  "border-bottom-width: calc(var(--s-medium) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-medium) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-medium) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-medium) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:big": [
-  "border-bottom-width: calc(var(--s-big) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-big) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-big) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-big) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:giant": [
-  "border-bottom-width: calc(var(--s-giant) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-giant) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-giant) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-giant) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:vast": [
-  "border-bottom-width: calc(var(--s-vast) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-vast) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-vast) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-vast) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:small-2x": [
-  "border-bottom-width: calc(var(--s-small-2x) * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(var(--s-small-2x) * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(var(--s-small-2x) * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(var(--s-small-2x) * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-y-w:[13px]": [
-  "border-bottom-width: calc(13px * var(--ss-divide-y-reverse))",
-  "border-top-width: calc(13px * (1 - var(--ss-divide-y-reverse)))"
+  "border-block-end-width: calc(13px * calc(1 - var(--ss-divide-y-reverse, 0)))",
+  "border-block-start-width: calc(13px * var(--ss-divide-y-reverse, 0))",
+  "border-block-style: var(--ss-border-style, solid)"
  ],
  "visual=divide-style:solid": [
+  "--ss-border-style: solid",
   "border-style: solid"
  ],
  "visual=divide-style:dashed": [
+  "--ss-border-style: dashed",
   "border-style: dashed"
  ],
  "visual=divide-style:dotted": [
+  "--ss-border-style: dotted",
   "border-style: dotted"
  ],
  "visual=divide-style:double": [
+  "--ss-border-style: double",
   "border-style: double"
  ],
  "visual=divide-style:none": [
+  "--ss-border-style: none",
   "border-style: none"
  ],
  "visual=divide-x:divide-x:reverse": null,
@@ -5244,64 +5753,84 @@
  "visual=divide-x:divide-y:reverse": null,
  "visual=divide-y:divide-y:reverse": null,
  "visual=space-x:none": [
-  "margin-left: var(--s-none)"
+  "margin-inline-end: calc(var(--s-none) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-none) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:tiny": [
-  "margin-left: var(--s-tiny)"
+  "margin-inline-end: calc(var(--s-tiny) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-tiny) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:small": [
-  "margin-left: var(--s-small)"
+  "margin-inline-end: calc(var(--s-small) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-small) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:medium": [
-  "margin-left: var(--s-medium)"
+  "margin-inline-end: calc(var(--s-medium) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-medium) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:large": [
-  "margin-left: var(--s-large)"
+  "margin-inline-end: calc(var(--s-large) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-large) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:big": [
-  "margin-left: var(--s-big)"
+  "margin-inline-end: calc(var(--s-big) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-big) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:giant": [
-  "margin-left: var(--s-giant)"
+  "margin-inline-end: calc(var(--s-giant) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-giant) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:[13px]": [
-  "margin-left: 13px"
+  "margin-inline-end: calc(13px * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(13px * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-y:none": [
-  "margin-top: var(--s-none)"
+  "margin-block-end: calc(var(--s-none) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-none) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:tiny": [
-  "margin-top: var(--s-tiny)"
+  "margin-block-end: calc(var(--s-tiny) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-tiny) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:small": [
-  "margin-top: var(--s-small)"
+  "margin-block-end: calc(var(--s-small) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-small) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:medium": [
-  "margin-top: var(--s-medium)"
+  "margin-block-end: calc(var(--s-medium) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-medium) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:large": [
-  "margin-top: var(--s-large)"
+  "margin-block-end: calc(var(--s-large) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-large) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:big": [
-  "margin-top: var(--s-big)"
+  "margin-block-end: calc(var(--s-big) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-big) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:giant": [
-  "margin-top: var(--s-giant)"
+  "margin-block-end: calc(var(--s-giant) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-giant) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:[13px]": [
-  "margin-top: 13px"
+  "margin-block-end: calc(13px * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(13px * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-x:vast": [
-  "margin-left: var(--s-vast)"
+  "margin-inline-end: calc(var(--s-vast) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-vast) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-x:small-2x": [
-  "margin-left: var(--s-small-2x)"
+  "margin-inline-end: calc(var(--s-small-2x) * calc(1 - var(--ss-space-x-reverse, 0)))",
+  "margin-inline-start: calc(var(--s-small-2x) * var(--ss-space-x-reverse, 0))"
  ],
  "visual=space-y:vast": [
-  "margin-top: var(--s-vast)"
+  "margin-block-end: calc(var(--s-vast) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-vast) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=space-y:small-2x": [
-  "margin-top: var(--s-small-2x)"
+  "margin-block-end: calc(var(--s-small-2x) * calc(1 - var(--ss-space-y-reverse, 0)))",
+  "margin-block-start: calc(var(--s-small-2x) * var(--ss-space-y-reverse, 0))"
  ],
  "visual=fill:none": [
   "fill: none"
@@ -5417,6 +5946,192 @@
  "visual=writing-mode:sideways-lr": [
   "writing-mode: sideways-lr"
  ],
+ "visual=shadow-color:small": null,
+ "visual=shadow-color:medium": null,
+ "visual=shadow-color:big": null,
+ "visual=inset-shadow:small": [
+  "--ss-inset-shadow: inset 0 1px var(--ss-inset-shadow-color, rgb(0 0 0 / 0.05))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
+ ],
+ "visual=inset-shadow:medium": [
+  "--ss-inset-shadow: inset 0 1px 1px var(--ss-inset-shadow-color, rgb(0 0 0 / 0.05))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
+ ],
+ "visual=inset-shadow:big": [
+  "--ss-inset-shadow: inset 0 2px 4px var(--ss-inset-shadow-color, rgb(0 0 0 / 0.05))",
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
+ ],
+ "visual=inset-ring:small": null,
+ "visual=inset-ring:medium": null,
+ "visual=inset-ring:big": null,
+ "visual=text-shadow-color:small": null,
+ "visual=text-shadow-color:medium": null,
+ "visual=text-shadow-color:big": null,
+ "visual=drop-shadow-color:small": null,
+ "visual=drop-shadow-color:medium": null,
+ "visual=drop-shadow-color:big": null,
+ "visual=filter:small": null,
+ "visual=filter:medium": null,
+ "visual=filter:big": null,
+ "visual=border-s:small": null,
+ "visual=border-s:medium": null,
+ "visual=border-s:big": null,
+ "visual=border-e:small": null,
+ "visual=border-e:medium": null,
+ "visual=border-e:big": null,
+ "visual=border-bs:small": null,
+ "visual=border-bs:medium": null,
+ "visual=border-bs:big": null,
+ "visual=border-be:small": null,
+ "visual=border-be:medium": null,
+ "visual=border-be:big": null,
+ "visual=rounded-s:small": [
+  "border-end-start-radius: var(--r-small)",
+  "border-start-start-radius: var(--r-small)"
+ ],
+ "visual=rounded-s:medium": [
+  "border-end-start-radius: var(--r-medium)",
+  "border-start-start-radius: var(--r-medium)"
+ ],
+ "visual=rounded-s:big": [
+  "border-end-start-radius: var(--r-big)",
+  "border-start-start-radius: var(--r-big)"
+ ],
+ "visual=rounded-e:small": [
+  "border-end-end-radius: var(--r-small)",
+  "border-start-end-radius: var(--r-small)"
+ ],
+ "visual=rounded-e:medium": [
+  "border-end-end-radius: var(--r-medium)",
+  "border-start-end-radius: var(--r-medium)"
+ ],
+ "visual=rounded-e:big": [
+  "border-end-end-radius: var(--r-big)",
+  "border-start-end-radius: var(--r-big)"
+ ],
+ "visual=rounded-ss:small": [
+  "border-start-start-radius: var(--r-small)"
+ ],
+ "visual=rounded-ss:medium": [
+  "border-start-start-radius: var(--r-medium)"
+ ],
+ "visual=rounded-ss:big": [
+  "border-start-start-radius: var(--r-big)"
+ ],
+ "visual=rounded-se:small": [
+  "border-start-end-radius: var(--r-small)"
+ ],
+ "visual=rounded-se:medium": [
+  "border-start-end-radius: var(--r-medium)"
+ ],
+ "visual=rounded-se:big": [
+  "border-start-end-radius: var(--r-big)"
+ ],
+ "visual=rounded-es:small": [
+  "border-end-start-radius: var(--r-small)"
+ ],
+ "visual=rounded-es:medium": [
+  "border-end-start-radius: var(--r-medium)"
+ ],
+ "visual=rounded-es:big": [
+  "border-end-start-radius: var(--r-big)"
+ ],
+ "visual=rounded-ee:small": [
+  "border-end-end-radius: var(--r-small)"
+ ],
+ "visual=rounded-ee:medium": [
+  "border-end-end-radius: var(--r-medium)"
+ ],
+ "visual=rounded-ee:big": [
+  "border-end-end-radius: var(--r-big)"
+ ],
+ "visual=font-stretch:small": [
+  "font-stretch: small"
+ ],
+ "visual=font-stretch:medium": [
+  "font-stretch: medium"
+ ],
+ "visual=font-stretch:big": [
+  "font-stretch: big"
+ ],
+ "visual=font-features:small": null,
+ "visual=font-features:medium": null,
+ "visual=font-features:big": null,
+ "visual=font-family:small": [
+  "font-family: small"
+ ],
+ "visual=font-family:medium": [
+  "font-family: medium"
+ ],
+ "visual=font-family:big": [
+  "font-family: big"
+ ],
+ "visual=tab-size:small": null,
+ "visual=tab-size:medium": null,
+ "visual=tab-size:big": null,
+ "visual=list-image:small": null,
+ "visual=list-image:medium": null,
+ "visual=list-image:big": null,
+ "visual=wrap-anywhere:small": null,
+ "visual=wrap-anywhere:medium": null,
+ "visual=wrap-anywhere:big": null,
+ "visual=diagonal-fractions:small": null,
+ "visual=diagonal-fractions:medium": null,
+ "visual=diagonal-fractions:big": null,
+ "visual=translate:small": [
+  "--ss-translate-x: var(--s-small)",
+  "--ss-translate-y: var(--s-small)",
+  "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0)"
+ ],
+ "visual=translate:medium": [
+  "--ss-translate-x: var(--s-medium)",
+  "--ss-translate-y: var(--s-medium)",
+  "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0)"
+ ],
+ "visual=translate:big": [
+  "--ss-translate-x: var(--s-big)",
+  "--ss-translate-y: var(--s-big)",
+  "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0)"
+ ],
+ "visual=skew:small": null,
+ "visual=skew:medium": null,
+ "visual=skew:big": null,
+ "visual=scale-z:small": null,
+ "visual=scale-z:medium": null,
+ "visual=scale-z:big": null,
+ "visual=zoom:small": null,
+ "visual=zoom:medium": null,
+ "visual=zoom:big": null,
+ "visual=transform-gpu:small": null,
+ "visual=transform-gpu:medium": null,
+ "visual=transform-gpu:big": null,
+ "visual=scrollbar:small": null,
+ "visual=scrollbar:medium": null,
+ "visual=scrollbar:big": null,
+ "visual=scrollbar-thumb:small": null,
+ "visual=scrollbar-thumb:medium": null,
+ "visual=scrollbar-thumb:big": null,
+ "visual=snap-axis:small": null,
+ "visual=snap-axis:medium": null,
+ "visual=snap-axis:big": null,
+ "visual=mask-b-from:small": null,
+ "visual=mask-b-from:medium": null,
+ "visual=mask-b-from:big": null,
+ "visual=mask-x-to:small": null,
+ "visual=mask-x-to:medium": null,
+ "visual=mask-x-to:big": null,
+ "visual=mask-radial-from:small": null,
+ "visual=mask-radial-from:medium": null,
+ "visual=mask-radial-from:big": null,
+ "visual=mask-linear:small": null,
+ "visual=mask-linear:medium": null,
+ "visual=mask-linear:big": null,
+ "visual=mask-conic-from:small": null,
+ "visual=mask-conic-from:medium": null,
+ "visual=mask-conic-from:big": null,
+ "visual=mask-t-from-color:small": null,
+ "visual=mask-t-from-color:medium": null,
+ "visual=mask-t-from-color:big": null,
  "space=tab:p:big": [
   "padding: var(--s-big)"
  ],
@@ -5442,8 +6157,9 @@
   "background-color: var(--c-black)"
  ],
  "visual=focus:ring:small": [
+  "--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor)",
   "--ss-ring-width: 4px",
-  "box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color)"
+  "box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000)"
  ],
  "visual=bg:[#123456]": [
   "background-color: #123456"

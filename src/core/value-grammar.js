@@ -79,7 +79,7 @@ export function validateValue(value) {
  * for container-query variants such as `@md:`).
  */
 const RAW_FORBIDDEN = /[{};<>\\`$\u0000-\u001f\u007f]/;
-const RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9])/;
+const RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9[])/;
 const RAW_TOKEN_MAX = 500;
 
 /**
@@ -96,7 +96,7 @@ export function checkRawToken(raw) {
     const name = c === '\n' || c === '\r' ? 'newline' : c.charCodeAt(0) < 32 ? 'control character' : `"${c}"`;
     return { ok: false, reason: `forbidden character ${name}` };
   }
-  if (raw.includes('@') && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9]/, 'x').replace(/:@(?=[A-Za-z0-9])/g, ':x'))) {
+  if (raw.includes('@') && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9[]/, 'x').replace(/:@(?=[A-Za-z0-9[])/g, ':x'))) {
     return { ok: false, reason: 'forbidden character "@"' };
   }
   return { ok: true };

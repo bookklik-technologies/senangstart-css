@@ -1,0 +1,8 @@
+**
+!package.json
+!extension.cjs
+!projects.cjs
+!dist/runtime.mjs
+!dist/ThirdPartyNotices.txt
+!README.md
+!LICENSE.md

@@ -19,6 +19,12 @@
  * @property {string|false} [aiContext] Override output.aiContext (opt-in side output).
  * @property {string|false} [typescript] Override output.typescript (opt-in side output).
  * @property {boolean} [fresh]          Cache-bust the config import (watch mode).
+ * @property {string} [css]             A user stylesheet to process (Tailwind-style directives:
+ *                                      @senangstart, @theme, @utility, @custom-variant, @source,
+ *                                      @config, @plugin, @apply, @variant, theme(), --spacing() …).
+ *                                      The result's `css` is the processed stylesheet.
+ * @property {string} [cssFrom]         Path of that stylesheet (resolves @source/@config/@plugin).
+ *                                      Given without `css`, the file is read (and watched by watch()).
  *
  * @typedef {import('./cli/lib/diagnostics.js').Diagnostic} Diagnostic
  *
@@ -47,6 +53,13 @@ import { loadConfig as loadConfigInternal, ConfigError, configCandidates, resolv
 import { findFiles, DEFAULT_CONTENT, DEFAULT_IGNORE } from './cli/lib/files.js';
 import { normalizeDiagnostics } from './cli/lib/diagnostics.js';
 import { expandSafelist, emptyTokenSets } from './cli/lib/safelist.js';
+import { extractCSSConfig, applyCSSConfig, applyCSSDirectives, setApplyConverter } from './compiler/directives.js';
+import { convertClasses } from './converter/index.js';
+import { dirname, relative, isAbsolute } from 'path';
+import { pathToFileURL } from 'url';
+import './compiler/index.js';
+
+setApplyConverter(convertClasses);
 
 export { ConfigError };
 
@@ -139,9 +152,44 @@ export async function build(options = {}) {
   const cwd = resolve(options.cwd || process.cwd());
   const warnings = [];
 
+  // 0. Stylesheet directives that configure the build (@config, @theme, @source, …)
+  let cssInput = typeof options.css === 'string' ? options.css : null;
+  if (cssInput === null && typeof options.cssFrom === 'string' && options.cssFrom) {
+    try {
+      cssInput = await fsPromises.readFile(resolve(cwd, options.cssFrom), 'utf-8');
+    } catch (e) {
+      throw new BuildError(`Cannot read input stylesheet ${options.cssFrom}: ${e.message}`, { code: 'READ_INPUT', cause: e });
+    }
+  }
+  const cssDir = options.cssFrom ? dirname(resolve(cwd, options.cssFrom)) : cwd;
+  const cssExt = cssInput !== null ? extractCSSConfig(cssInput) : null;
+  let configOption = options.config;
+  if (cssExt && cssExt.configPath && configOption === undefined) configOption = resolve(cssDir, cssExt.configPath);
+
   // 1. Config
-  const loaded = await loadConfigInternal(options.config, { cwd, fresh: options.fresh === true });
-  const config = applyOverrides(loaded.config, options);
+  const loaded = await loadConfigInternal(configOption, { cwd, fresh: options.fresh === true });
+  let config = applyOverrides(loaded.config, options);
+  if (cssExt) {
+    for (const w of cssExt.warnings) warnings.push({ raw: '', attrType: undefined, code: 'css-directive', message: w, level: 'warning', file: options.cssFrom });
+    if (cssExt.plugins.length) {
+      const plugins = [...(config.plugins || [])];
+      for (const p of cssExt.plugins) {
+        const target = p.startsWith('.') || isAbsolute(p) ? pathToFileURL(resolve(cssDir, p)).href : p;
+        const mod = await import(target);
+        plugins.push(mod.default || mod);
+      }
+      config = { ...config, plugins };
+    }
+    config = applyCSSConfig(config, cssExt);
+    const rel = (p) => {
+      const abs = isAbsolute(p) ? p : resolve(cssDir, p);
+      return relative(cwd, abs).split('\\').join('/') || '.';
+    };
+    if (cssExt.sources.length || cssExt.ignores.length) {
+      config.content = [...(config.content || []), ...cssExt.sources.map(rel), ...cssExt.ignores.map((p) => `!${rel(p)}`)];
+    }
+    if (cssExt.inline.length) config.safelist = [...(config.safelist || []), ...cssExt.inline];
+  }
   for (const w of loaded.warnings) warnings.push({ raw: '', attrType: undefined, code: 'config-warning', message: w, level: 'warning' });
 
   const ignoreInvalid = config.build?.ignoreInvalid === true;
@@ -154,7 +202,7 @@ export async function build(options = {}) {
   });
   const safelistCount = Object.values(safelistSets).reduce((n, s) => n + s.size, 0);
 
-  if (files.length === 0 && safelistCount === 0) {
+  if (files.length === 0 && safelistCount === 0 && cssInput === null) {
     throw new BuildError('No source files found matching content patterns. Aborting build.', {
       code: 'NO_SOURCES', config, configPath: loaded.path
     });
@@ -246,6 +294,15 @@ export async function build(options = {}) {
       d.line = d.line || o.line;
     }
     diagnostics.push(d);
+  }
+
+  // 7b. Stylesheet directives (@senangstart, @apply, @variant, theme(), …)
+  if (cssInput !== null) {
+    const processed = applyCSSDirectives(cssInput, config, { generated: css, themeVars: cssExt.themeVars });
+    css = processed.css;
+    for (const message of processed.errors) {
+      diagnostics.push({ raw: '', attrType: undefined, code: 'css-directive', message, level: ignoreInvalid ? 'warning' : 'error', file: options.cssFrom });
+    }
   }
 
   const errors = diagnostics.filter(d => d.level === 'error');
@@ -412,6 +469,7 @@ export async function watch(options = {}, onResult = () => {}) {
 
     const { paths, ignored } = toWatchPaths(content);
     const targets = [...paths, ...configTargets];
+    if (typeof options.cssFrom === 'string' && options.cssFrom && typeof options.css !== 'string') targets.push(options.cssFrom);
 
     watchedContent = contentKey;
 

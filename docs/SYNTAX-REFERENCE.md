@@ -1,7 +1,7 @@
 # SenangStart CSS - Syntax Reference
 
 > Generated from the utility definitions by `npm run docs:syntax`.
-> Total definitions: 169
+> Total definitions: 186
 
 This document provides a complete reference of all utility syntax patterns in SenangStart CSS.
 
@@ -11,10 +11,10 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Category | Count |
 |----------|-------|
-| Layout | 41 |
-| Space | 6 |
-| Visual | 122 |
-| **Total** | **169** |
+| Layout | 46 |
+| Space | 9 |
+| Visual | 131 |
+| **Total** | **186** |
 
 ---
 
@@ -33,16 +33,19 @@ This document provides a complete reference of all utility syntax patterns in Se
 | columns | `cols:[value]` | Create multi-column layouts |
 | container | `container` | Create a centered container with max-width |
 | display | `[display-value]` | Control the display type of elements |
+| display-extended | `flow-root \| inline-table \| table-caption \| table-column \| table-column-group \| table-header-group \| table-row-group \| table-footer-group` | Additional display types: flow-root (new block formatting context) and the remaining table parts |
 | flex | `flex:[value]` | Flex shorthand property |
 | flex-basis | `basis:[value]` | Set initial size of flex item |
 | flex-direction | `[direction]` | Set the direction of flex items |
 | flex-items | `[flex-item-value]` | Control flex grow and shrink behavior |
 | flex-wrap | `[wrap-value]` | Control how flex items wrap |
 | float-clear | `float:[value]` or `clear:[value]` | Control element floating and clearing |
+| fragmentation | `break-before:[value] break-after:[value] break-inside:[value] box-decoration:[slice\|clone]` | Control page/column breaks and how box decorations render across fragments |
 | grid-auto-flow | `grid-flow:[value]` | Control how auto-placed items flow in grid |
 | grid-auto-sizing | `auto-cols:[value]` or `auto-rows:[value]` | Control size of auto-generated grid tracks |
 | grid-column-span | `col-span:[value]` | Span across grid columns |
 | grid-columns | `grid-cols:[value]` | Define grid template columns |
+| grid-placement | `col:[n\|auto\|full\|span-n] row:[n\|auto\|full\|span-n]` | Shorthand grid-column / grid-row placement (line number, auto, full width or span) |
 | grid-row-span | `row-span:[value]` | Span across grid rows |
 | grid-rows | `grid-rows:[value]` | Define grid template rows |
 | inset | `inset:[value]` or `top:[value]` | Control positioning offsets |
@@ -50,6 +53,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | justify-content | `justify:[value]` | Align items along the main axis |
 | justify-items | `justify-items:[value]` | Align grid items on inline axis |
 | justify-self | `justify-self:[value]` | Align single grid item on inline axis |
+| logical-inset | `inset-{s\|e\|bs\|be}:[value]` | Position offsets on logical sides (inset-inline-start/end, inset-block-start/end) |
 | object-fit | `object:[value]` | Control how media content fits its container |
 | object-position | `object-pos:[value]` | Position replaced element content within container |
 | order | `order:[value]` | Control flex/grid item order |
@@ -59,6 +63,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | place-items | `place-items:[value]` | Shorthand for align-items and justify-items |
 | place-self | `place-self:[value]` | Shorthand for align-self and justify-self |
 | position | `[position-value]` | Set the positioning method |
+| screen-reader | `sr-only \| not-sr-only` | Hide an element visually while keeping it available to screen readers |
 | shorthand-alignment | `[alignment]` | Quick alignment shortcuts |
 | table-layout | `table:[value]` | Control table layout algorithm |
 | visibility | `[visibility-value]` | Control element visibility |
@@ -72,6 +77,9 @@ This document provides a complete reference of all utility syntax patterns in Se
 |------|--------|-------------|
 | gap | `g:[value]` or `g-{axis}:[value]` | Add gap between flex/grid items |
 | height | `h:[value]` | Set element height |
+| logical-margin | `m-{s\|e\|bs\|be}:[value]` | Margin on logical sides that follows writing direction (supports negative values and auto) |
+| logical-padding | `p-{s\|e\|bs\|be}:[value]` | Padding on logical sides (inline start/end, block start/end) that follows writing direction |
+| logical-size | `{inline\|block\|min-inline\|max-inline\|min-block\|max-block}:[value]` | Inline size (width in horizontal writing) and block size (height), with min/max variants |
 | margin | `m:[value]` or `m-{side}:[value]` or `m-{side}:-[value]` | Add margin to elements (prefix value with - for negative) |
 | padding | `p:[value]` or `p-{side}:[value]` | Add padding to elements |
 | size | `size:[value]` | Set width and height simultaneously |
@@ -125,6 +133,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | divide-reverse | `divide-{x\|y}:reverse` | Reverse border side for flex-reverse |
 | divide-style | `divide-style:[value]` | Set divider style |
 | divide-width | `divide-w:[value]` \| `divide-{x\|y}-w:[value]` | Set divider width |
+| effect-colors | `text-shadow-color:[color] drop-shadow-color:[color]` | Recolour text shadows and drop shadows (sizes keep their offsets and blur) |
 | field-sizing | `field-sizing:[value]` | Control form field sizing |
 | fill | `fill:[color]/[opacity]` | Set SVG fill color |
 | filter-blur | `blur:[value]` | Apply blur filter |
@@ -134,6 +143,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | filter-grayscale | `grayscale:[value]` | Apply grayscale filter |
 | filter-hue-rotate | `hue-rotate:[degrees]` | Rotate hue colors |
 | filter-invert | `invert:[value]` | Invert colors |
+| filter-reset | `filter:none backdrop-filter:none filter:[value] backdrop-filter:[value]` | Remove every filter / backdrop filter at once, or set a raw filter list |
 | filter-saturate | `saturate:[value]` | Adjust saturation |
 | filter-sepia | `sepia:[value]` | Apply sepia filter |
 | font-family | `font:[family]` | Set font family |
@@ -143,6 +153,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | font-weight | `font:[weight]` | Set font weight |
 | forced-color-adjust | `forced-color:[value]` | Control forced colors mode behavior |
 | gradient-from | `from:[color]/[opacity]` | Set gradient start color |
+| gradient-masks | `mask-{t\|r\|b\|l\|x\|y}-{from\|to}:[pos] mask-{linear\|radial\|conic}-{from\|to}:[pos] …-color:[color] mask-linear:[deg] mask-radial-at:[position]` | Composable gradient masks: fade any edge, or mask with linear, radial and conic gradients. Layers intersect, so they combine |
 | gradient-to | `to:[color]/[opacity]` | Set gradient end color |
 | gradient-via | `via:[color]/[opacity]` | Set gradient middle color |
 | hyphens | `hyphens:[value]` | Control hyphenation |
@@ -150,6 +161,8 @@ This document provides a complete reference of all utility syntax patterns in Se
 | line-clamp | `line-clamp:[value]` | Limit text to specific lines |
 | line-height | `leading:[value]` | Set line height |
 | list-style | `list:[value]` | Set list style |
+| logical-borders | `border-{s\|e\|bs\|be}:[color] border-{s\|e\|bs\|be}-w:[width]` | Border colour and width on logical sides (follow writing direction) |
+| logical-radius | `rounded-{s\|e\|ss\|se\|es\|ee}:[value]` | Border radius on logical corners (start/end), mirroring in right-to-left layouts |
 | mask | `mask:[value]` | Apply mask to element |
 | opacity | `opacity:[value]` | Set element opacity (0-100) |
 | outline | `outline:[color]/[opacity]` | Set outline color |
@@ -162,11 +175,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | ring-color | `ring-color:[color]/[opacity]` | Set ring color |
 | ring-offset | `ring-offset:[size]` | Add gap between ring and element |
 | scroll-behavior | `scroll-behavior:[value]` | Set scroll behavior |
+| scroll-extras | `scrollbar:[auto\|thin\|none] scrollbar-gutter:[auto\|stable\|both] scrollbar-thumb:[color] scrollbar-track:[color] snap-axis:[x\|y\|both\|none] snap-mandatory \| snap-proximity scroll-{m\|p}-{s\|e\|bs\|be}:[value]` | Scrollbar width, gutter and colours; composable scroll-snap axis and strictness; logical scroll margin/padding |
 | scroll-margin | `scroll-m:[value]` | Set scroll margin for snap |
 | scroll-padding | `scroll-p:[value]` | Set scroll padding for snap |
 | scroll-snap-align | `snap-align:[value]` | Set scroll snap alignment |
 | scroll-snap-stop | `snap-stop:[value]` | Control scroll snap stop behavior |
 | scroll-snap-type | `snap-type:[value]` | Set scroll snap type |
+| shadow-layers | `shadow-color:[color] inset-shadow:[size] inset-shadow-color:[color] inset-ring:[width] inset-ring-color:[color]` | Recolour shadows and add inset shadows / inset rings. All box-shadow utilities (shadow, inset-shadow, ring, ring-offset, inset-ring) stack instead of overriding each other |
 | space-between | `space-x:[value]` or `space-y:[value]` | Add space between direct children (margin on every child after the first), like Tailwind space-x/space-y |
 | state-prefixes | `hover:... focus:... active:...` | Apply styles on specific states |
 | stroke | `stroke:[color]/[opacity]` | Set SVG stroke color |
@@ -184,6 +199,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | text-wrap | `[wrap-value]` | Control text wrapping |
 | touch-action | `touch:[value]` | Control touch interactions |
 | transform-backface | `backface:[value]` | Control visibility of element back side when rotated in 3D |
+| transform-extras | `translate:[value] skew:[deg] scale-z:[n] zoom:[n] transform-box:[box] transform-gpu \| transform-cpu \| transform-none \| scale-3d` | Translate/skew both axes at once, 3D scale, zoom, transform-box and transform resets; all compose with the other transform utilities |
 | transform-origin | `origin:[value]` | Set transform origin point |
 | transform-perspective | `perspective:[value]` | Set 3D perspective on container (apply to parent of transformed elements) |
 | transform-perspective-origin | `perspective-origin:[value]` | Set perspective vanishing point location |
@@ -198,6 +214,7 @@ This document provides a complete reference of all utility syntax patterns in Se
 | transition-duration | `duration:[value]` | Set transition duration |
 | transition-property | `transition:[value]` | Set transition properties |
 | transition-timing | `ease:[value]` | Set transition timing function |
+| typography-details | `font-stretch:[value] font-features:[value] tab-size:[n] list-image:[url] wrap-anywhere diagonal-fractions` | Font stretch, OpenType features, tab size, list marker images, overflow wrapping and fraction glyphs |
 | typography-keywords | `[keyword]` | Typography utility keywords (text-decoration-style only; other typography keywords are in their own definitions) |
 | user-select | `select:[value]` | Control text selection |
 | vertical-align | `align:[value]` | Set vertical alignment |
@@ -313,6 +330,19 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `contents` | `display: contents;` |
 | `hidden` | `display: none;` |
 
+#### display-extended
+
+| Value | CSS Output |
+|-------|------------|
+| `inline-table` | `display: inline-table;` |
+| `table-caption` | `display: table-caption;` |
+| `table-column` | `display: table-column;` |
+| `table-column-group` | `display: table-column-group;` |
+| `table-footer-group` | `display: table-footer-group;` |
+| `table-header-group` | `display: table-header-group;` |
+| `table-row-group` | `display: table-row-group;` |
+| `flow-root` | `display: flow-root;` |
+
 #### flex
 
 | Value | CSS Output |
@@ -367,6 +397,14 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `both` | `clear: both;` |
 | `none` | `clear: none;` |
 
+#### fragmentation
+
+| Value | CSS Output |
+|-------|------------|
+| `break-before` | `break-before: page;` |
+| `break-inside` | `break-inside: avoid;` |
+| `box-decoration` | `box-decoration-break: clone;` |
+
 #### grid-auto-flow
 
 | Value | CSS Output |
@@ -400,6 +438,15 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `1-12` | `grid-template-columns: repeat({n}, minmax(0, 1fr));` |
 | `none` | `grid-template-columns: none;` |
 | `subgrid` | `grid-template-columns: subgrid;` |
+
+#### grid-placement
+
+| Value | CSS Output |
+|-------|------------|
+| `col` | `grid-column: 3;` |
+| `col` | `grid-column: span 2 / span 2;` |
+| `col` | `grid-column: 1 / -1;` |
+| `row` | `grid-row: auto;` |
 
 #### grid-row-span
 
@@ -465,6 +512,15 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `end` | `justify-self: end;` |
 | `center` | `justify-self: center;` |
 | `stretch` | `justify-self: stretch;` |
+
+#### logical-inset
+
+| Value | CSS Output |
+|-------|------------|
+| `inset-s` | `inset-inline-start: var(--s-{value});` |
+| `inset-e` | `inset-inline-end: var(--s-{value});` |
+| `inset-bs` | `inset-block-start: var(--s-{value});` |
+| `inset-be` | `inset-block-end: var(--s-{value});` |
 
 #### object-fit
 
@@ -558,6 +614,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `fixed` | `position: fixed;` |
 | `sticky` | `position: sticky;` |
 
+#### screen-reader
+
+| Value | CSS Output |
+|-------|------------|
+| `sr-only` | `position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;` |
+| `not-sr-only` | `position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal;` |
+
 #### shorthand-alignment
 
 | Value | CSS Output |
@@ -610,6 +673,35 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `h` | `height: var(--s-{value});` |
 | `min-h` | `min-height: var(--s-{value});` |
 | `max-h` | `max-height: var(--s-{value});` |
+
+#### logical-margin
+
+| Value | CSS Output |
+|-------|------------|
+| `m-s` | `margin-inline-start: var(--s-{value});` |
+| `m-e` | `margin-inline-end: var(--s-{value});` |
+| `m-bs` | `margin-block-start: var(--s-{value});` |
+| `m-be` | `margin-block-end: var(--s-{value});` |
+
+#### logical-padding
+
+| Value | CSS Output |
+|-------|------------|
+| `p-s` | `padding-inline-start: var(--s-{value});` |
+| `p-e` | `padding-inline-end: var(--s-{value});` |
+| `p-bs` | `padding-block-start: var(--s-{value});` |
+| `p-be` | `padding-block-end: var(--s-{value});` |
+
+#### logical-size
+
+| Value | CSS Output |
+|-------|------------|
+| `inline` | `inline-size: var(--s-{value});` |
+| `block` | `block-size: var(--s-{value});` |
+| `min-inline` | `min-inline-size: var(--s-{value});` |
+| `max-inline` | `max-inline-size: var(--s-{value});` |
+| `min-block` | `min-block-size: var(--s-{value});` |
+| `max-block` | `max-block-size: var(--s-{value});` |
 
 #### margin
 
@@ -1017,6 +1109,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `regular` | `border-width: var(--s-regular);` |
 | `thick` | `border-width: var(--s-thick);` |
 
+#### effect-colors
+
+| Value | CSS Output |
+|-------|------------|
+| `text-shadow-color` | `--ss-text-shadow-color: var(--c-primary);` |
+| `drop-shadow-color` | `--ss-drop-shadow-color: color-mix(in srgb, black 25%, transparent);` |
+
 #### field-sizing
 
 | Value | CSS Output |
@@ -1098,6 +1197,13 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `partial` | `filter: invert(50%);` |
 | `full` | `filter: invert(100%);` |
 
+#### filter-reset
+
+| Value | CSS Output |
+|-------|------------|
+| `filter` | `filter: none;` |
+| `filter` | `filter: url(#goo);` |
+
 #### filter-saturate
 
 | Value | CSS Output |
@@ -1120,9 +1226,9 @@ This document provides a complete reference of all utility syntax patterns in Se
 
 | Value | CSS Output |
 |-------|------------|
-| `sans` | `font-family: ui-sans-serif, system-ui, sans-serif;` |
-| `serif` | `font-family: ui-serif, Georgia, serif;` |
-| `mono` | `font-family: ui-monospace, monospace;` |
+| `sans` | `font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";` |
+| `serif` | `font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;` |
+| `mono` | `font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;` |
 
 #### font-smoothing
 
@@ -1171,6 +1277,17 @@ This document provides a complete reference of all utility syntax patterns in Se
 |-------|------------|
 | `primary` | `--tw-gradient-from: var(--c-primary); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);` |
 | `blue-500` | `--tw-gradient-from: var(--c-blue-500); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);` |
+
+#### gradient-masks
+
+| Value | CSS Output |
+|-------|------------|
+| `mask-b-from` | `--ss-mask-bottom-from-position: 50%;` |
+| `mask-x-to` | `--ss-mask-left-to-position: calc(0.25rem * 8); --ss-mask-right-to-position: …;` |
+| `mask-radial-from` | `--ss-mask-radial-from-position: 40%;` |
+| `mask-linear` | `--ss-mask-linear-position: 45deg;` |
+| `mask-conic-from` | `--ss-mask-conic-from-position: 75%;` |
+| `mask-t-from-color` | `--ss-mask-top-from-color: …;` |
 
 #### gradient-to
 
@@ -1234,6 +1351,26 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `square` | `list-style-type: square;` |
 | `inside` | `list-style-position: inside;` |
 | `outside` | `list-style-position: outside;` |
+
+#### logical-borders
+
+| Value | CSS Output |
+|-------|------------|
+| `border-s` | `border-inline-start-color: …; border-inline-start-width: …;` |
+| `border-e` | `border-inline-end-color: …; border-inline-end-width: …;` |
+| `border-bs` | `border-block-start-color: …; border-block-start-width: …;` |
+| `border-be` | `border-block-end-color: …; border-block-end-width: …;` |
+
+#### logical-radius
+
+| Value | CSS Output |
+|-------|------------|
+| `rounded-s` | `border-start-start-radius: var(--r-{value}); border-end-start-radius: var(--r-{value});` |
+| `rounded-e` | `border-start-end-radius: var(--r-{value}); border-end-end-radius: var(--r-{value});` |
+| `rounded-ss` | `border-start-start-radius: var(--r-{value});` |
+| `rounded-se` | `border-start-end-radius: var(--r-{value});` |
+| `rounded-es` | `border-end-start-radius: var(--r-{value});` |
+| `rounded-ee` | `border-end-end-radius: var(--r-{value});` |
 
 #### mask
 
@@ -1330,6 +1467,14 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `auto` | `scroll-behavior: auto;` |
 | `smooth` | `scroll-behavior: smooth;` |
 
+#### scroll-extras
+
+| Value | CSS Output |
+|-------|------------|
+| `scrollbar` | `scrollbar-width: thin;` |
+| `scrollbar-thumb` | `--ss-scrollbar-thumb: var(--c-neutral-400); scrollbar-color: …;` |
+| `snap-axis` | `scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);` |
+
 #### scroll-margin
 
 | Value | CSS Output |
@@ -1376,6 +1521,14 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `both` | `scroll-snap-type: both mandatory;` |
 | `x-proximity` | `scroll-snap-type: x proximity;` |
 | `y-proximity` | `scroll-snap-type: y proximity;` |
+
+#### shadow-layers
+
+| Value | CSS Output |
+|-------|------------|
+| `shadow-color` | `--ss-shadow-color: color-mix(in srgb, var(--c-primary) 50%, transparent);` |
+| `inset-shadow` | `--ss-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);` |
+| `inset-ring` | `--ss-inset-ring-shadow: inset 0 0 0 1px var(--ss-inset-ring-color, currentcolor);` |
 
 #### space-between
 
@@ -1516,6 +1669,16 @@ This document provides a complete reference of all utility syntax patterns in Se
 |-------|------------|
 | `visible` | `backface-visibility: visible;` |
 | `hidden` | `backface-visibility: hidden;` |
+
+#### transform-extras
+
+| Value | CSS Output |
+|-------|------------|
+| `translate` | `--ss-translate-x: var(--tw-4); --ss-translate-y: var(--tw-4);` |
+| `skew` | `--ss-skew-x: skewX(6deg); --ss-skew-y: skewY(6deg);` |
+| `scale-z` | `--ss-scale-z: 1.5;` |
+| `zoom` | `zoom: 125%;` |
+| `transform-gpu` | `transform: translateZ(0) …;` |
 
 #### transform-origin
 
@@ -1666,6 +1829,18 @@ This document provides a complete reference of all utility syntax patterns in Se
 | `in` | `transition-timing-function: cubic-bezier(0.4, 0, 1, 1);` |
 | `out` | `transition-timing-function: cubic-bezier(0, 0, 0.2, 1);` |
 | `in-out` | `transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);` |
+
+#### typography-details
+
+| Value | CSS Output |
+|-------|------------|
+| `font-stretch` | `font-stretch: condensed;` |
+| `font-features` | `font-feature-settings: "smcp";` |
+| `font-family` | `font-family: Inter,sans-serif;` |
+| `tab-size` | `tab-size: 4;` |
+| `list-image` | `list-style-image: url(/check.svg);` |
+| `wrap-anywhere` | `overflow-wrap: anywhere;` |
+| `diagonal-fractions` | `font-variant-numeric: diagonal-fractions;` |
 
 #### typography-keywords
 

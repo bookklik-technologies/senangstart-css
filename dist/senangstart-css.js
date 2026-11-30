@@ -1,4 +1,4 @@
-/* SenangStart CSS - JIT Runtime v0.4.3 | MIT License */
+/* SenangStart CSS - JIT Runtime v0.5.0 | MIT License */
 (() => {
   // src/core/constants.js
   var LIMITS = {
@@ -196,7 +196,7 @@
     return { ok: true };
   }
   var RAW_FORBIDDEN = /[{};<>\\`$\u0000-\u001f\u007f]/;
-  var RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9])/;
+  var RAW_AT_MISUSE = /(?:^|[^:])@|@(?![A-Za-z0-9[])/;
   var RAW_TOKEN_MAX = 500;
   function checkRawToken(raw) {
     if (typeof raw !== "string" || raw.length === 0) return { ok: false, reason: "empty token" };
@@ -207,7 +207,7 @@
       const name = c === "\n" || c === "\r" ? "newline" : c.charCodeAt(0) < 32 ? "control character" : `"${c}"`;
       return { ok: false, reason: `forbidden character ${name}` };
     }
-    if (raw.includes("@") && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9]/, "x").replace(/:@(?=[A-Za-z0-9])/g, ":x"))) {
+    if (raw.includes("@") && RAW_AT_MISUSE.test(raw.replace(/^@[A-Za-z0-9[]/, "x").replace(/:@(?=[A-Za-z0-9[])/g, ":x"))) {
       return { ok: false, reason: 'forbidden character "@"' };
     }
     return { ok: true };
@@ -392,6 +392,8 @@
     even: { selector: ":nth-child(even)" },
     "first-of-type": { selector: ":first-of-type" },
     "last-of-type": { selector: ":last-of-type" },
+    "only-of-type": { selector: ":only-of-type" },
+    inert: { selector: ":is([inert], [inert] *)" },
     empty: { selector: ":empty" },
     // Links & forms
     visited: { selector: ":visited" },
@@ -418,7 +420,8 @@
     file: { selector: "::file-selector-button", pseudoElement: true },
     backdrop: { selector: "::backdrop", pseudoElement: true },
     "first-line": { selector: "::first-line", pseudoElement: true },
-    "first-letter": { selector: "::first-letter", pseudoElement: true }
+    "first-letter": { selector: "::first-letter", pseudoElement: true },
+    "details-content": { selector: "::details-content", pseudoElement: true }
   };
   var MEDIA_VARIANTS = {
     "motion-safe": "(prefers-reduced-motion: no-preference)",
@@ -430,8 +433,50 @@
     landscape: "(orientation: landscape)",
     "pointer-fine": "(pointer: fine)",
     "pointer-coarse": "(pointer: coarse)",
-    "hover-none": "(hover: none)"
+    "hover-none": "(hover: none)",
+    "pointer-none": "(pointer: none)",
+    "any-pointer-none": "(any-pointer: none)",
+    "any-pointer-fine": "(any-pointer: fine)",
+    "any-pointer-coarse": "(any-pointer: coarse)",
+    "inverted-colors": "(inverted-colors: inverted)",
+    noscript: "(scripting: none)"
   };
+  var TW_CONTAINER_SIZES = {
+    "tw-3xs": "16rem",
+    "tw-2xs": "18rem",
+    "tw-xs": "20rem",
+    "tw-sm": "24rem",
+    "tw-md": "28rem",
+    "tw-lg": "32rem",
+    "tw-xl": "36rem",
+    "tw-2xl": "42rem",
+    "tw-3xl": "48rem",
+    "tw-4xl": "56rem",
+    "tw-5xl": "64rem",
+    "tw-6xl": "72rem",
+    "tw-7xl": "80rem"
+  };
+  var ARBITRARY_LENGTH = /^\[(\d*\.?\d+(?:px|r?em|vw|vh|ch|%))\]$/;
+  var SAFE_SELECTOR = /^[A-Za-z0-9 :.#\[\]=()*"'+>~,-]+$/;
+  function relationVariant(part, config) {
+    if (part === "*") return { type: "child", name: part, combinator: " > *" };
+    if (part === "**") return { type: "child", name: part, combinator: " *" };
+    const m = /^(group|peer|in)-(.+?)(?:\/([A-Za-z][\w-]*))?$/.exec(part);
+    if (!m) return null;
+    const [, rel, inner, label] = m;
+    if (rel === "in" && label) return null;
+    let sel = null;
+    if (inner.startsWith("[") && inner.endsWith("]")) {
+      const raw = inner.slice(1, -1).replace(/_/g, " ");
+      if (!SAFE_SELECTOR.test(raw)) return null;
+      sel = raw.includes("&") ? raw : /^[:.\[#]/.test(raw) ? raw : ` ${raw}`;
+    } else {
+      const p = parseVariant(inner, config);
+      if (!p || p.type !== "state" || p.pseudoElement) return null;
+      sel = p.selector;
+    }
+    return { type: "relation", name: part, relation: rel, selector: sel, label: label || null };
+  }
   var ARBITRARY_ATTR = /^\[([a-z][a-z0-9-]*)(?:=([A-Za-z0-9_ .-]+))?\]$/;
   function patternSelector(part) {
     if (part.startsWith("aria-")) {
@@ -447,6 +492,15 @@
       if (m) return m[2] !== void 0 ? `[data-${m[1]}="${m[2].replace(/_/g, " ")}"]` : `[data-${m[1]}]`;
       if (/^[a-z][a-z0-9-]*$/.test(rest)) return `[data-${rest}]`;
       return null;
+    }
+    const nth = /^nth-(last-)?(of-type-)?(\d+|\[[0-9n+\- _]+\]|\[(?:odd|even)\])$/.exec(part);
+    if (nth) {
+      const arg = nth[3].startsWith("[") ? nth[3].slice(1, -1).replace(/_/g, " ") : nth[3];
+      return `:nth-${nth[1] ? "last-" : ""}${nth[2] ? "of-type" : "child"}(${arg})`;
+    }
+    if (part.startsWith("has-") && !part.startsWith("has-[")) {
+      const st = STATE_VARIANTS[part.slice(4)];
+      if (st && !st.pseudoElement && !st.selector.startsWith(":where")) return `:has(*${st.selector})`;
     }
     if (part.startsWith("has-[") && part.endsWith("]")) {
       const inner = part.slice(5, -1).replace(/_/g, " ");
@@ -500,12 +554,36 @@
       return { type: "state", name: part, selector: st.selector, pseudoElement: !!st.pseudoElement, content: !!st.content };
     }
     if (MEDIA_VARIANTS[part]) return { type: "media", name: part, query: MEDIA_VARIANTS[part] };
+    if (part === "starting") return { type: "starting", name: part };
+    const sup = /^(not-)?supports-(.+)$/.exec(part);
+    if (sup) {
+      let q = sup[2];
+      if (q.startsWith("[") && q.endsWith("]")) {
+        q = q.slice(1, -1).replace(/_/g, " ");
+        if (!/^[A-Za-z0-9 :()%.,#"'-]+$/.test(q)) return null;
+        if (!/^(not |selector\(|font-|\()/.test(q)) q = q.includes(":") ? `(${q})` : `(${q}: var(--ss))`;
+      } else if (/^[a-z][a-z-]*$/.test(q)) {
+        q = `(${q}: var(--ss))`;
+      } else {
+        return null;
+      }
+      return { type: "supports", name: part, query: sup[1] ? `not ${q}` : q };
+    }
+    const arbBp = /^(min|max)-(\[.+\])$/.exec(part);
+    if (arbBp) {
+      const len = ARBITRARY_LENGTH.exec(arbBp[2]);
+      if (!len) return null;
+      return arbBp[1] === "min" ? { type: "breakpoint", name: part, value: len[1] } : { type: "max", name: part, to: null, value: len[1] };
+    }
     if (part.startsWith("@") && part.length > 1) {
       const [size, container] = part.slice(1).split("/");
-      const sizes = config && config.theme && config.theme.containers || config && config.theme && config.theme.screens || DEFAULT_SCREENS;
+      const screens = config && config.theme && config.theme.screens || DEFAULT_SCREENS;
+      const sizes = { ...screens, ...TW_CONTAINER_SIZES, ...config && config.theme && config.theme.containers || {} };
       const isMax = size.startsWith("max-");
-      const key = isMax ? size.slice(4) : size;
-      const value = sizes[key];
+      let key = isMax ? size.slice(4) : size;
+      if (key.startsWith("min-")) key = key.slice(4);
+      const arb = ARBITRARY_LENGTH.exec(key);
+      const value = arb ? arb[1] : sizes[key];
       if (!value || value === "print") return null;
       if (container !== void 0 && !/^[a-zA-Z][\w-]*$/.test(container)) return null;
       const px = toPx(value);
@@ -517,6 +595,8 @@
       const custom = extensionsFor(config).variants[part];
       if (custom !== void 0) return parseCustomVariant(part, custom);
     }
+    const rel = relationVariant(part, config);
+    if (rel) return rel;
     const pat = patternSelector(part);
     if (pat) return { type: "state", name: part, selector: pat };
     const names = config && config.theme && config.theme.screens ? Object.keys(config.theme.screens) : BREAKPOINTS.concat(["print"]);
@@ -793,11 +873,485 @@
   }
 
   // .build/definitions.slim.js
-  var d = { "layout": [{ "name": "display", "syntax": 'layout="[display-value]"', "values": [{ "value": "flex", "css": "display: flex;" }, { "value": "inline-flex", "css": "display: inline-flex;" }, { "value": "grid", "css": "display: grid;" }, { "value": "inline-grid", "css": "display: inline-grid;" }, { "value": "block", "css": "display: block;" }, { "value": "inline", "css": "display: inline;" }, { "value": "inline-block", "css": "display: inline-block;" }, { "value": "table", "css": "display: table;" }, { "value": "table-row", "css": "display: table-row;" }, { "value": "table-cell", "css": "display: table-cell;" }, { "value": "list-item", "css": "display: list-item;" }, { "value": "contents", "css": "display: contents;" }, { "value": "hidden", "css": "display: none;" }] }, { "name": "flex-direction", "syntax": 'layout="[direction]"', "values": [{ "value": "row", "css": "flex-direction: row;" }, { "value": "col", "css": "flex-direction: column;" }, { "value": "row-reverse", "css": "flex-direction: row-reverse;" }, { "value": "col-reverse", "css": "flex-direction: column-reverse;" }] }, { "name": "flex-wrap", "syntax": 'layout="[wrap-value]"', "values": [{ "value": "wrap", "css": "flex-wrap: wrap;" }, { "value": "nowrap", "css": "flex-wrap: nowrap;" }, { "value": "wrap-reverse", "css": "flex-wrap: wrap-reverse;" }] }, { "name": "flex-items", "syntax": 'layout="[flex-item-value]"', "values": [{ "value": "grow", "css": "flex-grow: 1;" }, { "value": "grow-0", "css": "flex-grow: 0;" }, { "value": "shrink", "css": "flex-shrink: 1;" }, { "value": "shrink-0", "css": "flex-shrink: 0;" }] }, { "name": "flex", "engine": { "template": "flex: {value};", "passthrough": true, "arbitrary": true, "prefixes": ["flex"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "1", "css": "flex: 1 1 0%;" }, { "value": "auto", "css": "flex: 1 1 auto;" }, { "value": "initial", "css": "flex: 0 1 auto;" }, { "value": "none", "css": "flex: none;" }] }, { "name": "flex-basis", "engine": { "template": "flex-basis: {value};", "enum": { "0": "flex-basis: 0px;" }, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["basis"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "auto", "css": "flex-basis: auto;" }, { "value": "0", "css": "flex-basis: 0;" }] }, { "name": "order", "engine": { "numeric": true, "passthrough": true, "prefixes": ["order"] }, "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "first", "css": "order: -9999;" }, { "value": "last", "css": "order: 9999;" }, { "value": "none", "css": "order: 0;" }, { "value": "1-12", "css": "order: {n};" }] }, { "name": "justify-content", "engine": { "passthrough": true, "prefixes": ["justify"] }, "values": [{ "value": "start", "css": "justify-content: flex-start;" }, { "value": "end", "css": "justify-content: flex-end;" }, { "value": "center", "css": "justify-content: center;" }, { "value": "between", "css": "justify-content: space-between;" }, { "value": "around", "css": "justify-content: space-around;" }, { "value": "evenly", "css": "justify-content: space-evenly;" }, { "value": "stretch", "css": "justify-content: stretch;" }] }, { "name": "align-items", "engine": { "passthrough": true, "prefixes": ["items"] }, "values": [{ "value": "start", "css": "align-items: flex-start;" }, { "value": "end", "css": "align-items: flex-end;" }, { "value": "center", "css": "align-items: center;" }, { "value": "baseline", "css": "align-items: baseline;" }, { "value": "stretch", "css": "align-items: stretch;" }] }, { "name": "align-self", "engine": { "passthrough": true, "prefixes": ["self"] }, "values": [{ "value": "auto", "css": "align-self: auto;" }, { "value": "start", "css": "align-self: flex-start;" }, { "value": "end", "css": "align-self: flex-end;" }, { "value": "center", "css": "align-self: center;" }, { "value": "baseline", "css": "align-self: baseline;" }, { "value": "stretch", "css": "align-self: stretch;" }] }, { "name": "align-content", "engine": { "passthrough": true, "prefixes": ["content"] }, "values": [{ "value": "start", "css": "align-content: flex-start;" }, { "value": "end", "css": "align-content: flex-end;" }, { "value": "center", "css": "align-content: center;" }, { "value": "between", "css": "align-content: space-between;" }, { "value": "around", "css": "align-content: space-around;" }, { "value": "evenly", "css": "align-content: space-evenly;" }, { "value": "stretch", "css": "align-content: stretch;" }] }, { "name": "shorthand-alignment", "syntax": 'layout="[alignment]"', "values": [{ "value": "center", "css": "justify-content: center; align-items: center;" }, { "value": "start", "css": "justify-content: flex-start; align-items: flex-start;" }, { "value": "end", "css": "justify-content: flex-end; align-items: flex-end;" }, { "value": "between", "css": "justify-content: space-between;" }, { "value": "around", "css": "justify-content: space-around;" }, { "value": "evenly", "css": "justify-content: space-evenly;" }] }, { "name": "justify-items", "engine": { "passthrough": true, "prefixes": ["justify-items"] }, "values": [{ "value": "start", "css": "justify-items: start;" }, { "value": "end", "css": "justify-items: end;" }, { "value": "center", "css": "justify-items: center;" }, { "value": "stretch", "css": "justify-items: stretch;" }] }, { "name": "justify-self", "engine": { "passthrough": true, "prefixes": ["justify-self"] }, "values": [{ "value": "auto", "css": "justify-self: auto;" }, { "value": "start", "css": "justify-self: start;" }, { "value": "end", "css": "justify-self: end;" }, { "value": "center", "css": "justify-self: center;" }, { "value": "stretch", "css": "justify-self: stretch;" }] }, { "name": "place-content", "engine": { "passthrough": true, "prefixes": ["place-content"] }, "values": [{ "value": "start", "css": "place-content: start;" }, { "value": "end", "css": "place-content: end;" }, { "value": "center", "css": "place-content: center;" }, { "value": "between", "css": "place-content: space-between;" }, { "value": "around", "css": "place-content: space-around;" }, { "value": "evenly", "css": "place-content: space-evenly;" }, { "value": "stretch", "css": "place-content: stretch;" }] }, { "name": "place-items", "engine": { "passthrough": true, "prefixes": ["place-items"] }, "values": [{ "value": "start", "css": "place-items: start;" }, { "value": "end", "css": "place-items: end;" }, { "value": "center", "css": "place-items: center;" }, { "value": "stretch", "css": "place-items: stretch;" }] }, { "name": "place-self", "engine": { "passthrough": true, "prefixes": ["place-self"] }, "values": [{ "value": "auto", "css": "place-self: auto;" }, { "value": "start", "css": "place-self: start;" }, { "value": "end", "css": "place-self: end;" }, { "value": "center", "css": "place-self: center;" }, { "value": "stretch", "css": "place-self: stretch;" }] }, { "name": "grid-columns", "engine": { "arbitraryTemplate": "grid-template-columns: {value};", "prefixes": ["grid-cols"] }, "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "1-12", "css": "grid-template-columns: repeat({n}, minmax(0, 1fr));" }, { "value": "none", "css": "grid-template-columns: none;" }, { "value": "subgrid", "css": "grid-template-columns: subgrid;" }] }, { "name": "grid-rows", "engine": { "arbitrary": true, "arbitraryTemplate": "grid-template-rows: {value};", "prefixes": ["grid-rows"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-template-rows: repeat({n}, minmax(0, 1fr));" }, { "value": "none", "css": "grid-template-rows: none;" }, { "value": "subgrid", "css": "grid-template-rows: subgrid;" }] }, { "name": "grid-column-span", "engine": { "utilities": { "col-start": { "template": "grid-column-start: {value};", "numeric": true, "passthrough": true }, "col-end": { "template": "grid-column-end: {value};", "numeric": true, "passthrough": true } }, "prefixes": ["col-span"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-column: span {n} / span {n};" }, { "value": "full", "css": "grid-column: 1 / -1;" }] }, { "name": "grid-row-span", "engine": { "utilities": { "row-start": { "template": "grid-row-start: {value};", "numeric": true, "passthrough": true }, "row-end": { "template": "grid-row-end: {value};", "numeric": true, "passthrough": true } }, "prefixes": ["row-span"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-row: span {n} / span {n};" }, { "value": "full", "css": "grid-row: 1 / -1;" }] }, { "name": "grid-auto-flow", "values": [{ "value": "row", "css": "grid-auto-flow: row;" }, { "value": "col", "css": "grid-auto-flow: column;" }, { "value": "dense", "css": "grid-auto-flow: dense;" }, { "value": "row-dense", "css": "grid-auto-flow: row dense;" }, { "value": "col-dense", "css": "grid-auto-flow: column dense;" }], "engine": { "prefixes": ["grid-flow"] } }, { "name": "grid-auto-sizing", "engine": { "templates": { "auto-cols": "grid-auto-columns: {value};", "auto-rows": "grid-auto-rows: {value};" }, "passthrough": true, "arbitrary": true, "prefixes": ["auto-cols", "auto-rows"] }, "dynamic": true, "values": [{ "value": "auto", "css": "auto" }, { "value": "min", "css": "min-content" }, { "value": "max", "css": "max-content" }, { "value": "fr", "css": "minmax(0, 1fr)" }] }, { "name": "position", "syntax": 'layout="[position-value]"', "values": [{ "value": "static", "css": "position: static;" }, { "value": "relative", "css": "position: relative;" }, { "value": "absolute", "css": "position: absolute;" }, { "value": "fixed", "css": "position: fixed;" }, { "value": "sticky", "css": "position: sticky;" }] }, { "name": "inset", "engine": { "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["inset", "top"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "inset", "css": "inset: {value};" }, { "value": "inset-x", "css": "left: {value}; right: {value};" }, { "value": "inset-y", "css": "top: {value}; bottom: {value};" }, { "value": "top", "css": "top: {value};" }, { "value": "right", "css": "right: {value};" }, { "value": "bottom", "css": "bottom: {value};" }, { "value": "left", "css": "left: {value};" }] }, { "name": "z-index", "usesScale": "zIndex", "values": [{ "value": "base", "css": "z-index: var(--z-base);" }, { "value": "low", "css": "z-index: var(--z-low);" }, { "value": "mid", "css": "z-index: var(--z-mid);" }, { "value": "high", "css": "z-index: var(--z-high);" }, { "value": "top", "css": "z-index: var(--z-top);" }], "engine": { "prefixes": ["z"] } }, { "name": "visibility", "syntax": 'layout="[visibility-value]"', "values": [{ "value": "visible", "css": "visibility: visible;" }, { "value": "invisible", "css": "visibility: hidden;" }] }, { "name": "overflow", "engine": { "aliases": ["overflow-x", "overflow-y"], "templates": { "overflow-x": "overflow-x: {value};", "overflow-y": "overflow-y: {value};" }, "prefixes": ["overflow"] }, "values": [{ "value": "auto", "css": "overflow: auto;" }, { "value": "hidden", "css": "overflow: hidden;" }, { "value": "visible", "css": "overflow: visible;" }, { "value": "scroll", "css": "overflow: scroll;" }, { "value": "clip", "css": "overflow: clip;" }] }, { "name": "box-sizing", "values": [{ "value": "border", "css": "box-sizing: border-box;" }, { "value": "content", "css": "box-sizing: content-box;" }], "engine": { "prefixes": ["box"] } }, { "name": "float-clear", "values": [{ "prefix": "float", "value": "left", "css": "float: left;" }, { "prefix": "float", "value": "right", "css": "float: right;" }, { "prefix": "float", "value": "none", "css": "float: none;" }, { "prefix": "clear", "value": "left", "css": "clear: left;" }, { "prefix": "clear", "value": "right", "css": "clear: right;" }, { "prefix": "clear", "value": "both", "css": "clear: both;" }, { "prefix": "clear", "value": "none", "css": "clear: none;" }], "engine": { "prefixes": ["float", "clear"] } }, { "name": "aspect-ratio", "supportsArbitrary": true, "values": [{ "value": "auto", "css": "aspect-ratio: auto;" }, { "value": "square", "css": "aspect-ratio: 1 / 1;" }, { "value": "video", "css": "aspect-ratio: 16 / 9;" }], "engine": { "prefixes": ["aspect"] } }, { "name": "object-fit", "values": [{ "value": "contain", "css": "object-fit: contain;" }, { "value": "cover", "css": "object-fit: cover;" }, { "value": "fill", "css": "object-fit: fill;" }, { "value": "none", "css": "object-fit: none;" }, { "value": "scale-down", "css": "object-fit: scale-down;" }], "engine": { "prefixes": ["object"] } }, { "name": "object-position", "engine": { "passthrough": true, "prefixes": ["object-pos"] }, "supportsArbitrary": true, "values": [{ "value": "center", "css": "object-position: center;" }, { "value": "top", "css": "object-position: top;" }, { "value": "bottom", "css": "object-position: bottom;" }, { "value": "left", "css": "object-position: left;" }, { "value": "right", "css": "object-position: right;" }, { "value": "top-left", "css": "object-position: top left;" }, { "value": "top-right", "css": "object-position: top right;" }, { "value": "bottom-left", "css": "object-position: bottom left;" }, { "value": "bottom-right", "css": "object-position: bottom right;" }] }, { "name": "container", "syntax": 'layout="container"', "engine": { "css": "width: 100%; margin-left: auto; margin-right: auto;", "keywords": { "container": "width: 100%; margin-left: auto; margin-right: auto;" }, "utilities": { "container-type": { "template": "container-type: {value};", "literals": { "inline": "inline-size", "size": "size", "normal": "normal" }, "passthrough": true }, "container-name": { "template": "container-name: {value};", "passthrough": true } } }, "values": [{ "value": "container", "css": "width: 100%; margin-left: auto; margin-right: auto;" }] }, { "name": "isolation", "values": [{ "value": "isolate", "css": "isolation: isolate;" }, { "value": "auto", "css": "isolation: auto;" }], "engine": { "prefixes": ["isolation"] } }, { "name": "overscroll", "engine": { "aliases": ["overscroll-x", "overscroll-y"], "templates": { "overscroll-x": "overscroll-behavior-x: {value};", "overscroll-y": "overscroll-behavior-y: {value};" }, "prefixes": ["overscroll"] }, "values": [{ "value": "auto", "css": "overscroll-behavior: auto;" }, { "value": "contain", "css": "overscroll-behavior: contain;" }, { "value": "none", "css": "overscroll-behavior: none;" }] }, { "name": "columns", "dynamic": true, "values": [{ "value": "1-12", "css": "columns: {n};" }, { "value": "auto", "css": "columns: auto;" }], "engine": { "prefixes": ["cols"] } }, { "name": "border-collapse", "syntax": 'layout="[value]"', "values": [{ "value": "collapse", "css": "border-collapse: collapse;" }, { "value": "separate", "css": "border-collapse: separate;" }] }, { "name": "border-spacing", "engine": { "prefixes": ["border-spacing"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "border-spacing", "css": "border-spacing: {value};" }, { "value": "border-spacing-x", "css": "border-spacing: {value} 0;" }, { "value": "border-spacing-y", "css": "border-spacing: 0 {value};" }] }, { "name": "table-layout", "values": [{ "value": "auto", "css": "table-layout: auto;" }, { "value": "fixed", "css": "table-layout: fixed;" }], "engine": { "prefixes": ["table"] } }, { "name": "caption-side", "values": [{ "value": "top", "css": "caption-side: top;" }, { "value": "bottom", "css": "caption-side: bottom;" }], "engine": { "prefixes": ["caption"] } }], "space": [{ "name": "padding", "usesScale": "spacing", "values": [{ "property": "p", "css": "padding: var(--s-{value});" }, { "property": "p-t", "css": "padding-top: var(--s-{value});" }, { "property": "p-r", "css": "padding-right: var(--s-{value});" }, { "property": "p-b", "css": "padding-bottom: var(--s-{value});" }, { "property": "p-l", "css": "padding-left: var(--s-{value});" }, { "property": "p-x", "css": "padding-left: var(--s-{value}); padding-right: var(--s-{value});" }, { "property": "p-y", "css": "padding-top: var(--s-{value}); padding-bottom: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x"], "supportsArbitrary": true, "engine": { "prefixes": ["p", "p-side"] } }, { "name": "margin", "engine": { "literals": { "auto": "auto" }, "prefixes": ["m", "m-side"] }, "usesScale": "spacing", "values": [{ "property": "m", "css": "margin: var(--s-{value});" }, { "property": "m-t", "css": "margin-top: var(--s-{value});" }, { "property": "m-r", "css": "margin-right: var(--s-{value});" }, { "property": "m-b", "css": "margin-bottom: var(--s-{value});" }, { "property": "m-l", "css": "margin-left: var(--s-{value});" }, { "property": "m-x", "css": "margin-left: var(--s-{value}); margin-right: var(--s-{value});" }, { "property": "m-y", "css": "margin-top: var(--s-{value}); margin-bottom: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "auto"], "supportsArbitrary": true, "supportsNegative": true }, { "name": "gap", "usesScale": "spacing", "values": [{ "property": "g", "css": "gap: var(--s-{value});" }, { "property": "g-x", "css": "column-gap: var(--s-{value});" }, { "property": "g-y", "css": "row-gap: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x"], "supportsArbitrary": true, "engine": { "prefixes": ["g", "g-axis"] } }, { "name": "width", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["w"] }, "usesScale": "spacing", "values": [{ "property": "w", "css": "width: var(--s-{value});" }, { "property": "min-w", "css": "min-width: var(--s-{value});" }, { "property": "max-w", "css": "max-width: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }, { "name": "height", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["h"] }, "usesScale": "spacing", "values": [{ "property": "h", "css": "height: var(--s-{value});" }, { "property": "min-h", "css": "min-height: var(--s-{value});" }, { "property": "max-h", "css": "max-height: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }, { "name": "size", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["size"] }, "usesScale": "spacing", "values": [{ "property": "size", "css": "width: var(--s-{value}); height: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }], "visual": [{ "name": "background-color", "engine": { "template": "background-color: {value};", "prefixes": ["bg"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-color", "engine": { "template": "color: {value};", "prefixes": ["text"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-size", "engine": { "valuesAreExamples": true, "template": "font-size: {value}; line-height: var(--font-lh-{key});", "twTemplate": "font-size: {value}; line-height: var(--tw-leading-{key});", "arbitraryTemplate": "font-size: {value};", "prefixes": ["text-size"] }, "usesScale": "fontSize", "supportsArbitrary": true, "values": [{ "value": "mini", "css": "font-size: var(--font-mini); line-height: var(--font-lh-mini);" }, { "value": "small", "css": "font-size: var(--font-small); line-height: var(--font-lh-small);" }, { "value": "base", "css": "font-size: var(--font-base); line-height: var(--font-lh-base);" }, { "value": "large", "css": "font-size: var(--font-large); line-height: var(--font-lh-large);" }, { "value": "big", "css": "font-size: var(--font-big); line-height: var(--font-lh-big);" }, { "value": "huge", "css": "font-size: var(--font-huge); line-height: var(--font-lh-huge);" }, { "value": "grand", "css": "font-size: var(--font-grand); line-height: var(--font-lh-grand);" }, { "value": "giant", "css": "font-size: var(--font-giant); line-height: var(--font-lh-giant);" }, { "value": "mount", "css": "font-size: var(--font-mount); line-height: var(--font-lh-mount);" }, { "value": "mega", "css": "font-size: var(--font-mega); line-height: var(--font-lh-mega);" }, { "value": "giga", "css": "font-size: var(--font-giga); line-height: var(--font-lh-giga);" }, { "value": "tera", "css": "font-size: var(--font-tera); line-height: var(--font-lh-tera);" }, { "value": "hero", "css": "font-size: var(--font-hero); line-height: var(--font-lh-hero);" }] }, { "name": "font-weight", "usesScale": "fontWeight", "values": [{ "value": "normal", "css": "font-weight: var(--fw-normal);" }, { "value": "medium", "css": "font-weight: var(--fw-medium);" }, { "value": "bold", "css": "font-weight: var(--fw-bold);" }], "engine": { "prefixes": ["font"] } }, { "name": "font-family", "values": [{ "value": "sans", "css": "font-family: ui-sans-serif, system-ui, sans-serif;" }, { "value": "serif", "css": "font-family: ui-serif, Georgia, serif;" }, { "value": "mono", "css": "font-family: ui-monospace, monospace;" }], "engine": { "prefixes": ["font"] } }, { "name": "typography-keywords", "syntax": 'visual="[keyword]"', "values": [{ "value": "decoration-solid", "css": "text-decoration-style: solid;" }, { "value": "decoration-double", "css": "text-decoration-style: double;" }, { "value": "decoration-dotted", "css": "text-decoration-style: dotted;" }, { "value": "decoration-dashed", "css": "text-decoration-style: dashed;" }, { "value": "decoration-wavy", "css": "text-decoration-style: wavy;" }] }, { "name": "letter-spacing", "supportsArbitrary": true, "values": [{ "value": "tighter", "css": "letter-spacing: -0.05em;" }, { "value": "tight", "css": "letter-spacing: -0.025em;" }, { "value": "normal", "css": "letter-spacing: 0;" }, { "value": "wide", "css": "letter-spacing: 0.025em;" }, { "value": "wider", "css": "letter-spacing: 0.05em;" }, { "value": "widest", "css": "letter-spacing: 0.1em;" }], "engine": { "prefixes": ["tracking"] } }, { "name": "line-height", "supportsArbitrary": true, "values": [{ "value": "none", "css": "line-height: 1;" }, { "value": "tight", "css": "line-height: 1.25;" }, { "value": "snug", "css": "line-height: 1.375;" }, { "value": "normal", "css": "line-height: 1.5;" }, { "value": "relaxed", "css": "line-height: 1.625;" }, { "value": "loose", "css": "line-height: 2;" }], "engine": { "prefixes": ["leading"] } }, { "name": "border-radius", "engine": { "templates": { "rounded": "border-radius: {value};", "rounded-t": "border-top-left-radius: {value}; border-top-right-radius: {value};", "rounded-b": "border-bottom-left-radius: {value}; border-bottom-right-radius: {value};", "rounded-l": "border-top-left-radius: {value}; border-bottom-left-radius: {value};", "rounded-r": "border-top-right-radius: {value}; border-bottom-right-radius: {value};", "rounded-tl": "border-top-left-radius: {value};", "rounded-tr": "border-top-right-radius: {value};", "rounded-bl": "border-bottom-left-radius: {value};", "rounded-br": "border-bottom-right-radius: {value};" }, "prefixes": ["rounded", "rounded-t", "rounded-b", "rounded-l", "rounded-r", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br"] }, "usesScale": "radius", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-radius: var(--r-none);" }, { "value": "small", "css": "border-radius: var(--r-small);" }, { "value": "medium", "css": "border-radius: var(--r-medium);" }, { "value": "big", "css": "border-radius: var(--r-big);" }, { "value": "round", "css": "border-radius: var(--r-round);" }] }, { "name": "box-shadow", "usesScale": "shadow", "values": [{ "value": "none", "css": "box-shadow: var(--shadow-none);" }, { "value": "small", "css": "box-shadow: var(--shadow-small);" }, { "value": "medium", "css": "box-shadow: var(--shadow-medium);" }, { "value": "big", "css": "box-shadow: var(--shadow-big);" }, { "value": "giant", "css": "box-shadow: var(--shadow-giant);" }], "engine": { "prefixes": ["shadow"] } }, { "name": "opacity", "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "0", "css": "opacity: 0;" }, { "value": "25", "css": "opacity: 0.25;" }, { "value": "50", "css": "opacity: 0.5;" }, { "value": "75", "css": "opacity: 0.75;" }, { "value": "100", "css": "opacity: 1;" }], "engine": { "prefixes": ["opacity"] } }, { "name": "filter-blur", "engine": { "scale": "blur", "varPrefix": false, "valuesAreExamples": true, "template": "filter: blur({value});", "enum": { "none": "filter: none;" }, "prefixes": ["blur"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: none;" }, { "value": "tiny", "css": "filter: blur(2px);" }, { "value": "small", "css": "filter: blur(4px);" }, { "value": "medium", "css": "filter: blur(8px);" }, { "value": "big", "css": "filter: blur(12px);" }, { "value": "giant", "css": "filter: blur(24px);" }, { "value": "vast", "css": "filter: blur(48px);" }] }, { "name": "cursor", "values": [{ "value": "auto", "css": "cursor: auto;" }, { "value": "default", "css": "cursor: default;" }, { "value": "pointer", "css": "cursor: pointer;" }, { "value": "wait", "css": "cursor: wait;" }, { "value": "text", "css": "cursor: text;" }, { "value": "move", "css": "cursor: move;" }, { "value": "not-allowed", "css": "cursor: not-allowed;" }, { "value": "grab", "css": "cursor: grab;" }, { "value": "grabbing", "css": "cursor: grabbing;" }], "engine": { "prefixes": ["cursor"] } }, { "name": "user-select", "values": [{ "value": "none", "css": "user-select: none;" }, { "value": "text", "css": "user-select: text;" }, { "value": "all", "css": "user-select: all;" }, { "value": "auto", "css": "user-select: auto;" }], "engine": { "prefixes": ["select"] } }, { "name": "pointer-events", "values": [{ "value": "none", "css": "pointer-events: none;" }, { "value": "auto", "css": "pointer-events: auto;" }], "engine": { "prefixes": ["pointer-events"] } }, { "name": "blend-modes", "values": [{ "value": "normal", "css": "mix-blend-mode: normal;" }, { "value": "multiply", "css": "mix-blend-mode: multiply;" }, { "value": "screen", "css": "mix-blend-mode: screen;" }, { "value": "overlay", "css": "mix-blend-mode: overlay;" }, { "value": "darken", "css": "mix-blend-mode: darken;" }, { "value": "lighten", "css": "mix-blend-mode: lighten;" }], "engine": { "prefixes": ["mix-blend"] } }, { "name": "accent-color", "engine": { "template": "accent-color: {value};", "prefixes": ["accent"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "caret-color", "engine": { "template": "caret-color: {value};", "prefixes": ["caret"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "appearance", "values": [{ "value": "none", "css": "appearance: none;" }, { "value": "auto", "css": "appearance: auto;" }], "engine": { "prefixes": ["appearance"] } }, { "name": "background-image", "engine": { "arbitraryWrap": "url", "enum": { "gradient-to-t": "background-image: linear-gradient(to top, var(--ss-gradient-stops, transparent));", "gradient-to-tr": "background-image: linear-gradient(to top right, var(--ss-gradient-stops, transparent));", "gradient-to-r": "background-image: linear-gradient(to right, var(--ss-gradient-stops, transparent));", "gradient-to-br": "background-image: linear-gradient(to bottom right, var(--ss-gradient-stops, transparent));", "gradient-to-b": "background-image: linear-gradient(to bottom, var(--ss-gradient-stops, transparent));", "gradient-to-bl": "background-image: linear-gradient(to bottom left, var(--ss-gradient-stops, transparent));", "gradient-to-l": "background-image: linear-gradient(to left, var(--ss-gradient-stops, transparent));", "gradient-to-tl": "background-image: linear-gradient(to top left, var(--ss-gradient-stops, transparent));", "radial": "background-image: radial-gradient(var(--ss-gradient-stops, transparent));", "conic": "background-image: conic-gradient(var(--ss-gradient-stops, transparent));" }, "patterns": [{ "re": "^gradient-\\[(.+)\\]$", "template": "background-image: linear-gradient($1, var(--ss-gradient-stops, transparent));" }, { "re": "^radial-\\[(.+)\\]$", "template": "background-image: radial-gradient($1, var(--ss-gradient-stops, transparent));" }, { "re": "^conic-\\[(.+)\\]$", "template": "background-image: conic-gradient($1, var(--ss-gradient-stops, transparent));" }], "prefixes": ["bg-image"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "background-image: none;" }, { "value": "gradient-to-t", "css": "background-image: linear-gradient(to top, var(--tw-gradient-stops));" }, { "value": "gradient-to-b", "css": "background-image: linear-gradient(to bottom, var(--tw-gradient-stops));" }, { "value": "gradient-to-l", "css": "background-image: linear-gradient(to left, var(--tw-gradient-stops));" }, { "value": "gradient-to-r", "css": "background-image: linear-gradient(to right, var(--tw-gradient-stops));" }] }, { "name": "background-attachment", "values": [{ "value": "fixed", "css": "background-attachment: fixed;" }, { "value": "local", "css": "background-attachment: local;" }, { "value": "scroll", "css": "background-attachment: scroll;" }], "engine": { "prefixes": ["bg-attachment"] } }, { "name": "background-clip", "values": [{ "value": "border", "css": "background-clip: border-box;" }, { "value": "padding", "css": "background-clip: padding-box;" }, { "value": "content", "css": "background-clip: content-box;" }, { "value": "text", "css": "background-clip: text; -webkit-background-clip: text;" }], "engine": { "prefixes": ["bg-clip"] } }, { "name": "background-origin", "values": [{ "value": "border", "css": "background-origin: border-box;" }, { "value": "padding", "css": "background-origin: padding-box;" }, { "value": "content", "css": "background-origin: content-box;" }], "engine": { "prefixes": ["bg-origin"] } }, { "name": "background-position", "engine": { "aliases": ["bg-position"], "prefixes": ["bg-pos"] }, "supportsArbitrary": true, "values": [{ "value": "center", "css": "background-position: center;" }, { "value": "top", "css": "background-position: top;" }, { "value": "bottom", "css": "background-position: bottom;" }, { "value": "left", "css": "background-position: left;" }, { "value": "right", "css": "background-position: right;" }, { "value": "top-left", "css": "background-position: top left;" }, { "value": "top-right", "css": "background-position: top right;" }, { "value": "bottom-left", "css": "background-position: bottom left;" }, { "value": "bottom-right", "css": "background-position: bottom right;" }] }, { "name": "background-repeat", "values": [{ "value": "repeat", "css": "background-repeat: repeat;" }, { "value": "no-repeat", "css": "background-repeat: no-repeat;" }, { "value": "repeat-x", "css": "background-repeat: repeat-x;" }, { "value": "repeat-y", "css": "background-repeat: repeat-y;" }, { "value": "round", "css": "background-repeat: round;" }, { "value": "space", "css": "background-repeat: space;" }], "engine": { "prefixes": ["bg-repeat"] } }, { "name": "background-size", "supportsArbitrary": true, "values": [{ "value": "auto", "css": "background-size: auto;" }, { "value": "cover", "css": "background-size: cover;" }, { "value": "contain", "css": "background-size: contain;" }], "engine": { "prefixes": ["bg-size"] } }, { "name": "background-blend-mode", "values": [{ "value": "normal", "css": "background-blend-mode: normal;" }, { "value": "multiply", "css": "background-blend-mode: multiply;" }, { "value": "screen", "css": "background-blend-mode: screen;" }, { "value": "overlay", "css": "background-blend-mode: overlay;" }, { "value": "darken", "css": "background-blend-mode: darken;" }, { "value": "lighten", "css": "background-blend-mode: lighten;" }], "engine": { "prefixes": ["bg-blend"] } }, { "name": "gradient-from", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-from: {value}; --ss-gradient-stops: var(--ss-gradient-via-stops, var(--ss-gradient-from) var(--ss-gradient-from-position, 0%), var(--ss-gradient-to, transparent) var(--ss-gradient-to-position, 100%));", "utilities": { "from-pos": { "template": "--ss-gradient-from-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["from"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "--tw-gradient-from: var(--c-primary); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);" }, { "value": "blue-500", "css": "--tw-gradient-from: var(--c-blue-500); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);" }] }, { "name": "gradient-via", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-via: {value}; --ss-gradient-via-stops: var(--ss-gradient-from, transparent) var(--ss-gradient-from-position, 0%), var(--ss-gradient-via) var(--ss-gradient-via-position, 50%), var(--ss-gradient-to, transparent) var(--ss-gradient-to-position, 100%); --ss-gradient-stops: var(--ss-gradient-via-stops);", "utilities": { "via-pos": { "template": "--ss-gradient-via-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["via"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "purple-500", "css": "--tw-gradient-via: var(--c-purple-500); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to);" }] }, { "name": "gradient-to", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-to: {value}; --ss-gradient-stops: var(--ss-gradient-via-stops, var(--ss-gradient-from, transparent) var(--ss-gradient-from-position, 0%), var(--ss-gradient-to) var(--ss-gradient-to-position, 100%));", "utilities": { "to-pos": { "template": "--ss-gradient-to-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["to"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "purple-500", "css": "--tw-gradient-to: var(--c-purple-500);" }, { "value": "pink-500", "css": "--tw-gradient-to: var(--c-pink-500);" }] }, { "name": "backdrop-blur", "engine": { "scale": "blur", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: blur({value});", "prefixes": ["backdrop-blur"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: blur(0);" }, { "value": "tiny", "css": "backdrop-filter: blur(2px);" }, { "value": "small", "css": "backdrop-filter: blur(4px);" }, { "value": "medium", "css": "backdrop-filter: blur(8px);" }, { "value": "big", "css": "backdrop-filter: blur(12px);" }, { "value": "giant", "css": "backdrop-filter: blur(24px);" }, { "value": "vast", "css": "backdrop-filter: blur(48px);" }] }, { "name": "backdrop-brightness", "engine": { "scale": "brightness", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: brightness({value});", "prefixes": ["backdrop-brightness"] }, "supportsArbitrary": true, "values": [{ "value": "dim", "css": "backdrop-filter: brightness(0.5);" }, { "value": "dark", "css": "backdrop-filter: brightness(0.75);" }, { "value": "normal", "css": "backdrop-filter: brightness(1);" }, { "value": "bright", "css": "backdrop-filter: brightness(1.25);" }, { "value": "vivid", "css": "backdrop-filter: brightness(1.5);" }] }, { "name": "backdrop-contrast", "engine": { "scale": "contrast", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: contrast({value});", "prefixes": ["backdrop-contrast"] }, "supportsArbitrary": true, "values": [{ "value": "low", "css": "backdrop-filter: contrast(0.5);" }, { "value": "reduced", "css": "backdrop-filter: contrast(0.75);" }, { "value": "normal", "css": "backdrop-filter: contrast(1);" }, { "value": "high", "css": "backdrop-filter: contrast(1.25);" }, { "value": "max", "css": "backdrop-filter: contrast(1.5);" }] }, { "name": "backdrop-grayscale", "engine": { "scale": "grayscale", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: grayscale({value});", "prefixes": ["backdrop-grayscale"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: grayscale(0%);" }, { "value": "partial", "css": "backdrop-filter: grayscale(50%);" }, { "value": "full", "css": "backdrop-filter: grayscale(100%);" }] }, { "name": "backdrop-hue-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "backdrop-filter: hue-rotate(0deg);" }, { "value": "90", "css": "backdrop-filter: hue-rotate(90deg);" }, { "value": "180", "css": "backdrop-filter: hue-rotate(180deg);" }], "engine": { "prefixes": ["backdrop-hue-rotate"] } }, { "name": "backdrop-invert", "engine": { "scale": "invert", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: invert({value});", "prefixes": ["backdrop-invert"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: invert(0%);" }, { "value": "partial", "css": "backdrop-filter: invert(50%);" }, { "value": "full", "css": "backdrop-filter: invert(100%);" }] }, { "name": "backdrop-opacity", "engine": { "scale": "backdropOpacity", "varPrefix": false, "prefixes": ["backdrop-opacity"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "backdrop-filter: opacity(0);" }, { "value": "50", "css": "backdrop-filter: opacity(0.5);" }, { "value": "100", "css": "backdrop-filter: opacity(1);" }] }, { "name": "backdrop-saturate", "engine": { "scale": "saturate", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: saturate({value});", "prefixes": ["backdrop-saturate"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: saturate(0);" }, { "value": "low", "css": "backdrop-filter: saturate(0.5);" }, { "value": "normal", "css": "backdrop-filter: saturate(1);" }, { "value": "high", "css": "backdrop-filter: saturate(1.5);" }, { "value": "vivid", "css": "backdrop-filter: saturate(2);" }] }, { "name": "backdrop-sepia", "engine": { "scale": "sepia", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: sepia({value});", "prefixes": ["backdrop-sepia"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: sepia(0%);" }, { "value": "partial", "css": "backdrop-filter: sepia(50%);" }, { "value": "full", "css": "backdrop-filter: sepia(100%);" }] }, { "name": "scroll-behavior", "engine": { "aliases": ["scroll"], "prefixes": ["scroll-behavior"] }, "values": [{ "value": "auto", "css": "scroll-behavior: auto;" }, { "value": "smooth", "css": "scroll-behavior: smooth;" }] }, { "name": "scroll-margin", "engine": { "utilities": { "scroll-m-x": { "template": "scroll-margin-left: {value}; scroll-margin-right: {value};" }, "scroll-m-y": { "template": "scroll-margin-top: {value}; scroll-margin-bottom: {value};" } }, "prefixes": ["scroll-m"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "scroll-m", "css": "scroll-margin: var(--s-{value});" }, { "value": "scroll-m-t", "css": "scroll-margin-top: var(--s-{value});" }, { "value": "scroll-m-r", "css": "scroll-margin-right: var(--s-{value});" }, { "value": "scroll-m-b", "css": "scroll-margin-bottom: var(--s-{value});" }, { "value": "scroll-m-l", "css": "scroll-margin-left: var(--s-{value});" }] }, { "name": "scroll-padding", "engine": { "utilities": { "scroll-p-x": { "template": "scroll-padding-left: {value}; scroll-padding-right: {value};" }, "scroll-p-y": { "template": "scroll-padding-top: {value}; scroll-padding-bottom: {value};" } }, "prefixes": ["scroll-p"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "scroll-p", "css": "scroll-padding: var(--s-{value});" }, { "value": "scroll-p-t", "css": "scroll-padding-top: var(--s-{value});" }, { "value": "scroll-p-r", "css": "scroll-padding-right: var(--s-{value});" }, { "value": "scroll-p-b", "css": "scroll-padding-bottom: var(--s-{value});" }, { "value": "scroll-p-l", "css": "scroll-padding-left: var(--s-{value});" }] }, { "name": "scroll-snap-align", "values": [{ "value": "start", "css": "scroll-snap-align: start;" }, { "value": "end", "css": "scroll-snap-align: end;" }, { "value": "center", "css": "scroll-snap-align: center;" }, { "value": "none", "css": "scroll-snap-align: none;" }], "engine": { "prefixes": ["snap-align"] } }, { "name": "scroll-snap-stop", "values": [{ "value": "normal", "css": "scroll-snap-stop: normal;" }, { "value": "always", "css": "scroll-snap-stop: always;" }], "engine": { "prefixes": ["snap-stop"] } }, { "name": "scroll-snap-type", "engine": { "aliases": ["snap"], "enum": { "both-proximity": "scroll-snap-type: both proximity;" }, "prefixes": ["snap-type"] }, "values": [{ "value": "none", "css": "scroll-snap-type: none;" }, { "value": "x", "css": "scroll-snap-type: x mandatory;" }, { "value": "y", "css": "scroll-snap-type: y mandatory;" }, { "value": "both", "css": "scroll-snap-type: both mandatory;" }, { "value": "x-proximity", "css": "scroll-snap-type: x proximity;" }, { "value": "y-proximity", "css": "scroll-snap-type: y proximity;" }] }, { "name": "touch-action", "values": [{ "value": "auto", "css": "touch-action: auto;" }, { "value": "none", "css": "touch-action: none;" }, { "value": "pan-x", "css": "touch-action: pan-x;" }, { "value": "pan-y", "css": "touch-action: pan-y;" }, { "value": "pan-left", "css": "touch-action: pan-left;" }, { "value": "pan-right", "css": "touch-action: pan-right;" }, { "value": "pinch-zoom", "css": "touch-action: pinch-zoom;" }, { "value": "manipulation", "css": "touch-action: manipulation;" }], "engine": { "prefixes": ["touch"] } }, { "name": "resize", "values": [{ "value": "none", "css": "resize: none;" }, { "value": "both", "css": "resize: both;" }, { "value": "x", "css": "resize: horizontal;" }, { "value": "y", "css": "resize: vertical;" }], "engine": { "prefixes": ["resize"] } }, { "name": "will-change", "values": [{ "value": "auto", "css": "will-change: auto;" }, { "value": "scroll", "css": "will-change: scroll-position;" }, { "value": "contents", "css": "will-change: contents;" }, { "value": "transform", "css": "will-change: transform;" }, { "value": "opacity", "css": "will-change: opacity;" }], "engine": { "prefixes": ["will-change"] } }, { "name": "color-scheme", "values": [{ "value": "light", "css": "color-scheme: light;" }, { "value": "dark", "css": "color-scheme: dark;" }, { "value": "normal", "css": "color-scheme: normal;" }], "engine": { "prefixes": ["color-scheme"] } }, { "name": "field-sizing", "values": [{ "value": "fixed", "css": "field-sizing: fixed;" }, { "value": "content", "css": "field-sizing: content;" }], "engine": { "prefixes": ["field-sizing"] } }, { "name": "forced-color-adjust", "engine": { "aliases": ["forced-colors"], "prefixes": ["forced-color"] }, "values": [{ "value": "auto", "css": "forced-color-adjust: auto;" }, { "value": "none", "css": "forced-color-adjust: none;" }] }, { "name": "text-alignment", "values": [{ "value": "left", "css": "text-align: left;" }, { "value": "center", "css": "text-align: center;" }, { "value": "right", "css": "text-align: right;" }, { "value": "justify", "css": "text-align: justify;" }], "engine": { "prefixes": ["text"] } }, { "name": "text-transform", "syntax": 'visual="[transform-value]"', "values": [{ "value": "uppercase", "css": "text-transform: uppercase;" }, { "value": "lowercase", "css": "text-transform: lowercase;" }, { "value": "capitalize", "css": "text-transform: capitalize;" }, { "value": "normal-case", "css": "text-transform: none;" }] }, { "name": "text-decoration", "syntax": 'visual="[decoration-value]"', "values": [{ "value": "underline", "css": "text-decoration-line: underline;" }, { "value": "overline", "css": "text-decoration-line: overline;" }, { "value": "line-through", "css": "text-decoration-line: line-through;" }, { "value": "no-underline", "css": "text-decoration-line: none;" }] }, { "name": "text-decoration-color", "engine": { "template": "text-decoration-color: {value};", "prefixes": ["decoration"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-decoration-thickness", "engine": { "numeric": { "unit": "px" }, "utilities": { "underline-offset": { "template": "text-underline-offset: {value};", "numeric": { "unit": "px" }, "literals": { "auto": "auto" }, "arbitrary": true } }, "prefixes": ["decoration-thickness"] }, "supportsArbitrary": true, "values": [{ "value": "auto", "css": "text-decoration-thickness: auto;" }, { "value": "from-font", "css": "text-decoration-thickness: from-font;" }] }, { "name": "text-overflow", "syntax": 'visual="[overflow-value]"', "engine": { "utilities": { "content": { "template": "content: {value};", "quote": true, "passthrough": true, "arbitrary": true } } }, "values": [{ "value": "truncate", "css": "overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" }, { "value": "text-ellipsis", "css": "text-overflow: ellipsis;" }, { "value": "text-clip", "css": "text-overflow: clip;" }] }, { "name": "text-wrap", "syntax": 'visual="[wrap-value]"', "values": [{ "value": "text-wrap", "css": "text-wrap: wrap;" }, { "value": "text-nowrap", "css": "text-wrap: nowrap;" }, { "value": "text-balance", "css": "text-wrap: balance;" }, { "value": "text-pretty", "css": "text-wrap: pretty;" }] }, { "name": "whitespace", "values": [{ "value": "normal", "css": "white-space: normal;" }, { "value": "nowrap", "css": "white-space: nowrap;" }, { "value": "pre", "css": "white-space: pre;" }, { "value": "pre-line", "css": "white-space: pre-line;" }, { "value": "pre-wrap", "css": "white-space: pre-wrap;" }, { "value": "break-spaces", "css": "white-space: break-spaces;" }], "engine": { "prefixes": ["whitespace"] } }, { "name": "word-break", "syntax": 'visual="[break-value]"', "values": [{ "value": "break-normal", "css": "overflow-wrap: normal; word-break: normal;" }, { "value": "break-words", "css": "overflow-wrap: break-word;" }, { "value": "break-all", "css": "word-break: break-all;" }, { "value": "break-keep", "css": "word-break: keep-all;" }] }, { "name": "hyphens", "values": [{ "value": "none", "css": "hyphens: none;" }, { "value": "manual", "css": "hyphens: manual;" }, { "value": "auto", "css": "hyphens: auto;" }], "engine": { "prefixes": ["hyphens"] } }, { "name": "text-indent", "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "text-indent: 0;" }], "engine": { "prefixes": ["indent"] } }, { "name": "vertical-align", "values": [{ "value": "baseline", "css": "vertical-align: baseline;" }, { "value": "top", "css": "vertical-align: top;" }, { "value": "middle", "css": "vertical-align: middle;" }, { "value": "bottom", "css": "vertical-align: bottom;" }, { "value": "text-top", "css": "vertical-align: text-top;" }, { "value": "text-bottom", "css": "vertical-align: text-bottom;" }, { "value": "sub", "css": "vertical-align: sub;" }, { "value": "super", "css": "vertical-align: super;" }], "engine": { "prefixes": ["align"] } }, { "name": "font-style", "syntax": 'visual="[style-value]"', "values": [{ "value": "italic", "css": "font-style: italic;" }, { "value": "not-italic", "css": "font-style: normal;" }] }, { "name": "font-smoothing", "syntax": 'visual="[smoothing-value]"', "values": [{ "value": "antialiased", "css": "-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;" }, { "value": "subpixel-antialiased", "css": "-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;" }] }, { "name": "line-clamp", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "1", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1;" }, { "value": "2", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;" }, { "value": "3", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;" }, { "value": "none", "css": "overflow: visible; display: block; -webkit-box-orient: horizontal; -webkit-line-clamp: none;" }], "engine": { "prefixes": ["line-clamp"] } }, { "name": "list-style", "values": [{ "value": "none", "css": "list-style-type: none;" }, { "value": "disc", "css": "list-style-type: disc;" }, { "value": "decimal", "css": "list-style-type: decimal;" }, { "value": "square", "css": "list-style-type: square;" }, { "value": "inside", "css": "list-style-position: inside;" }, { "value": "outside", "css": "list-style-position: outside;" }], "engine": { "prefixes": ["list"] } }, { "name": "text-shadow", "engine": { "enum": { "medium": "text-shadow: 0 2px 4px rgba(0,0,0,0.15);", "big": "text-shadow: 0 4px 8px rgba(0,0,0,0.2);" }, "prefixes": ["text-shadow"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "text-shadow: none;" }, { "value": "small", "css": "text-shadow: 0 1px 2px rgba(0,0,0,0.1);" }, { "value": "medium", "css": "text-shadow: 0 2px 4px rgba(0,0,0,0.1);" }, { "value": "big", "css": "text-shadow: 0 4px 8px rgba(0,0,0,0.1);" }] }, { "name": "font-variant-numeric", "syntax": 'visual="[variant-value]"', "values": [{ "value": "normal-nums", "css": "font-variant-numeric: normal;" }, { "value": "ordinal", "css": "font-variant-numeric: ordinal;" }, { "value": "slashed-zero", "css": "font-variant-numeric: slashed-zero;" }, { "value": "lining-nums", "css": "font-variant-numeric: lining-nums;" }, { "value": "oldstyle-nums", "css": "font-variant-numeric: oldstyle-nums;" }, { "value": "proportional-nums", "css": "font-variant-numeric: proportional-nums;" }, { "value": "tabular-nums", "css": "font-variant-numeric: tabular-nums;" }] }, { "name": "transform-perspective", "supportsArbitrary": true, "values": [{ "value": "none", "css": "perspective: none;" }, { "value": "dramatic", "css": "perspective: 100px;" }, { "value": "near", "css": "perspective: 300px;" }, { "value": "normal", "css": "perspective: 500px;" }, { "value": "midrange", "css": "perspective: 800px;" }, { "value": "far", "css": "perspective: 1000px;" }, { "value": "distant", "css": "perspective: 1200px;" }], "engine": { "prefixes": ["perspective"] } }, { "name": "transform-perspective-origin", "supportsArbitrary": true, "values": [{ "value": "center", "css": "perspective-origin: center;" }, { "value": "top", "css": "perspective-origin: top;" }, { "value": "bottom", "css": "perspective-origin: bottom;" }, { "value": "left", "css": "perspective-origin: left;" }, { "value": "right", "css": "perspective-origin: right;" }, { "value": "top-left", "css": "perspective-origin: top left;" }, { "value": "top-right", "css": "perspective-origin: top right;" }, { "value": "bottom-left", "css": "perspective-origin: bottom left;" }, { "value": "bottom-right", "css": "perspective-origin: bottom right;" }], "engine": { "prefixes": ["perspective-origin"] } }, { "name": "transform-rotate-3d", "engine": { "templates": { "rotate-x": "transform: rotateX({value});", "rotate-y": "transform: rotateY({value});", "rotate-z": "transform: rotateZ({value});" }, "prefixes": ["rotate-x", "rotate-y", "rotate-z"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: rotateX(0deg);" }, { "value": "45", "css": "transform: rotateX(45deg);" }, { "value": "90", "css": "transform: rotateX(90deg);" }, { "value": "180", "css": "transform: rotateX(180deg);" }] }, { "name": "transform-translate-z", "engine": { "scale": "spacing", "valuesAreExamples": true, "negatable": true, "template": "transform: translateZ({value});", "literals": { "0": "0", "near": "50px", "far": "-50px" }, "prefixes": ["translate-z"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: translateZ(0);" }, { "value": "near", "css": "transform: translateZ(50px);" }, { "value": "far", "css": "transform: translateZ(-50px);" }] }, { "name": "transform-style", "values": [{ "value": "flat", "css": "transform-style: flat;" }, { "value": "preserve-3d", "css": "transform-style: preserve-3d;" }], "engine": { "prefixes": ["transform-style"] } }, { "name": "transform-backface", "values": [{ "value": "visible", "css": "backface-visibility: visible;" }, { "value": "hidden", "css": "backface-visibility: hidden;" }], "engine": { "prefixes": ["backface"] } }, { "name": "mask", "engine": { "utilities": { "mask-clip": { "template": "mask-clip: {value};", "literals": { "border": "border-box", "padding": "padding-box", "content": "content-box", "text": "text" }, "passthrough": true, "arbitrary": true }, "mask-composite": { "template": "mask-composite: {value};", "passthrough": true }, "mask-image": { "template": "mask-image: url({value});", "arbitraryTemplate": "mask-image: {value};", "arbitraryWrap": "url", "literals": { "none": "none" }, "arbitrary": true, "passthrough": true }, "mask-mode": { "template": "mask-mode: {value};", "passthrough": true }, "mask-origin": { "template": "mask-origin: {value};", "literals": { "border": "border-box", "padding": "padding-box", "content": "content-box" }, "passthrough": true }, "mask-position": { "template": "mask-position: {value};", "literals": { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" }, "passthrough": true, "arbitrary": true }, "mask-repeat": { "template": "mask-repeat: {value};", "passthrough": true }, "mask-size": { "template": "mask-size: {value};", "passthrough": true, "arbitrary": true }, "mask-type": { "template": "mask-type: {value};", "passthrough": true } }, "prefixes": ["mask"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "mask-image: none;" }, { "value": "fade-y", "css": "mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);" }, { "value": "fade-x", "css": "mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);" }] }, { "name": "state-prefixes", "values": [{ "value": "hover:", "css": ":hover" }, { "value": "focus:", "css": ":focus" }, { "value": "active:", "css": ":active" }, { "value": "disabled:", "css": ":disabled" }, { "value": "visited:", "css": ":visited" }, { "value": "first:", "css": ":first-child" }, { "value": "last:", "css": ":last-child" }, { "value": "odd:", "css": ":nth-child(odd)" }, { "value": "even:", "css": ":nth-child(even)" }], "engine": { "prefixes": ["hover"] } }, { "name": "filter-brightness", "engine": { "scale": "brightness", "varPrefix": false, "valuesAreExamples": true, "template": "filter: brightness({value});", "prefixes": ["brightness"] }, "supportsArbitrary": true, "values": [{ "value": "dim", "css": "filter: brightness(0.5);" }, { "value": "dark", "css": "filter: brightness(0.75);" }, { "value": "normal", "css": "filter: brightness(1);" }, { "value": "bright", "css": "filter: brightness(1.25);" }, { "value": "vivid", "css": "filter: brightness(1.5);" }] }, { "name": "filter-contrast", "engine": { "scale": "contrast", "varPrefix": false, "valuesAreExamples": true, "template": "filter: contrast({value});", "prefixes": ["contrast"] }, "supportsArbitrary": true, "values": [{ "value": "low", "css": "filter: contrast(0.5);" }, { "value": "reduced", "css": "filter: contrast(0.75);" }, { "value": "normal", "css": "filter: contrast(1);" }, { "value": "high", "css": "filter: contrast(1.25);" }, { "value": "max", "css": "filter: contrast(1.5);" }] }, { "name": "filter-grayscale", "engine": { "scale": "grayscale", "varPrefix": false, "valuesAreExamples": true, "template": "filter: grayscale({value});", "prefixes": ["grayscale"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: grayscale(0%);" }, { "value": "partial", "css": "filter: grayscale(50%);" }, { "value": "full", "css": "filter: grayscale(100%);" }] }, { "name": "filter-hue-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "filter: hue-rotate(0deg);" }, { "value": "90", "css": "filter: hue-rotate(90deg);" }, { "value": "180", "css": "filter: hue-rotate(180deg);" }], "engine": { "prefixes": ["hue-rotate"] } }, { "name": "filter-invert", "engine": { "scale": "invert", "varPrefix": false, "valuesAreExamples": true, "template": "filter: invert({value});", "prefixes": ["invert"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: invert(0%);" }, { "value": "partial", "css": "filter: invert(50%);" }, { "value": "full", "css": "filter: invert(100%);" }] }, { "name": "filter-saturate", "engine": { "scale": "saturate", "varPrefix": false, "valuesAreExamples": true, "template": "filter: saturate({value});", "prefixes": ["saturate"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: saturate(0);" }, { "value": "low", "css": "filter: saturate(0.5);" }, { "value": "normal", "css": "filter: saturate(1);" }, { "value": "high", "css": "filter: saturate(1.5);" }, { "value": "vivid", "css": "filter: saturate(2);" }] }, { "name": "filter-sepia", "engine": { "scale": "sepia", "varPrefix": false, "valuesAreExamples": true, "template": "filter: sepia({value});", "prefixes": ["sepia"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: sepia(0%);" }, { "value": "partial", "css": "filter: sepia(50%);" }, { "value": "full", "css": "filter: sepia(100%);" }] }, { "name": "filter-drop-shadow", "engine": { "scale": "dropShadow", "varPrefix": false, "valuesAreExamples": true, "template": "filter: drop-shadow({value});", "prefixes": ["drop-shadow"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: none;" }, { "value": "tiny", "css": "filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));" }, { "value": "small", "css": "filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));" }, { "value": "medium", "css": "filter: drop-shadow(0 4px 3px rgba(0,0,0,0.07));" }, { "value": "big", "css": "filter: drop-shadow(0 10px 8px rgba(0,0,0,0.04));" }, { "value": "giant", "css": "filter: drop-shadow(0 20px 13px rgba(0,0,0,0.03));" }] }, { "name": "transition-property", "engine": { "keywords": { "transition-none": "transition-property: none;" }, "utilities": { "transition-behavior": { "template": "transition-behavior: {value};", "passthrough": true } }, "scale": "transitionProperty", "varPrefix": false, "valuesAreExamples": true, "template": "transition-property: {value}; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;", "prefixes": ["transition"] }, "values": [{ "value": "none", "css": "transition-property: none;" }, { "value": "all", "css": "transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "colors", "css": "transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "opacity", "css": "transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "shadow", "css": "transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "transform", "css": "transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }] }, { "name": "transition-duration", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "transition-duration: 75ms;" }, { "value": "quick", "css": "transition-duration: 100ms;" }, { "value": "fast", "css": "transition-duration: 150ms;" }, { "value": "normal", "css": "transition-duration: 200ms;" }, { "value": "slow", "css": "transition-duration: 300ms;" }, { "value": "slower", "css": "transition-duration: 500ms;" }, { "value": "lazy", "css": "transition-duration: 700ms;" }], "engine": { "prefixes": ["duration"] } }, { "name": "transition-timing", "supportsArbitrary": true, "values": [{ "value": "linear", "css": "transition-timing-function: linear;" }, { "value": "in", "css": "transition-timing-function: cubic-bezier(0.4, 0, 1, 1);" }, { "value": "out", "css": "transition-timing-function: cubic-bezier(0, 0, 0.2, 1);" }, { "value": "in-out", "css": "transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);" }], "engine": { "prefixes": ["ease"] } }, { "name": "transition-delay", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "transition-delay: 75ms;" }, { "value": "quick", "css": "transition-delay: 100ms;" }, { "value": "fast", "css": "transition-delay: 150ms;" }, { "value": "normal", "css": "transition-delay: 200ms;" }, { "value": "slow", "css": "transition-delay: 300ms;" }], "engine": { "prefixes": ["delay"] } }, { "name": "animation-builtin", "supportsArbitrary": true, "values": [{ "value": "none", "css": "animation: none;" }, { "value": "spin", "css": "animation: spin 1s linear infinite;" }, { "value": "ping", "css": "animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;" }, { "value": "pulse", "css": "animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;" }, { "value": "bounce", "css": "animation: bounce 1s infinite;" }], "engine": { "prefixes": ["animate"] } }, { "name": "animation-duration", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "animation-duration: 75ms;" }, { "value": "quick", "css": "animation-duration: 100ms;" }, { "value": "fast", "css": "animation-duration: 150ms;" }, { "value": "normal", "css": "animation-duration: 200ms;" }, { "value": "slow", "css": "animation-duration: 300ms;" }, { "value": "slower", "css": "animation-duration: 500ms;" }, { "value": "lazy", "css": "animation-duration: 700ms;" }], "engine": { "prefixes": ["animation-duration"] } }, { "name": "animation-delay", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "animation-delay: 75ms;" }, { "value": "quick", "css": "animation-delay: 100ms;" }, { "value": "fast", "css": "animation-delay: 150ms;" }, { "value": "normal", "css": "animation-delay: 200ms;" }, { "value": "slow", "css": "animation-delay: 300ms;" }], "engine": { "prefixes": ["animation-delay"] } }, { "name": "animation-iteration", "dynamic": true, "values": [{ "value": "1", "css": "animation-iteration-count: 1;" }, { "value": "infinite", "css": "animation-iteration-count: infinite;" }], "engine": { "prefixes": ["animation-iteration"] } }, { "name": "animation-direction", "values": [{ "value": "normal", "css": "animation-direction: normal;" }, { "value": "reverse", "css": "animation-direction: reverse;" }, { "value": "alternate", "css": "animation-direction: alternate;" }, { "value": "alternate-reverse", "css": "animation-direction: alternate-reverse;" }], "engine": { "prefixes": ["animation-direction"] } }, { "name": "animation-fill", "values": [{ "value": "none", "css": "animation-fill-mode: none;" }, { "value": "forwards", "css": "animation-fill-mode: forwards;" }, { "value": "backwards", "css": "animation-fill-mode: backwards;" }, { "value": "both", "css": "animation-fill-mode: both;" }], "engine": { "prefixes": ["animation-fill"] } }, { "name": "animation-play", "values": [{ "value": "running", "css": "animation-play-state: running;" }, { "value": "paused", "css": "animation-play-state: paused;" }], "engine": { "prefixes": ["animation-play"] } }, { "name": "transform-scale", "engine": { "utilities": { "scale-x": { "template": "transform: scaleX({value});", "numeric": { "unit": "", "divide": 100 }, "arbitrary": true }, "scale-y": { "template": "transform: scaleY({value});", "numeric": { "unit": "", "divide": 100 }, "arbitrary": true } }, "prefixes": ["scale"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: scale(0);" }, { "value": "50", "css": "transform: scale(0.5);" }, { "value": "75", "css": "transform: scale(0.75);" }, { "value": "100", "css": "transform: scale(1);" }, { "value": "110", "css": "transform: scale(1.1);" }, { "value": "125", "css": "transform: scale(1.25);" }, { "value": "150", "css": "transform: scale(1.5);" }] }, { "name": "transform-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: rotate(0deg);" }, { "value": "45", "css": "transform: rotate(45deg);" }, { "value": "90", "css": "transform: rotate(90deg);" }, { "value": "180", "css": "transform: rotate(180deg);" }], "engine": { "prefixes": ["rotate"] } }, { "name": "transform-translate", "engine": { "prefixes": ["translate-x", "translate-y"], "negatable": true, "templates": { "translate-x": "transform: translateX({value});", "translate-y": "transform: translateY({value});" }, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" } }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: translateX(0);" }, { "value": "tiny", "css": "transform: translateX(var(--s-tiny));" }, { "value": "small", "css": "transform: translateX(var(--s-small));" }, { "value": "medium", "css": "transform: translateX(var(--s-medium));" }, { "value": "big", "css": "transform: translateX(var(--s-big));" }, { "value": "full", "css": "transform: translateX(100%);" }, { "value": "1/2", "css": "transform: translateX(50%);" }, { "value": "-full", "css": "transform: translateX(-100%);" }, { "value": "-1/2", "css": "transform: translateX(-50%);" }] }, { "name": "transform-skew", "engine": { "utilities": { "-skew-x": { "template": "transform: skewX(-{value});", "numeric": { "unit": "deg" }, "arbitrary": true }, "-skew-y": { "template": "transform: skewY(-{value});", "numeric": { "unit": "deg" }, "arbitrary": true } }, "templates": { "skew-x": "transform: skewX({value});", "skew-y": "transform: skewY({value});" }, "prefixes": ["skew-x", "skew-y"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: skewX(0deg);" }, { "value": "3", "css": "transform: skewX(3deg);" }, { "value": "6", "css": "transform: skewX(6deg);" }, { "value": "12", "css": "transform: skewX(12deg);" }] }, { "name": "transform-origin", "supportsArbitrary": true, "values": [{ "value": "center", "css": "transform-origin: center;" }, { "value": "top", "css": "transform-origin: top;" }, { "value": "top-right", "css": "transform-origin: top right;" }, { "value": "right", "css": "transform-origin: right;" }, { "value": "bottom-right", "css": "transform-origin: bottom right;" }, { "value": "bottom", "css": "transform-origin: bottom;" }, { "value": "bottom-left", "css": "transform-origin: bottom left;" }, { "value": "left", "css": "transform-origin: left;" }, { "value": "top-left", "css": "transform-origin: top left;" }], "engine": { "prefixes": ["origin"] } }, { "name": "border", "engine": { "templates": { "border": "border-color: {value}; border-style: solid;", "border-t": "border-top-color: {value}; border-top-style: solid;", "border-b": "border-bottom-color: {value}; border-bottom-style: solid;", "border-l": "border-left-color: {value}; border-left-style: solid;", "border-r": "border-right-color: {value}; border-right-style: solid;", "border-x": "border-left-color: {value}; border-right-color: {value}; border-left-style: solid; border-right-style: solid;", "border-y": "border-top-color: {value}; border-bottom-color: {value}; border-top-style: solid; border-bottom-style: solid;" }, "prefixes": ["border", "border-t", "border-b", "border-l", "border-r", "border-x", "border-y"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "border-color: var(--c-primary); border-style: solid;" }, { "value": "gray-300", "css": "border-color: var(--c-gray-300); border-style: solid;" }, { "value": "danger", "css": "border-color: var(--c-danger); border-style: solid;" }] }, { "name": "border-width", "engine": { "templates": { "border-w": "border-width: {value};", "border-t-w": "border-top-width: {value};", "border-b-w": "border-bottom-width: {value};", "border-l-w": "border-left-width: {value};", "border-r-w": "border-right-width: {value};", "border-x-w": "border-left-width: {value}; border-right-width: {value};", "border-y-w": "border-top-width: {value}; border-bottom-width: {value};" }, "prefixes": ["border-w", "border-t-w", "border-b-w", "border-l-w", "border-r-w", "border-x-w", "border-y-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-width: var(--s-none);" }, { "value": "thin", "css": "border-width: var(--s-thin);" }, { "value": "regular", "css": "border-width: var(--s-regular);" }, { "value": "thick", "css": "border-width: var(--s-thick);" }] }, { "name": "border-style", "values": [{ "value": "solid", "css": "border-style: solid;" }, { "value": "dashed", "css": "border-style: dashed;" }, { "value": "dotted", "css": "border-style: dotted;" }, { "value": "double", "css": "border-style: double;" }, { "value": "none", "css": "border-style: none;" }], "engine": { "prefixes": ["border-style"] } }, { "name": "outline-w", "engine": { "template": "outline-style: var(--ss-outline-style, solid); outline-width: {value};", "prefixes": ["outline-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none);" }, { "value": "thin", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin);" }, { "value": "regular", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular);" }, { "value": "thick", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick);" }] }, { "name": "outline", "engine": { "template": "outline-color: {value};", "enum": { "none": "outline: none;" }, "prefixes": ["outline"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "outline-offset", "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "outline-offset: var(--s-none);" }, { "value": "thin", "css": "outline-offset: var(--s-thin);" }, { "value": "small", "css": "outline-offset: var(--s-small);" }, { "value": "medium", "css": "outline-offset: var(--s-medium);" }], "engine": { "prefixes": ["outline-offset"] } }, { "name": "outline-style", "values": [{ "value": "solid", "css": "--ss-outline-style: solid; outline-style: solid;" }, { "value": "dashed", "css": "--ss-outline-style: dashed; outline-style: dashed;" }, { "value": "dotted", "css": "--ss-outline-style: dotted; outline-style: dotted;" }, { "value": "double", "css": "--ss-outline-style: double; outline-style: double;" }, { "value": "none", "css": "--ss-outline-style: none; outline-style: none;" }], "engine": { "prefixes": ["outline-style"] } }, { "name": "ring", "engine": { "keywords": { "ring-inset": "--ring-inset: inset;" }, "utilities": { "ring-w": { "template": "--ss-ring-width: {value};", "scale": "spacing", "numeric": { "unit": "px" }, "arbitrary": true } }, "scale": "spacing", "valuesAreExamples": true, "template": "--ss-ring-width: {value}; box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color);", "literals": { "thin": "1px", "regular": "2px", "small": "4px", "medium": "6px", "big": "8px" }, "numeric": { "unit": "px" }, "enum": { "none": "box-shadow: 0 0 #0000;" }, "prefixes": ["ring"] }, "usesScale": "ring", "supportsArbitrary": true, "values": [{ "value": "none", "css": "box-shadow: 0 0 0 0 transparent;" }, { "value": "thin", "css": "box-shadow: var(--ring-inset) 0 0 0 1px var(--ss-ring-color);" }, { "value": "regular", "css": "box-shadow: var(--ring-inset) 0 0 0 2px var(--ss-ring-color);" }, { "value": "small", "css": "box-shadow: var(--ring-inset) 0 0 0 4px var(--ss-ring-color);" }, { "value": "medium", "css": "box-shadow: var(--ring-inset) 0 0 0 6px var(--ss-ring-color);" }, { "value": "big", "css": "box-shadow: var(--ring-inset) 0 0 0 8px var(--ss-ring-color);" }] }, { "name": "ring-color", "engine": { "utilities": { "ring-offset-color": { "template": "--ss-ring-offset-color: {value};", "scale": "colors", "color": true, "arbitrary": true } }, "prefixes": ["ring-color"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "--ss-ring-color: var(--c-primary);" }, { "value": "blue-500", "css": "--ss-ring-color: var(--c-blue-500);" }] }, { "name": "ring-offset", "engine": { "scale": "spacing", "numeric": { "unit": "px" }, "prefixes": ["ring-offset"] }, "supportsArbitrary": true, "values": [{ "value": "0", "css": "--ss-ring-offset-width: 0px;" }, { "value": "2", "css": "--ss-ring-offset-width: 2px;" }, { "value": "4", "css": "--ss-ring-offset-width: 4px;" }] }, { "name": "divide", "engine": { "prefixes": ["divide", "divide-x", "divide-y"], "templates": { "divide": "border-color: {value}; border-style: solid;", "divide-x": "border-left-color: {value}; border-right-color: {value}; border-left-style: solid; border-right-style: solid;", "divide-y": "border-top-color: {value}; border-bottom-color: {value}; border-top-style: solid; border-bottom-style: solid;" } }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "border-color: var(--c-primary); border-style: solid;" }, { "value": "gray-300", "css": "border-color: var(--c-gray-300); border-style: solid;" }, { "value": "danger", "css": "border-color: var(--c-danger); border-style: solid;" }] }, { "name": "divide-width", "engine": { "templates": { "divide-w": "border-top-width: calc({value} * (1 - var(--ss-divide-y-reverse))); border-bottom-width: calc({value} * var(--ss-divide-y-reverse)); border-left-width: calc({value} * (1 - var(--ss-divide-x-reverse))); border-right-width: calc({value} * var(--ss-divide-x-reverse));", "divide-x-w": "border-right-width: calc({value} * var(--ss-divide-x-reverse)); border-left-width: calc({value} * (1 - var(--ss-divide-x-reverse)));", "divide-y-w": "border-bottom-width: calc({value} * var(--ss-divide-y-reverse)); border-top-width: calc({value} * (1 - var(--ss-divide-y-reverse)));" }, "prefixes": ["divide-w", "divide-x-w", "divide-y-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-width: var(--s-none);" }, { "value": "thin", "css": "border-width: var(--s-thin);" }, { "value": "regular", "css": "border-width: var(--s-regular);" }, { "value": "thick", "css": "border-width: var(--s-thick);" }] }, { "name": "divide-style", "values": [{ "value": "solid", "css": "border-style: solid;" }, { "value": "dashed", "css": "border-style: dashed;" }, { "value": "dotted", "css": "border-style: dotted;" }, { "value": "double", "css": "border-style: double;" }, { "value": "none", "css": "border-style: none;" }], "engine": { "prefixes": ["divide-style"] } }, { "name": "divide-reverse", "syntax": 'visual="divide-{x|y}:reverse"', "engine": { "prefixes": [] }, "values": [{ "value": "divide-x:reverse", "css": "--ss-divide-x-reverse: 1;" }, { "value": "divide-y:reverse", "css": "--ss-divide-y-reverse: 1;" }] }, { "name": "space-between", "usesScale": "spacing", "supportsArbitrary": true, "engine": { "utilities": { "space-x": { "template": "margin-left: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "space-y": { "template": "margin-top: {value};", "scale": "spacing", "arbitrary": true, "negatable": true } }, "prefixes": ["space-x", "space-y"] }, "values": [{ "property": "space-x", "css": "margin-left: var(--s-{value});" }, { "property": "space-y", "css": "margin-top: var(--s-{value});" }], "scaleValues": ["none", "tiny", "small", "medium", "large", "big", "giant"] }, { "name": "fill", "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "none", "css": "fill: none;" }, { "value": "current", "css": "fill: currentColor;" }], "engine": { "prefixes": ["fill"] } }, { "name": "stroke", "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "none", "css": "stroke: none;" }, { "value": "current", "css": "stroke: currentColor;" }], "engine": { "prefixes": ["stroke"] } }, { "name": "stroke-width", "engine": { "enum": { "0": "stroke-width: 0px;" }, "prefixes": ["stroke-w"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "stroke-width: 0;" }, { "value": "1", "css": "stroke-width: 1px;" }, { "value": "2", "css": "stroke-width: 2px;" }] }, { "name": "content-visibility", "engine": { "attrs": ["visual", "layout"], "prefixes": ["content-visibility"] }, "values": [{ "value": "visible", "css": "content-visibility: visible;" }, { "value": "auto", "css": "content-visibility: auto;" }, { "value": "hidden", "css": "content-visibility: hidden;" }], "property": "visual" }, { "name": "contain", "engine": { "attrs": ["visual", "layout"], "prefixes": ["contain"] }, "values": [{ "value": "none", "css": "contain: none;" }, { "value": "strict", "css": "contain: strict;" }, { "value": "content", "css": "contain: content;" }, { "value": "size", "css": "contain: size;" }, { "value": "layout", "css": "contain: layout;" }, { "value": "style", "css": "contain: style;" }, { "value": "paint", "css": "contain: paint;" }], "property": "visual" }, { "name": "writing-mode", "engine": { "attrs": ["visual", "layout"], "aliases": ["writing"], "prefixes": ["writing-mode"] }, "values": [{ "value": "horizontal-tb", "css": "writing-mode: horizontal-tb;" }, { "value": "vertical-rl", "css": "writing-mode: vertical-rl;" }, { "value": "vertical-lr", "css": "writing-mode: vertical-lr;" }, { "value": "sideways-rl", "css": "writing-mode: sideways-rl;" }, { "value": "sideways-lr", "css": "writing-mode: sideways-lr;" }], "property": "visual" }] };
+  var d = { "layout": [{ "name": "display", "syntax": 'layout="[display-value]"', "values": [{ "value": "flex", "css": "display: flex;" }, { "value": "inline-flex", "css": "display: inline-flex;" }, { "value": "grid", "css": "display: grid;" }, { "value": "inline-grid", "css": "display: inline-grid;" }, { "value": "block", "css": "display: block;" }, { "value": "inline", "css": "display: inline;" }, { "value": "inline-block", "css": "display: inline-block;" }, { "value": "table", "css": "display: table;" }, { "value": "table-row", "css": "display: table-row;" }, { "value": "table-cell", "css": "display: table-cell;" }, { "value": "list-item", "css": "display: list-item;" }, { "value": "contents", "css": "display: contents;" }, { "value": "hidden", "css": "display: none;" }] }, { "name": "flex-direction", "syntax": 'layout="[direction]"', "values": [{ "value": "row", "css": "flex-direction: row;" }, { "value": "col", "css": "flex-direction: column;" }, { "value": "row-reverse", "css": "flex-direction: row-reverse;" }, { "value": "col-reverse", "css": "flex-direction: column-reverse;" }] }, { "name": "flex-wrap", "syntax": 'layout="[wrap-value]"', "values": [{ "value": "wrap", "css": "flex-wrap: wrap;" }, { "value": "nowrap", "css": "flex-wrap: nowrap;" }, { "value": "wrap-reverse", "css": "flex-wrap: wrap-reverse;" }] }, { "name": "flex-items", "syntax": 'layout="[flex-item-value]"', "values": [{ "value": "grow", "css": "flex-grow: 1;" }, { "value": "grow-0", "css": "flex-grow: 0;" }, { "value": "shrink", "css": "flex-shrink: 1;" }, { "value": "shrink-0", "css": "flex-shrink: 0;" }] }, { "name": "flex", "engine": { "template": "flex: {value};", "passthrough": true, "arbitrary": true, "prefixes": ["flex"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "1", "css": "flex: 1 1 0%;" }, { "value": "auto", "css": "flex: 1 1 auto;" }, { "value": "initial", "css": "flex: 0 1 auto;" }, { "value": "none", "css": "flex: none;" }] }, { "name": "flex-basis", "engine": { "template": "flex-basis: {value};", "enum": { "0": "flex-basis: 0px;" }, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["basis"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "auto", "css": "flex-basis: auto;" }, { "value": "0", "css": "flex-basis: 0;" }] }, { "name": "order", "engine": { "numeric": true, "passthrough": true, "prefixes": ["order"] }, "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "first", "css": "order: -9999;" }, { "value": "last", "css": "order: 9999;" }, { "value": "none", "css": "order: 0;" }, { "value": "1-12", "css": "order: {n};" }] }, { "name": "justify-content", "engine": { "passthrough": true, "prefixes": ["justify"] }, "values": [{ "value": "start", "css": "justify-content: flex-start;" }, { "value": "end", "css": "justify-content: flex-end;" }, { "value": "center", "css": "justify-content: center;" }, { "value": "between", "css": "justify-content: space-between;" }, { "value": "around", "css": "justify-content: space-around;" }, { "value": "evenly", "css": "justify-content: space-evenly;" }, { "value": "stretch", "css": "justify-content: stretch;" }] }, { "name": "align-items", "engine": { "passthrough": true, "prefixes": ["items"] }, "values": [{ "value": "start", "css": "align-items: flex-start;" }, { "value": "end", "css": "align-items: flex-end;" }, { "value": "center", "css": "align-items: center;" }, { "value": "baseline", "css": "align-items: baseline;" }, { "value": "stretch", "css": "align-items: stretch;" }] }, { "name": "align-self", "engine": { "passthrough": true, "prefixes": ["self"] }, "values": [{ "value": "auto", "css": "align-self: auto;" }, { "value": "start", "css": "align-self: flex-start;" }, { "value": "end", "css": "align-self: flex-end;" }, { "value": "center", "css": "align-self: center;" }, { "value": "baseline", "css": "align-self: baseline;" }, { "value": "stretch", "css": "align-self: stretch;" }] }, { "name": "align-content", "engine": { "passthrough": true, "prefixes": ["content"] }, "values": [{ "value": "start", "css": "align-content: flex-start;" }, { "value": "end", "css": "align-content: flex-end;" }, { "value": "center", "css": "align-content: center;" }, { "value": "between", "css": "align-content: space-between;" }, { "value": "around", "css": "align-content: space-around;" }, { "value": "evenly", "css": "align-content: space-evenly;" }, { "value": "stretch", "css": "align-content: stretch;" }] }, { "name": "shorthand-alignment", "syntax": 'layout="[alignment]"', "values": [{ "value": "center", "css": "justify-content: center; align-items: center;" }, { "value": "start", "css": "justify-content: flex-start; align-items: flex-start;" }, { "value": "end", "css": "justify-content: flex-end; align-items: flex-end;" }, { "value": "between", "css": "justify-content: space-between;" }, { "value": "around", "css": "justify-content: space-around;" }, { "value": "evenly", "css": "justify-content: space-evenly;" }] }, { "name": "justify-items", "engine": { "passthrough": true, "prefixes": ["justify-items"] }, "values": [{ "value": "start", "css": "justify-items: start;" }, { "value": "end", "css": "justify-items: end;" }, { "value": "center", "css": "justify-items: center;" }, { "value": "stretch", "css": "justify-items: stretch;" }] }, { "name": "justify-self", "engine": { "passthrough": true, "prefixes": ["justify-self"] }, "values": [{ "value": "auto", "css": "justify-self: auto;" }, { "value": "start", "css": "justify-self: start;" }, { "value": "end", "css": "justify-self: end;" }, { "value": "center", "css": "justify-self: center;" }, { "value": "stretch", "css": "justify-self: stretch;" }] }, { "name": "place-content", "engine": { "passthrough": true, "prefixes": ["place-content"] }, "values": [{ "value": "start", "css": "place-content: start;" }, { "value": "end", "css": "place-content: end;" }, { "value": "center", "css": "place-content: center;" }, { "value": "between", "css": "place-content: space-between;" }, { "value": "around", "css": "place-content: space-around;" }, { "value": "evenly", "css": "place-content: space-evenly;" }, { "value": "stretch", "css": "place-content: stretch;" }] }, { "name": "place-items", "engine": { "passthrough": true, "prefixes": ["place-items"] }, "values": [{ "value": "start", "css": "place-items: start;" }, { "value": "end", "css": "place-items: end;" }, { "value": "center", "css": "place-items: center;" }, { "value": "stretch", "css": "place-items: stretch;" }] }, { "name": "place-self", "engine": { "passthrough": true, "prefixes": ["place-self"] }, "values": [{ "value": "auto", "css": "place-self: auto;" }, { "value": "start", "css": "place-self: start;" }, { "value": "end", "css": "place-self: end;" }, { "value": "center", "css": "place-self: center;" }, { "value": "stretch", "css": "place-self: stretch;" }] }, { "name": "grid-columns", "engine": { "arbitraryTemplate": "grid-template-columns: {value};", "prefixes": ["grid-cols"] }, "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "1-12", "css": "grid-template-columns: repeat({n}, minmax(0, 1fr));" }, { "value": "none", "css": "grid-template-columns: none;" }, { "value": "subgrid", "css": "grid-template-columns: subgrid;" }] }, { "name": "grid-rows", "engine": { "arbitrary": true, "arbitraryTemplate": "grid-template-rows: {value};", "prefixes": ["grid-rows"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-template-rows: repeat({n}, minmax(0, 1fr));" }, { "value": "none", "css": "grid-template-rows: none;" }, { "value": "subgrid", "css": "grid-template-rows: subgrid;" }] }, { "name": "grid-column-span", "engine": { "utilities": { "col-start": { "template": "grid-column-start: {value};", "numeric": true, "passthrough": true }, "col-end": { "template": "grid-column-end: {value};", "numeric": true, "passthrough": true } }, "prefixes": ["col-span"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-column: span {n} / span {n};" }, { "value": "full", "css": "grid-column: 1 / -1;" }] }, { "name": "grid-row-span", "engine": { "utilities": { "row-start": { "template": "grid-row-start: {value};", "numeric": true, "passthrough": true }, "row-end": { "template": "grid-row-end: {value};", "numeric": true, "passthrough": true } }, "prefixes": ["row-span"] }, "dynamic": true, "values": [{ "value": "1-12", "css": "grid-row: span {n} / span {n};" }, { "value": "full", "css": "grid-row: 1 / -1;" }] }, { "name": "grid-auto-flow", "values": [{ "value": "row", "css": "grid-auto-flow: row;" }, { "value": "col", "css": "grid-auto-flow: column;" }, { "value": "dense", "css": "grid-auto-flow: dense;" }, { "value": "row-dense", "css": "grid-auto-flow: row dense;" }, { "value": "col-dense", "css": "grid-auto-flow: column dense;" }], "engine": { "prefixes": ["grid-flow"] } }, { "name": "grid-auto-sizing", "engine": { "templates": { "auto-cols": "grid-auto-columns: {value};", "auto-rows": "grid-auto-rows: {value};" }, "passthrough": true, "arbitrary": true, "prefixes": ["auto-cols", "auto-rows"] }, "dynamic": true, "values": [{ "value": "auto", "css": "auto" }, { "value": "min", "css": "min-content" }, { "value": "max", "css": "max-content" }, { "value": "fr", "css": "minmax(0, 1fr)" }] }, { "name": "position", "syntax": 'layout="[position-value]"', "values": [{ "value": "static", "css": "position: static;" }, { "value": "relative", "css": "position: relative;" }, { "value": "absolute", "css": "position: absolute;" }, { "value": "fixed", "css": "position: fixed;" }, { "value": "sticky", "css": "position: sticky;" }] }, { "name": "inset", "engine": { "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["inset", "top"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "inset", "css": "inset: {value};" }, { "value": "inset-x", "css": "left: {value}; right: {value};" }, { "value": "inset-y", "css": "top: {value}; bottom: {value};" }, { "value": "top", "css": "top: {value};" }, { "value": "right", "css": "right: {value};" }, { "value": "bottom", "css": "bottom: {value};" }, { "value": "left", "css": "left: {value};" }] }, { "name": "z-index", "usesScale": "zIndex", "values": [{ "value": "base", "css": "z-index: var(--z-base);" }, { "value": "low", "css": "z-index: var(--z-low);" }, { "value": "mid", "css": "z-index: var(--z-mid);" }, { "value": "high", "css": "z-index: var(--z-high);" }, { "value": "top", "css": "z-index: var(--z-top);" }], "engine": { "prefixes": ["z"] } }, { "name": "visibility", "syntax": 'layout="[visibility-value]"', "values": [{ "value": "visible", "css": "visibility: visible;" }, { "value": "invisible", "css": "visibility: hidden;" }] }, { "name": "overflow", "engine": { "aliases": ["overflow-x", "overflow-y"], "templates": { "overflow-x": "overflow-x: {value};", "overflow-y": "overflow-y: {value};" }, "prefixes": ["overflow"] }, "values": [{ "value": "auto", "css": "overflow: auto;" }, { "value": "hidden", "css": "overflow: hidden;" }, { "value": "visible", "css": "overflow: visible;" }, { "value": "scroll", "css": "overflow: scroll;" }, { "value": "clip", "css": "overflow: clip;" }] }, { "name": "box-sizing", "values": [{ "value": "border", "css": "box-sizing: border-box;" }, { "value": "content", "css": "box-sizing: content-box;" }], "engine": { "prefixes": ["box"] } }, { "name": "float-clear", "values": [{ "prefix": "float", "value": "left", "css": "float: left;" }, { "prefix": "float", "value": "right", "css": "float: right;" }, { "prefix": "float", "value": "none", "css": "float: none;" }, { "prefix": "clear", "value": "left", "css": "clear: left;" }, { "prefix": "clear", "value": "right", "css": "clear: right;" }, { "prefix": "clear", "value": "both", "css": "clear: both;" }, { "prefix": "clear", "value": "none", "css": "clear: none;" }], "engine": { "prefixes": ["float", "clear"] } }, { "name": "aspect-ratio", "supportsArbitrary": true, "values": [{ "value": "auto", "css": "aspect-ratio: auto;" }, { "value": "square", "css": "aspect-ratio: 1 / 1;" }, { "value": "video", "css": "aspect-ratio: 16 / 9;" }], "engine": { "prefixes": ["aspect"] } }, { "name": "object-fit", "values": [{ "value": "contain", "css": "object-fit: contain;" }, { "value": "cover", "css": "object-fit: cover;" }, { "value": "fill", "css": "object-fit: fill;" }, { "value": "none", "css": "object-fit: none;" }, { "value": "scale-down", "css": "object-fit: scale-down;" }], "engine": { "prefixes": ["object"] } }, { "name": "object-position", "engine": { "passthrough": true, "prefixes": ["object-pos"] }, "supportsArbitrary": true, "values": [{ "value": "center", "css": "object-position: center;" }, { "value": "top", "css": "object-position: top;" }, { "value": "bottom", "css": "object-position: bottom;" }, { "value": "left", "css": "object-position: left;" }, { "value": "right", "css": "object-position: right;" }, { "value": "top-left", "css": "object-position: top left;" }, { "value": "top-right", "css": "object-position: top right;" }, { "value": "bottom-left", "css": "object-position: bottom left;" }, { "value": "bottom-right", "css": "object-position: bottom right;" }] }, { "name": "container", "syntax": 'layout="container"', "engine": { "css": "width: 100%; margin-left: auto; margin-right: auto;", "keywords": { "container": "width: 100%; margin-left: auto; margin-right: auto;" }, "utilities": { "container-type": { "template": "container-type: {value};", "literals": { "inline": "inline-size", "size": "size", "normal": "normal" }, "passthrough": true }, "container-name": { "template": "container-name: {value};", "passthrough": true } } }, "values": [{ "value": "container", "css": "width: 100%; margin-left: auto; margin-right: auto;" }] }, { "name": "isolation", "values": [{ "value": "isolate", "css": "isolation: isolate;" }, { "value": "auto", "css": "isolation: auto;" }], "engine": { "prefixes": ["isolation"] } }, { "name": "overscroll", "engine": { "aliases": ["overscroll-x", "overscroll-y"], "templates": { "overscroll-x": "overscroll-behavior-x: {value};", "overscroll-y": "overscroll-behavior-y: {value};" }, "prefixes": ["overscroll"] }, "values": [{ "value": "auto", "css": "overscroll-behavior: auto;" }, { "value": "contain", "css": "overscroll-behavior: contain;" }, { "value": "none", "css": "overscroll-behavior: none;" }] }, { "name": "columns", "dynamic": true, "values": [{ "value": "1-12", "css": "columns: {n};" }, { "value": "auto", "css": "columns: auto;" }], "engine": { "prefixes": ["cols"] } }, { "name": "border-collapse", "syntax": 'layout="[value]"', "values": [{ "value": "collapse", "css": "border-collapse: collapse;" }, { "value": "separate", "css": "border-collapse: separate;" }] }, { "name": "border-spacing", "engine": { "prefixes": ["border-spacing"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "border-spacing", "css": "border-spacing: {value};" }, { "value": "border-spacing-x", "css": "border-spacing: {value} 0;" }, { "value": "border-spacing-y", "css": "border-spacing: 0 {value};" }] }, { "name": "table-layout", "values": [{ "value": "auto", "css": "table-layout: auto;" }, { "value": "fixed", "css": "table-layout: fixed;" }], "engine": { "prefixes": ["table"] } }, { "name": "caption-side", "values": [{ "value": "top", "css": "caption-side: top;" }, { "value": "bottom", "css": "caption-side: bottom;" }], "engine": { "prefixes": ["caption"] } }, { "name": "logical-inset", "syntax": 'layout="inset-{s|e|bs|be}:[value]"', "values": [{ "property": "inset-s", "css": "inset-inline-start: var(--s-{value});" }, { "property": "inset-e", "css": "inset-inline-end: var(--s-{value});" }, { "property": "inset-bs", "css": "inset-block-start: var(--s-{value});" }, { "property": "inset-be", "css": "inset-block-end: var(--s-{value});" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "inset-s": { "template": "inset-inline-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%", "auto": "auto" } }, "inset-e": { "template": "inset-inline-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%", "auto": "auto" } }, "inset-bs": { "template": "inset-block-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%", "auto": "auto" } }, "inset-be": { "template": "inset-block-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%", "auto": "auto" } } } } }, { "name": "display-extended", "syntax": 'layout="flow-root | inline-table | table-caption | table-column | table-column-group | table-header-group | table-row-group | table-footer-group"', "values": [{ "value": "inline-table", "css": "display: inline-table;" }, { "value": "table-caption", "css": "display: table-caption;" }, { "value": "table-column", "css": "display: table-column;" }, { "value": "table-column-group", "css": "display: table-column-group;" }, { "value": "table-footer-group", "css": "display: table-footer-group;" }, { "value": "table-header-group", "css": "display: table-header-group;" }, { "value": "table-row-group", "css": "display: table-row-group;" }, { "value": "flow-root", "css": "display: flow-root;" }], "engine": { "explicit": true, "prefixes": [], "keywords": { "inline-table": "display: inline-table;", "table-caption": "display: table-caption;", "table-column": "display: table-column;", "table-column-group": "display: table-column-group;", "table-footer-group": "display: table-footer-group;", "table-header-group": "display: table-header-group;", "table-row-group": "display: table-row-group;", "flow-root": "display: flow-root;" } } }, { "name": "screen-reader", "syntax": 'layout="sr-only | not-sr-only"', "values": [{ "value": "sr-only", "css": "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;" }, { "value": "not-sr-only", "css": "position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal;" }], "engine": { "explicit": true, "prefixes": [], "keywords": { "sr-only": "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0;", "not-sr-only": "position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip-path: none; white-space: normal;" } } }, { "name": "grid-placement", "syntax": 'layout="col:[n|auto|full|span-n] row:[n|auto|full|span-n]"', "values": [{ "property": "col", "css": "grid-column: 3;" }, { "property": "col", "css": "grid-column: span 2 / span 2;" }, { "property": "col", "css": "grid-column: 1 / -1;" }, { "property": "row", "css": "grid-row: auto;" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "col": { "template": "grid-column: {value};", "arbitrary": true, "negatable": true, "numeric": { "unit": "", "divide": null, "integer": true }, "enum": { "auto": "grid-column: auto;", "full": "grid-column: 1 / -1;" }, "patterns": [{ "re": "^span-(\\d+)$", "template": "grid-column: span $1 / span $1;" }] }, "row": { "template": "grid-row: {value};", "arbitrary": true, "negatable": true, "numeric": { "unit": "", "divide": null, "integer": true }, "enum": { "auto": "grid-row: auto;", "full": "grid-row: 1 / -1;" }, "patterns": [{ "re": "^span-(\\d+)$", "template": "grid-row: span $1 / span $1;" }] } } } }, { "name": "fragmentation", "syntax": 'layout="break-before:[value] break-after:[value] break-inside:[value] box-decoration:[slice|clone]"', "values": [{ "property": "break-before", "css": "break-before: page;" }, { "property": "break-inside", "css": "break-inside: avoid;" }, { "property": "box-decoration", "css": "box-decoration-break: clone;" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "break-before": { "template": "break-before: {value};", "arbitrary": true, "enum": { "auto": "break-before: auto;", "avoid": "break-before: avoid;", "all": "break-before: all;", "avoid-page": "break-before: avoid-page;", "page": "break-before: page;", "left": "break-before: left;", "right": "break-before: right;", "column": "break-before: column;" } }, "break-after": { "template": "break-after: {value};", "arbitrary": true, "enum": { "auto": "break-after: auto;", "avoid": "break-after: avoid;", "all": "break-after: all;", "avoid-page": "break-after: avoid-page;", "page": "break-after: page;", "left": "break-after: left;", "right": "break-after: right;", "column": "break-after: column;" } }, "break-inside": { "template": "break-inside: {value};", "arbitrary": true, "enum": { "auto": "break-inside: auto;", "avoid": "break-inside: avoid;", "avoid-page": "break-inside: avoid-page;", "avoid-column": "break-inside: avoid-column;" } }, "box-decoration": { "enum": { "slice": "-webkit-box-decoration-break: slice; box-decoration-break: slice;", "clone": "-webkit-box-decoration-break: clone; box-decoration-break: clone;" } } } } }], "space": [{ "name": "padding", "usesScale": "spacing", "values": [{ "property": "p", "css": "padding: var(--s-{value});" }, { "property": "p-t", "css": "padding-top: var(--s-{value});" }, { "property": "p-r", "css": "padding-right: var(--s-{value});" }, { "property": "p-b", "css": "padding-bottom: var(--s-{value});" }, { "property": "p-l", "css": "padding-left: var(--s-{value});" }, { "property": "p-x", "css": "padding-left: var(--s-{value}); padding-right: var(--s-{value});" }, { "property": "p-y", "css": "padding-top: var(--s-{value}); padding-bottom: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x"], "supportsArbitrary": true, "engine": { "prefixes": ["p", "p-side"] } }, { "name": "margin", "engine": { "literals": { "auto": "auto" }, "prefixes": ["m", "m-side"] }, "usesScale": "spacing", "values": [{ "property": "m", "css": "margin: var(--s-{value});" }, { "property": "m-t", "css": "margin-top: var(--s-{value});" }, { "property": "m-r", "css": "margin-right: var(--s-{value});" }, { "property": "m-b", "css": "margin-bottom: var(--s-{value});" }, { "property": "m-l", "css": "margin-left: var(--s-{value});" }, { "property": "m-x", "css": "margin-left: var(--s-{value}); margin-right: var(--s-{value});" }, { "property": "m-y", "css": "margin-top: var(--s-{value}); margin-bottom: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "auto"], "supportsArbitrary": true, "supportsNegative": true }, { "name": "gap", "usesScale": "spacing", "values": [{ "property": "g", "css": "gap: var(--s-{value});" }, { "property": "g-x", "css": "column-gap: var(--s-{value});" }, { "property": "g-y", "css": "row-gap: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x"], "supportsArbitrary": true, "engine": { "prefixes": ["g", "g-axis"] } }, { "name": "width", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["w"] }, "usesScale": "spacing", "values": [{ "property": "w", "css": "width: var(--s-{value});" }, { "property": "min-w", "css": "min-width: var(--s-{value});" }, { "property": "max-w", "css": "max-width: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }, { "name": "height", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["h"] }, "usesScale": "spacing", "values": [{ "property": "h", "css": "height: var(--s-{value});" }, { "property": "min-h", "css": "min-height: var(--s-{value});" }, { "property": "max-h", "css": "max-height: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }, { "name": "size", "engine": { "literals": { "min": "min-content", "max": "max-content", "fit": "fit-content", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" }, "prefixes": ["size"] }, "usesScale": "spacing", "values": [{ "property": "size", "css": "width: var(--s-{value}); height: var(--s-{value});" }], "scaleValues": ["none", "thin", "regular", "thick", "tiny", "tiny-2x", "small", "small-2x", "small-3x", "small-4x", "medium", "medium-2x", "medium-3x", "medium-4x", "large", "large-2x", "large-3x", "large-4x", "big", "big-2x", "big-3x", "big-4x", "giant", "giant-2x", "giant-3x", "giant-4x", "vast", "vast-2x", "vast-3x", "vast-4x", "vast-5x", "vast-6x", "vast-7x", "vast-8x", "vast-9x", "vast-10x", "min", "max", "fit", "full", "half", "third", "third-2x", "quarter", "quarter-3x", "1/1", "1/2", "1/3", "2/3", "1/4", "2/4", "3/4"], "percentageAdjectives": [{ "name": "full", "value": "100%" }, { "name": "half", "value": "50%" }, { "name": "third", "value": "33.333333%" }, { "name": "third-2x", "value": "66.666667%" }, { "name": "quarter", "value": "25%" }, { "name": "quarter-3x", "value": "75%" }], "supportsArbitrary": true }, { "name": "logical-padding", "syntax": 'space="p-{s|e|bs|be}:[value]"', "values": [{ "property": "p-s", "css": "padding-inline-start: var(--s-{value});" }, { "property": "p-e", "css": "padding-inline-end: var(--s-{value});" }, { "property": "p-bs", "css": "padding-block-start: var(--s-{value});" }, { "property": "p-be", "css": "padding-block-end: var(--s-{value});" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "p-s": { "template": "padding-inline-start: {value};", "scale": "spacing", "arbitrary": true }, "p-e": { "template": "padding-inline-end: {value};", "scale": "spacing", "arbitrary": true }, "p-bs": { "template": "padding-block-start: {value};", "scale": "spacing", "arbitrary": true }, "p-be": { "template": "padding-block-end: {value};", "scale": "spacing", "arbitrary": true } } } }, { "name": "logical-margin", "syntax": 'space="m-{s|e|bs|be}:[value]"', "values": [{ "property": "m-s", "css": "margin-inline-start: var(--s-{value});" }, { "property": "m-e", "css": "margin-inline-end: var(--s-{value});" }, { "property": "m-bs", "css": "margin-block-start: var(--s-{value});" }, { "property": "m-be", "css": "margin-block-end: var(--s-{value});" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "m-s": { "template": "margin-inline-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "auto": "auto" } }, "m-e": { "template": "margin-inline-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "auto": "auto" } }, "m-bs": { "template": "margin-block-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "auto": "auto" } }, "m-be": { "template": "margin-block-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "auto": "auto" } } } } }, { "name": "logical-size", "syntax": 'space="{inline|block|min-inline|max-inline|min-block|max-block}:[value]"', "values": [{ "property": "inline", "css": "inline-size: var(--s-{value});" }, { "property": "block", "css": "block-size: var(--s-{value});" }, { "property": "min-inline", "css": "min-inline-size: var(--s-{value});" }, { "property": "max-inline", "css": "max-inline-size: var(--s-{value});" }, { "property": "min-block", "css": "min-block-size: var(--s-{value});" }, { "property": "max-block", "css": "max-block-size: var(--s-{value});" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "inline": { "template": "inline-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } }, "block": { "template": "block-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } }, "min-inline": { "template": "min-inline-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } }, "max-inline": { "template": "max-inline-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } }, "min-block": { "template": "min-block-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } }, "max-block": { "template": "max-block-size: {value};", "scale": "spacing", "arbitrary": true, "literals": { "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%" } } } } }], "visual": [{ "name": "background-color", "engine": { "template": "background-color: {value};", "prefixes": ["bg"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-color", "engine": { "template": "color: {value};", "prefixes": ["text"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-size", "engine": { "valuesAreExamples": true, "template": "font-size: {value}; line-height: var(--font-lh-{key});", "twTemplate": "font-size: {value}; line-height: var(--tw-leading-{key});", "arbitraryTemplate": "font-size: {value};", "prefixes": ["text-size"] }, "usesScale": "fontSize", "supportsArbitrary": true, "values": [{ "value": "mini", "css": "font-size: var(--font-mini); line-height: var(--font-lh-mini);" }, { "value": "small", "css": "font-size: var(--font-small); line-height: var(--font-lh-small);" }, { "value": "base", "css": "font-size: var(--font-base); line-height: var(--font-lh-base);" }, { "value": "large", "css": "font-size: var(--font-large); line-height: var(--font-lh-large);" }, { "value": "big", "css": "font-size: var(--font-big); line-height: var(--font-lh-big);" }, { "value": "huge", "css": "font-size: var(--font-huge); line-height: var(--font-lh-huge);" }, { "value": "grand", "css": "font-size: var(--font-grand); line-height: var(--font-lh-grand);" }, { "value": "giant", "css": "font-size: var(--font-giant); line-height: var(--font-lh-giant);" }, { "value": "mount", "css": "font-size: var(--font-mount); line-height: var(--font-lh-mount);" }, { "value": "mega", "css": "font-size: var(--font-mega); line-height: var(--font-lh-mega);" }, { "value": "giga", "css": "font-size: var(--font-giga); line-height: var(--font-lh-giga);" }, { "value": "tera", "css": "font-size: var(--font-tera); line-height: var(--font-lh-tera);" }, { "value": "hero", "css": "font-size: var(--font-hero); line-height: var(--font-lh-hero);" }] }, { "name": "font-weight", "usesScale": "fontWeight", "values": [{ "value": "normal", "css": "font-weight: var(--fw-normal);" }, { "value": "medium", "css": "font-weight: var(--fw-medium);" }, { "value": "bold", "css": "font-weight: var(--fw-bold);" }], "engine": { "prefixes": ["font"] } }, { "name": "font-family", "values": [{ "value": "sans", "css": 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";' }, { "value": "serif", "css": 'font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;' }, { "value": "mono", "css": 'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;' }], "engine": { "prefixes": ["font"] } }, { "name": "typography-keywords", "syntax": 'visual="[keyword]"', "values": [{ "value": "decoration-solid", "css": "text-decoration-style: solid;" }, { "value": "decoration-double", "css": "text-decoration-style: double;" }, { "value": "decoration-dotted", "css": "text-decoration-style: dotted;" }, { "value": "decoration-dashed", "css": "text-decoration-style: dashed;" }, { "value": "decoration-wavy", "css": "text-decoration-style: wavy;" }] }, { "name": "letter-spacing", "supportsArbitrary": true, "values": [{ "value": "tighter", "css": "letter-spacing: -0.05em;" }, { "value": "tight", "css": "letter-spacing: -0.025em;" }, { "value": "normal", "css": "letter-spacing: 0;" }, { "value": "wide", "css": "letter-spacing: 0.025em;" }, { "value": "wider", "css": "letter-spacing: 0.05em;" }, { "value": "widest", "css": "letter-spacing: 0.1em;" }], "engine": { "prefixes": ["tracking"] } }, { "name": "line-height", "supportsArbitrary": true, "values": [{ "value": "none", "css": "line-height: 1;" }, { "value": "tight", "css": "line-height: 1.25;" }, { "value": "snug", "css": "line-height: 1.375;" }, { "value": "normal", "css": "line-height: 1.5;" }, { "value": "relaxed", "css": "line-height: 1.625;" }, { "value": "loose", "css": "line-height: 2;" }], "engine": { "prefixes": ["leading"] } }, { "name": "border-radius", "engine": { "templates": { "rounded": "border-radius: {value};", "rounded-t": "border-top-left-radius: {value}; border-top-right-radius: {value};", "rounded-b": "border-bottom-left-radius: {value}; border-bottom-right-radius: {value};", "rounded-l": "border-top-left-radius: {value}; border-bottom-left-radius: {value};", "rounded-r": "border-top-right-radius: {value}; border-bottom-right-radius: {value};", "rounded-tl": "border-top-left-radius: {value};", "rounded-tr": "border-top-right-radius: {value};", "rounded-bl": "border-bottom-left-radius: {value};", "rounded-br": "border-bottom-right-radius: {value};" }, "prefixes": ["rounded", "rounded-t", "rounded-b", "rounded-l", "rounded-r", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br"] }, "usesScale": "radius", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-radius: var(--r-none);" }, { "value": "small", "css": "border-radius: var(--r-small);" }, { "value": "medium", "css": "border-radius: var(--r-medium);" }, { "value": "big", "css": "border-radius: var(--r-big);" }, { "value": "round", "css": "border-radius: var(--r-round);" }] }, { "name": "box-shadow", "usesScale": "shadow", "values": [{ "value": "none", "css": "box-shadow: var(--shadow-none);" }, { "value": "small", "css": "box-shadow: var(--shadow-small);" }, { "value": "medium", "css": "box-shadow: var(--shadow-medium);" }, { "value": "big", "css": "box-shadow: var(--shadow-big);" }, { "value": "giant", "css": "box-shadow: var(--shadow-giant);" }], "engine": { "prefixes": ["shadow"] } }, { "name": "opacity", "dynamic": true, "supportsArbitrary": true, "values": [{ "value": "0", "css": "opacity: 0;" }, { "value": "25", "css": "opacity: 0.25;" }, { "value": "50", "css": "opacity: 0.5;" }, { "value": "75", "css": "opacity: 0.75;" }, { "value": "100", "css": "opacity: 1;" }], "engine": { "prefixes": ["opacity"] } }, { "name": "filter-blur", "engine": { "scale": "blur", "varPrefix": false, "valuesAreExamples": true, "template": "filter: blur({value});", "enum": { "none": "filter: none;" }, "prefixes": ["blur"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: none;" }, { "value": "tiny", "css": "filter: blur(2px);" }, { "value": "small", "css": "filter: blur(4px);" }, { "value": "medium", "css": "filter: blur(8px);" }, { "value": "big", "css": "filter: blur(12px);" }, { "value": "giant", "css": "filter: blur(24px);" }, { "value": "vast", "css": "filter: blur(48px);" }] }, { "name": "cursor", "values": [{ "value": "auto", "css": "cursor: auto;" }, { "value": "default", "css": "cursor: default;" }, { "value": "pointer", "css": "cursor: pointer;" }, { "value": "wait", "css": "cursor: wait;" }, { "value": "text", "css": "cursor: text;" }, { "value": "move", "css": "cursor: move;" }, { "value": "not-allowed", "css": "cursor: not-allowed;" }, { "value": "grab", "css": "cursor: grab;" }, { "value": "grabbing", "css": "cursor: grabbing;" }], "engine": { "prefixes": ["cursor"] } }, { "name": "user-select", "values": [{ "value": "none", "css": "user-select: none;" }, { "value": "text", "css": "user-select: text;" }, { "value": "all", "css": "user-select: all;" }, { "value": "auto", "css": "user-select: auto;" }], "engine": { "prefixes": ["select"] } }, { "name": "pointer-events", "values": [{ "value": "none", "css": "pointer-events: none;" }, { "value": "auto", "css": "pointer-events: auto;" }], "engine": { "prefixes": ["pointer-events"] } }, { "name": "blend-modes", "values": [{ "value": "normal", "css": "mix-blend-mode: normal;" }, { "value": "multiply", "css": "mix-blend-mode: multiply;" }, { "value": "screen", "css": "mix-blend-mode: screen;" }, { "value": "overlay", "css": "mix-blend-mode: overlay;" }, { "value": "darken", "css": "mix-blend-mode: darken;" }, { "value": "lighten", "css": "mix-blend-mode: lighten;" }], "engine": { "prefixes": ["mix-blend"] } }, { "name": "accent-color", "engine": { "template": "accent-color: {value};", "prefixes": ["accent"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "caret-color", "engine": { "template": "caret-color: {value};", "prefixes": ["caret"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "appearance", "values": [{ "value": "none", "css": "appearance: none;" }, { "value": "auto", "css": "appearance: auto;" }], "engine": { "prefixes": ["appearance"] } }, { "name": "background-image", "engine": { "arbitraryWrap": "url", "enum": { "gradient-to-t": "background-image: linear-gradient(to top, var(--ss-gradient-stops, transparent));", "gradient-to-tr": "background-image: linear-gradient(to top right, var(--ss-gradient-stops, transparent));", "gradient-to-r": "background-image: linear-gradient(to right, var(--ss-gradient-stops, transparent));", "gradient-to-br": "background-image: linear-gradient(to bottom right, var(--ss-gradient-stops, transparent));", "gradient-to-b": "background-image: linear-gradient(to bottom, var(--ss-gradient-stops, transparent));", "gradient-to-bl": "background-image: linear-gradient(to bottom left, var(--ss-gradient-stops, transparent));", "gradient-to-l": "background-image: linear-gradient(to left, var(--ss-gradient-stops, transparent));", "gradient-to-tl": "background-image: linear-gradient(to top left, var(--ss-gradient-stops, transparent));", "radial": "background-image: radial-gradient(var(--ss-gradient-stops, transparent));", "conic": "background-image: conic-gradient(var(--ss-gradient-stops, transparent));" }, "patterns": [{ "re": "^gradient-\\[(.+)\\]$", "template": "background-image: linear-gradient($1, var(--ss-gradient-stops, transparent));" }, { "re": "^radial-\\[(.+)\\]$", "template": "background-image: radial-gradient($1, var(--ss-gradient-stops, transparent));" }, { "re": "^conic-\\[(.+)\\]$", "template": "background-image: conic-gradient($1, var(--ss-gradient-stops, transparent));" }], "prefixes": ["bg-image"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "background-image: none;" }, { "value": "gradient-to-t", "css": "background-image: linear-gradient(to top, var(--tw-gradient-stops));" }, { "value": "gradient-to-b", "css": "background-image: linear-gradient(to bottom, var(--tw-gradient-stops));" }, { "value": "gradient-to-l", "css": "background-image: linear-gradient(to left, var(--tw-gradient-stops));" }, { "value": "gradient-to-r", "css": "background-image: linear-gradient(to right, var(--tw-gradient-stops));" }] }, { "name": "background-attachment", "values": [{ "value": "fixed", "css": "background-attachment: fixed;" }, { "value": "local", "css": "background-attachment: local;" }, { "value": "scroll", "css": "background-attachment: scroll;" }], "engine": { "prefixes": ["bg-attachment"] } }, { "name": "background-clip", "values": [{ "value": "border", "css": "background-clip: border-box;" }, { "value": "padding", "css": "background-clip: padding-box;" }, { "value": "content", "css": "background-clip: content-box;" }, { "value": "text", "css": "background-clip: text; -webkit-background-clip: text;" }], "engine": { "prefixes": ["bg-clip"] } }, { "name": "background-origin", "values": [{ "value": "border", "css": "background-origin: border-box;" }, { "value": "padding", "css": "background-origin: padding-box;" }, { "value": "content", "css": "background-origin: content-box;" }], "engine": { "prefixes": ["bg-origin"] } }, { "name": "background-position", "engine": { "aliases": ["bg-position"], "prefixes": ["bg-pos"] }, "supportsArbitrary": true, "values": [{ "value": "center", "css": "background-position: center;" }, { "value": "top", "css": "background-position: top;" }, { "value": "bottom", "css": "background-position: bottom;" }, { "value": "left", "css": "background-position: left;" }, { "value": "right", "css": "background-position: right;" }, { "value": "top-left", "css": "background-position: top left;" }, { "value": "top-right", "css": "background-position: top right;" }, { "value": "bottom-left", "css": "background-position: bottom left;" }, { "value": "bottom-right", "css": "background-position: bottom right;" }] }, { "name": "background-repeat", "values": [{ "value": "repeat", "css": "background-repeat: repeat;" }, { "value": "no-repeat", "css": "background-repeat: no-repeat;" }, { "value": "repeat-x", "css": "background-repeat: repeat-x;" }, { "value": "repeat-y", "css": "background-repeat: repeat-y;" }, { "value": "round", "css": "background-repeat: round;" }, { "value": "space", "css": "background-repeat: space;" }], "engine": { "prefixes": ["bg-repeat"] } }, { "name": "background-size", "supportsArbitrary": true, "values": [{ "value": "auto", "css": "background-size: auto;" }, { "value": "cover", "css": "background-size: cover;" }, { "value": "contain", "css": "background-size: contain;" }], "engine": { "prefixes": ["bg-size"] } }, { "name": "background-blend-mode", "values": [{ "value": "normal", "css": "background-blend-mode: normal;" }, { "value": "multiply", "css": "background-blend-mode: multiply;" }, { "value": "screen", "css": "background-blend-mode: screen;" }, { "value": "overlay", "css": "background-blend-mode: overlay;" }, { "value": "darken", "css": "background-blend-mode: darken;" }, { "value": "lighten", "css": "background-blend-mode: lighten;" }], "engine": { "prefixes": ["bg-blend"] } }, { "name": "gradient-from", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-from: {value}; --ss-gradient-stops: var(--ss-gradient-via-stops, var(--ss-gradient-from) var(--ss-gradient-from-position, 0%), var(--ss-gradient-to, transparent) var(--ss-gradient-to-position, 100%));", "utilities": { "from-pos": { "template": "--ss-gradient-from-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["from"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "--tw-gradient-from: var(--c-primary); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);" }, { "value": "blue-500", "css": "--tw-gradient-from: var(--c-blue-500); --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);" }] }, { "name": "gradient-via", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-via: {value}; --ss-gradient-via-stops: var(--ss-gradient-from, transparent) var(--ss-gradient-from-position, 0%), var(--ss-gradient-via) var(--ss-gradient-via-position, 50%), var(--ss-gradient-to, transparent) var(--ss-gradient-to-position, 100%); --ss-gradient-stops: var(--ss-gradient-via-stops);", "utilities": { "via-pos": { "template": "--ss-gradient-via-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["via"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "purple-500", "css": "--tw-gradient-via: var(--c-purple-500); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to);" }] }, { "name": "gradient-to", "engine": { "valuesAreExamples": true, "template": "--ss-gradient-to: {value}; --ss-gradient-stops: var(--ss-gradient-via-stops, var(--ss-gradient-from, transparent) var(--ss-gradient-from-position, 0%), var(--ss-gradient-to) var(--ss-gradient-to-position, 100%));", "utilities": { "to-pos": { "template": "--ss-gradient-to-position: {value};", "scale": null, "numeric": { "unit": "%" }, "arbitrary": true } }, "prefixes": ["to"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "purple-500", "css": "--tw-gradient-to: var(--c-purple-500);" }, { "value": "pink-500", "css": "--tw-gradient-to: var(--c-pink-500);" }] }, { "name": "backdrop-blur", "engine": { "scale": "blur", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: blur({value});", "prefixes": ["backdrop-blur"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: blur(0);" }, { "value": "tiny", "css": "backdrop-filter: blur(2px);" }, { "value": "small", "css": "backdrop-filter: blur(4px);" }, { "value": "medium", "css": "backdrop-filter: blur(8px);" }, { "value": "big", "css": "backdrop-filter: blur(12px);" }, { "value": "giant", "css": "backdrop-filter: blur(24px);" }, { "value": "vast", "css": "backdrop-filter: blur(48px);" }] }, { "name": "backdrop-brightness", "engine": { "scale": "brightness", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: brightness({value});", "prefixes": ["backdrop-brightness"] }, "supportsArbitrary": true, "values": [{ "value": "dim", "css": "backdrop-filter: brightness(0.5);" }, { "value": "dark", "css": "backdrop-filter: brightness(0.75);" }, { "value": "normal", "css": "backdrop-filter: brightness(1);" }, { "value": "bright", "css": "backdrop-filter: brightness(1.25);" }, { "value": "vivid", "css": "backdrop-filter: brightness(1.5);" }] }, { "name": "backdrop-contrast", "engine": { "scale": "contrast", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: contrast({value});", "prefixes": ["backdrop-contrast"] }, "supportsArbitrary": true, "values": [{ "value": "low", "css": "backdrop-filter: contrast(0.5);" }, { "value": "reduced", "css": "backdrop-filter: contrast(0.75);" }, { "value": "normal", "css": "backdrop-filter: contrast(1);" }, { "value": "high", "css": "backdrop-filter: contrast(1.25);" }, { "value": "max", "css": "backdrop-filter: contrast(1.5);" }] }, { "name": "backdrop-grayscale", "engine": { "scale": "grayscale", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: grayscale({value});", "prefixes": ["backdrop-grayscale"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: grayscale(0%);" }, { "value": "partial", "css": "backdrop-filter: grayscale(50%);" }, { "value": "full", "css": "backdrop-filter: grayscale(100%);" }] }, { "name": "backdrop-hue-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "backdrop-filter: hue-rotate(0deg);" }, { "value": "90", "css": "backdrop-filter: hue-rotate(90deg);" }, { "value": "180", "css": "backdrop-filter: hue-rotate(180deg);" }], "engine": { "prefixes": ["backdrop-hue-rotate"] } }, { "name": "backdrop-invert", "engine": { "scale": "invert", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: invert({value});", "prefixes": ["backdrop-invert"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: invert(0%);" }, { "value": "partial", "css": "backdrop-filter: invert(50%);" }, { "value": "full", "css": "backdrop-filter: invert(100%);" }] }, { "name": "backdrop-opacity", "engine": { "scale": "backdropOpacity", "varPrefix": false, "prefixes": ["backdrop-opacity"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "backdrop-filter: opacity(0);" }, { "value": "50", "css": "backdrop-filter: opacity(0.5);" }, { "value": "100", "css": "backdrop-filter: opacity(1);" }] }, { "name": "backdrop-saturate", "engine": { "scale": "saturate", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: saturate({value});", "prefixes": ["backdrop-saturate"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: saturate(0);" }, { "value": "low", "css": "backdrop-filter: saturate(0.5);" }, { "value": "normal", "css": "backdrop-filter: saturate(1);" }, { "value": "high", "css": "backdrop-filter: saturate(1.5);" }, { "value": "vivid", "css": "backdrop-filter: saturate(2);" }] }, { "name": "backdrop-sepia", "engine": { "scale": "sepia", "varPrefix": false, "valuesAreExamples": true, "template": "backdrop-filter: sepia({value});", "prefixes": ["backdrop-sepia"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "backdrop-filter: sepia(0%);" }, { "value": "partial", "css": "backdrop-filter: sepia(50%);" }, { "value": "full", "css": "backdrop-filter: sepia(100%);" }] }, { "name": "scroll-behavior", "engine": { "aliases": ["scroll"], "prefixes": ["scroll-behavior"] }, "values": [{ "value": "auto", "css": "scroll-behavior: auto;" }, { "value": "smooth", "css": "scroll-behavior: smooth;" }] }, { "name": "scroll-margin", "engine": { "utilities": { "scroll-m-x": { "template": "scroll-margin-left: {value}; scroll-margin-right: {value};" }, "scroll-m-y": { "template": "scroll-margin-top: {value}; scroll-margin-bottom: {value};" } }, "prefixes": ["scroll-m"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "scroll-m", "css": "scroll-margin: var(--s-{value});" }, { "value": "scroll-m-t", "css": "scroll-margin-top: var(--s-{value});" }, { "value": "scroll-m-r", "css": "scroll-margin-right: var(--s-{value});" }, { "value": "scroll-m-b", "css": "scroll-margin-bottom: var(--s-{value});" }, { "value": "scroll-m-l", "css": "scroll-margin-left: var(--s-{value});" }] }, { "name": "scroll-padding", "engine": { "utilities": { "scroll-p-x": { "template": "scroll-padding-left: {value}; scroll-padding-right: {value};" }, "scroll-p-y": { "template": "scroll-padding-top: {value}; scroll-padding-bottom: {value};" } }, "prefixes": ["scroll-p"] }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "scroll-p", "css": "scroll-padding: var(--s-{value});" }, { "value": "scroll-p-t", "css": "scroll-padding-top: var(--s-{value});" }, { "value": "scroll-p-r", "css": "scroll-padding-right: var(--s-{value});" }, { "value": "scroll-p-b", "css": "scroll-padding-bottom: var(--s-{value});" }, { "value": "scroll-p-l", "css": "scroll-padding-left: var(--s-{value});" }] }, { "name": "scroll-snap-align", "values": [{ "value": "start", "css": "scroll-snap-align: start;" }, { "value": "end", "css": "scroll-snap-align: end;" }, { "value": "center", "css": "scroll-snap-align: center;" }, { "value": "none", "css": "scroll-snap-align: none;" }], "engine": { "prefixes": ["snap-align"] } }, { "name": "scroll-snap-stop", "values": [{ "value": "normal", "css": "scroll-snap-stop: normal;" }, { "value": "always", "css": "scroll-snap-stop: always;" }], "engine": { "prefixes": ["snap-stop"] } }, { "name": "scroll-snap-type", "engine": { "aliases": ["snap"], "enum": { "both-proximity": "scroll-snap-type: both proximity;" }, "prefixes": ["snap-type"] }, "values": [{ "value": "none", "css": "scroll-snap-type: none;" }, { "value": "x", "css": "scroll-snap-type: x mandatory;" }, { "value": "y", "css": "scroll-snap-type: y mandatory;" }, { "value": "both", "css": "scroll-snap-type: both mandatory;" }, { "value": "x-proximity", "css": "scroll-snap-type: x proximity;" }, { "value": "y-proximity", "css": "scroll-snap-type: y proximity;" }] }, { "name": "touch-action", "values": [{ "value": "auto", "css": "touch-action: auto;" }, { "value": "none", "css": "touch-action: none;" }, { "value": "pan-x", "css": "touch-action: pan-x;" }, { "value": "pan-y", "css": "touch-action: pan-y;" }, { "value": "pan-left", "css": "touch-action: pan-left;" }, { "value": "pan-right", "css": "touch-action: pan-right;" }, { "value": "pinch-zoom", "css": "touch-action: pinch-zoom;" }, { "value": "manipulation", "css": "touch-action: manipulation;" }], "engine": { "prefixes": ["touch"] } }, { "name": "resize", "values": [{ "value": "none", "css": "resize: none;" }, { "value": "both", "css": "resize: both;" }, { "value": "x", "css": "resize: horizontal;" }, { "value": "y", "css": "resize: vertical;" }], "engine": { "prefixes": ["resize"] } }, { "name": "will-change", "values": [{ "value": "auto", "css": "will-change: auto;" }, { "value": "scroll", "css": "will-change: scroll-position;" }, { "value": "contents", "css": "will-change: contents;" }, { "value": "transform", "css": "will-change: transform;" }, { "value": "opacity", "css": "will-change: opacity;" }], "engine": { "prefixes": ["will-change"] } }, { "name": "color-scheme", "values": [{ "value": "light", "css": "color-scheme: light;" }, { "value": "dark", "css": "color-scheme: dark;" }, { "value": "normal", "css": "color-scheme: normal;" }], "engine": { "prefixes": ["color-scheme"] } }, { "name": "field-sizing", "values": [{ "value": "fixed", "css": "field-sizing: fixed;" }, { "value": "content", "css": "field-sizing: content;" }], "engine": { "prefixes": ["field-sizing"] } }, { "name": "forced-color-adjust", "engine": { "aliases": ["forced-colors"], "prefixes": ["forced-color"] }, "values": [{ "value": "auto", "css": "forced-color-adjust: auto;" }, { "value": "none", "css": "forced-color-adjust: none;" }] }, { "name": "text-alignment", "values": [{ "value": "left", "css": "text-align: left;" }, { "value": "center", "css": "text-align: center;" }, { "value": "right", "css": "text-align: right;" }, { "value": "justify", "css": "text-align: justify;" }], "engine": { "prefixes": ["text"] } }, { "name": "text-transform", "syntax": 'visual="[transform-value]"', "values": [{ "value": "uppercase", "css": "text-transform: uppercase;" }, { "value": "lowercase", "css": "text-transform: lowercase;" }, { "value": "capitalize", "css": "text-transform: capitalize;" }, { "value": "normal-case", "css": "text-transform: none;" }] }, { "name": "text-decoration", "syntax": 'visual="[decoration-value]"', "values": [{ "value": "underline", "css": "text-decoration-line: underline;" }, { "value": "overline", "css": "text-decoration-line: overline;" }, { "value": "line-through", "css": "text-decoration-line: line-through;" }, { "value": "no-underline", "css": "text-decoration-line: none;" }] }, { "name": "text-decoration-color", "engine": { "template": "text-decoration-color: {value};", "prefixes": ["decoration"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "text-decoration-thickness", "engine": { "numeric": { "unit": "px" }, "utilities": { "underline-offset": { "template": "text-underline-offset: {value};", "numeric": { "unit": "px" }, "literals": { "auto": "auto" }, "arbitrary": true } }, "prefixes": ["decoration-thickness"] }, "supportsArbitrary": true, "values": [{ "value": "auto", "css": "text-decoration-thickness: auto;" }, { "value": "from-font", "css": "text-decoration-thickness: from-font;" }] }, { "name": "text-overflow", "syntax": 'visual="[overflow-value]"', "engine": { "utilities": { "content": { "template": "content: {value};", "quote": true, "passthrough": true, "arbitrary": true } } }, "values": [{ "value": "truncate", "css": "overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" }, { "value": "text-ellipsis", "css": "text-overflow: ellipsis;" }, { "value": "text-clip", "css": "text-overflow: clip;" }] }, { "name": "text-wrap", "syntax": 'visual="[wrap-value]"', "values": [{ "value": "text-wrap", "css": "text-wrap: wrap;" }, { "value": "text-nowrap", "css": "text-wrap: nowrap;" }, { "value": "text-balance", "css": "text-wrap: balance;" }, { "value": "text-pretty", "css": "text-wrap: pretty;" }] }, { "name": "whitespace", "values": [{ "value": "normal", "css": "white-space: normal;" }, { "value": "nowrap", "css": "white-space: nowrap;" }, { "value": "pre", "css": "white-space: pre;" }, { "value": "pre-line", "css": "white-space: pre-line;" }, { "value": "pre-wrap", "css": "white-space: pre-wrap;" }, { "value": "break-spaces", "css": "white-space: break-spaces;" }], "engine": { "prefixes": ["whitespace"] } }, { "name": "word-break", "syntax": 'visual="[break-value]"', "values": [{ "value": "break-normal", "css": "overflow-wrap: normal; word-break: normal;" }, { "value": "break-words", "css": "overflow-wrap: break-word;" }, { "value": "break-all", "css": "word-break: break-all;" }, { "value": "break-keep", "css": "word-break: keep-all;" }] }, { "name": "hyphens", "values": [{ "value": "none", "css": "hyphens: none;" }, { "value": "manual", "css": "hyphens: manual;" }, { "value": "auto", "css": "hyphens: auto;" }], "engine": { "prefixes": ["hyphens"] } }, { "name": "text-indent", "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "text-indent: 0;" }], "engine": { "prefixes": ["indent"] } }, { "name": "vertical-align", "values": [{ "value": "baseline", "css": "vertical-align: baseline;" }, { "value": "top", "css": "vertical-align: top;" }, { "value": "middle", "css": "vertical-align: middle;" }, { "value": "bottom", "css": "vertical-align: bottom;" }, { "value": "text-top", "css": "vertical-align: text-top;" }, { "value": "text-bottom", "css": "vertical-align: text-bottom;" }, { "value": "sub", "css": "vertical-align: sub;" }, { "value": "super", "css": "vertical-align: super;" }], "engine": { "prefixes": ["align"] } }, { "name": "font-style", "syntax": 'visual="[style-value]"', "values": [{ "value": "italic", "css": "font-style: italic;" }, { "value": "not-italic", "css": "font-style: normal;" }] }, { "name": "font-smoothing", "syntax": 'visual="[smoothing-value]"', "values": [{ "value": "antialiased", "css": "-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;" }, { "value": "subpixel-antialiased", "css": "-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;" }] }, { "name": "line-clamp", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "1", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1;" }, { "value": "2", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;" }, { "value": "3", "css": "overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;" }, { "value": "none", "css": "overflow: visible; display: block; -webkit-box-orient: horizontal; -webkit-line-clamp: none;" }], "engine": { "prefixes": ["line-clamp"] } }, { "name": "list-style", "values": [{ "value": "none", "css": "list-style-type: none;" }, { "value": "disc", "css": "list-style-type: disc;" }, { "value": "decimal", "css": "list-style-type: decimal;" }, { "value": "square", "css": "list-style-type: square;" }, { "value": "inside", "css": "list-style-position: inside;" }, { "value": "outside", "css": "list-style-position: outside;" }], "engine": { "prefixes": ["list"] } }, { "name": "text-shadow", "engine": { "enum": { "medium": "text-shadow: 0 2px 4px rgba(0,0,0,0.15);", "big": "text-shadow: 0 4px 8px rgba(0,0,0,0.2);" }, "prefixes": ["text-shadow"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "text-shadow: none;" }, { "value": "small", "css": "text-shadow: 0 1px 2px rgba(0,0,0,0.1);" }, { "value": "medium", "css": "text-shadow: 0 2px 4px rgba(0,0,0,0.1);" }, { "value": "big", "css": "text-shadow: 0 4px 8px rgba(0,0,0,0.1);" }] }, { "name": "font-variant-numeric", "syntax": 'visual="[variant-value]"', "values": [{ "value": "normal-nums", "css": "font-variant-numeric: normal;" }, { "value": "ordinal", "css": "font-variant-numeric: ordinal;" }, { "value": "slashed-zero", "css": "font-variant-numeric: slashed-zero;" }, { "value": "lining-nums", "css": "font-variant-numeric: lining-nums;" }, { "value": "oldstyle-nums", "css": "font-variant-numeric: oldstyle-nums;" }, { "value": "proportional-nums", "css": "font-variant-numeric: proportional-nums;" }, { "value": "tabular-nums", "css": "font-variant-numeric: tabular-nums;" }] }, { "name": "transform-perspective", "supportsArbitrary": true, "values": [{ "value": "none", "css": "perspective: none;" }, { "value": "dramatic", "css": "perspective: 100px;" }, { "value": "near", "css": "perspective: 300px;" }, { "value": "normal", "css": "perspective: 500px;" }, { "value": "midrange", "css": "perspective: 800px;" }, { "value": "far", "css": "perspective: 1000px;" }, { "value": "distant", "css": "perspective: 1200px;" }], "engine": { "prefixes": ["perspective"] } }, { "name": "transform-perspective-origin", "supportsArbitrary": true, "values": [{ "value": "center", "css": "perspective-origin: center;" }, { "value": "top", "css": "perspective-origin: top;" }, { "value": "bottom", "css": "perspective-origin: bottom;" }, { "value": "left", "css": "perspective-origin: left;" }, { "value": "right", "css": "perspective-origin: right;" }, { "value": "top-left", "css": "perspective-origin: top left;" }, { "value": "top-right", "css": "perspective-origin: top right;" }, { "value": "bottom-left", "css": "perspective-origin: bottom left;" }, { "value": "bottom-right", "css": "perspective-origin: bottom right;" }], "engine": { "prefixes": ["perspective-origin"] } }, { "name": "transform-rotate-3d", "engine": { "templates": { "rotate-x": "transform: rotateX({value});", "rotate-y": "transform: rotateY({value});", "rotate-z": "transform: rotateZ({value});" }, "prefixes": ["rotate-x", "rotate-y", "rotate-z"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: rotateX(0deg);" }, { "value": "45", "css": "transform: rotateX(45deg);" }, { "value": "90", "css": "transform: rotateX(90deg);" }, { "value": "180", "css": "transform: rotateX(180deg);" }] }, { "name": "transform-translate-z", "engine": { "scale": "spacing", "valuesAreExamples": true, "negatable": true, "template": "transform: translateZ({value});", "literals": { "0": "0", "near": "50px", "far": "-50px" }, "prefixes": ["translate-z"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: translateZ(0);" }, { "value": "near", "css": "transform: translateZ(50px);" }, { "value": "far", "css": "transform: translateZ(-50px);" }] }, { "name": "transform-style", "values": [{ "value": "flat", "css": "transform-style: flat;" }, { "value": "preserve-3d", "css": "transform-style: preserve-3d;" }], "engine": { "prefixes": ["transform-style"] } }, { "name": "transform-backface", "values": [{ "value": "visible", "css": "backface-visibility: visible;" }, { "value": "hidden", "css": "backface-visibility: hidden;" }], "engine": { "prefixes": ["backface"] } }, { "name": "mask", "engine": { "utilities": { "mask-clip": { "template": "mask-clip: {value};", "literals": { "border": "border-box", "padding": "padding-box", "content": "content-box", "text": "text" }, "passthrough": true, "arbitrary": true }, "mask-composite": { "template": "mask-composite: {value};", "passthrough": true }, "mask-image": { "template": "mask-image: url({value});", "arbitraryTemplate": "mask-image: {value};", "arbitraryWrap": "url", "literals": { "none": "none" }, "arbitrary": true, "passthrough": true }, "mask-mode": { "template": "mask-mode: {value};", "passthrough": true }, "mask-origin": { "template": "mask-origin: {value};", "literals": { "border": "border-box", "padding": "padding-box", "content": "content-box" }, "passthrough": true }, "mask-position": { "template": "mask-position: {value};", "literals": { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" }, "passthrough": true, "arbitrary": true }, "mask-repeat": { "template": "mask-repeat: {value};", "passthrough": true }, "mask-size": { "template": "mask-size: {value};", "passthrough": true, "arbitrary": true }, "mask-type": { "template": "mask-type: {value};", "passthrough": true } }, "prefixes": ["mask"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "mask-image: none;" }, { "value": "fade-y", "css": "mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);" }, { "value": "fade-x", "css": "mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);" }] }, { "name": "state-prefixes", "values": [{ "value": "hover:", "css": ":hover" }, { "value": "focus:", "css": ":focus" }, { "value": "active:", "css": ":active" }, { "value": "disabled:", "css": ":disabled" }, { "value": "visited:", "css": ":visited" }, { "value": "first:", "css": ":first-child" }, { "value": "last:", "css": ":last-child" }, { "value": "odd:", "css": ":nth-child(odd)" }, { "value": "even:", "css": ":nth-child(even)" }], "engine": { "prefixes": ["hover"] } }, { "name": "filter-brightness", "engine": { "scale": "brightness", "varPrefix": false, "valuesAreExamples": true, "template": "filter: brightness({value});", "prefixes": ["brightness"] }, "supportsArbitrary": true, "values": [{ "value": "dim", "css": "filter: brightness(0.5);" }, { "value": "dark", "css": "filter: brightness(0.75);" }, { "value": "normal", "css": "filter: brightness(1);" }, { "value": "bright", "css": "filter: brightness(1.25);" }, { "value": "vivid", "css": "filter: brightness(1.5);" }] }, { "name": "filter-contrast", "engine": { "scale": "contrast", "varPrefix": false, "valuesAreExamples": true, "template": "filter: contrast({value});", "prefixes": ["contrast"] }, "supportsArbitrary": true, "values": [{ "value": "low", "css": "filter: contrast(0.5);" }, { "value": "reduced", "css": "filter: contrast(0.75);" }, { "value": "normal", "css": "filter: contrast(1);" }, { "value": "high", "css": "filter: contrast(1.25);" }, { "value": "max", "css": "filter: contrast(1.5);" }] }, { "name": "filter-grayscale", "engine": { "scale": "grayscale", "varPrefix": false, "valuesAreExamples": true, "template": "filter: grayscale({value});", "prefixes": ["grayscale"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: grayscale(0%);" }, { "value": "partial", "css": "filter: grayscale(50%);" }, { "value": "full", "css": "filter: grayscale(100%);" }] }, { "name": "filter-hue-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "filter: hue-rotate(0deg);" }, { "value": "90", "css": "filter: hue-rotate(90deg);" }, { "value": "180", "css": "filter: hue-rotate(180deg);" }], "engine": { "prefixes": ["hue-rotate"] } }, { "name": "filter-invert", "engine": { "scale": "invert", "varPrefix": false, "valuesAreExamples": true, "template": "filter: invert({value});", "prefixes": ["invert"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: invert(0%);" }, { "value": "partial", "css": "filter: invert(50%);" }, { "value": "full", "css": "filter: invert(100%);" }] }, { "name": "filter-saturate", "engine": { "scale": "saturate", "varPrefix": false, "valuesAreExamples": true, "template": "filter: saturate({value});", "prefixes": ["saturate"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: saturate(0);" }, { "value": "low", "css": "filter: saturate(0.5);" }, { "value": "normal", "css": "filter: saturate(1);" }, { "value": "high", "css": "filter: saturate(1.5);" }, { "value": "vivid", "css": "filter: saturate(2);" }] }, { "name": "filter-sepia", "engine": { "scale": "sepia", "varPrefix": false, "valuesAreExamples": true, "template": "filter: sepia({value});", "prefixes": ["sepia"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: sepia(0%);" }, { "value": "partial", "css": "filter: sepia(50%);" }, { "value": "full", "css": "filter: sepia(100%);" }] }, { "name": "filter-drop-shadow", "engine": { "scale": "dropShadow", "varPrefix": false, "valuesAreExamples": true, "template": "filter: drop-shadow({value});", "prefixes": ["drop-shadow"] }, "supportsArbitrary": true, "values": [{ "value": "none", "css": "filter: none;" }, { "value": "tiny", "css": "filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));" }, { "value": "small", "css": "filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));" }, { "value": "medium", "css": "filter: drop-shadow(0 4px 3px rgba(0,0,0,0.07));" }, { "value": "big", "css": "filter: drop-shadow(0 10px 8px rgba(0,0,0,0.04));" }, { "value": "giant", "css": "filter: drop-shadow(0 20px 13px rgba(0,0,0,0.03));" }] }, { "name": "transition-property", "engine": { "keywords": { "transition-none": "transition-property: none;" }, "utilities": { "transition-behavior": { "template": "transition-behavior: {value};", "passthrough": true } }, "scale": "transitionProperty", "varPrefix": false, "valuesAreExamples": true, "template": "transition-property: {value}; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;", "prefixes": ["transition"] }, "values": [{ "value": "none", "css": "transition-property: none;" }, { "value": "all", "css": "transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "colors", "css": "transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "opacity", "css": "transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "shadow", "css": "transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }, { "value": "transform", "css": "transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;" }] }, { "name": "transition-duration", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "transition-duration: 75ms;" }, { "value": "quick", "css": "transition-duration: 100ms;" }, { "value": "fast", "css": "transition-duration: 150ms;" }, { "value": "normal", "css": "transition-duration: 200ms;" }, { "value": "slow", "css": "transition-duration: 300ms;" }, { "value": "slower", "css": "transition-duration: 500ms;" }, { "value": "lazy", "css": "transition-duration: 700ms;" }], "engine": { "prefixes": ["duration"] } }, { "name": "transition-timing", "supportsArbitrary": true, "values": [{ "value": "linear", "css": "transition-timing-function: linear;" }, { "value": "in", "css": "transition-timing-function: cubic-bezier(0.4, 0, 1, 1);" }, { "value": "out", "css": "transition-timing-function: cubic-bezier(0, 0, 0.2, 1);" }, { "value": "in-out", "css": "transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);" }], "engine": { "prefixes": ["ease"] } }, { "name": "transition-delay", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "transition-delay: 75ms;" }, { "value": "quick", "css": "transition-delay: 100ms;" }, { "value": "fast", "css": "transition-delay: 150ms;" }, { "value": "normal", "css": "transition-delay: 200ms;" }, { "value": "slow", "css": "transition-delay: 300ms;" }], "engine": { "prefixes": ["delay"] } }, { "name": "animation-builtin", "supportsArbitrary": true, "values": [{ "value": "none", "css": "animation: none;" }, { "value": "spin", "css": "animation: spin 1s linear infinite;" }, { "value": "ping", "css": "animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;" }, { "value": "pulse", "css": "animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;" }, { "value": "bounce", "css": "animation: bounce 1s infinite;" }], "engine": { "prefixes": ["animate"] } }, { "name": "animation-duration", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "animation-duration: 75ms;" }, { "value": "quick", "css": "animation-duration: 100ms;" }, { "value": "fast", "css": "animation-duration: 150ms;" }, { "value": "normal", "css": "animation-duration: 200ms;" }, { "value": "slow", "css": "animation-duration: 300ms;" }, { "value": "slower", "css": "animation-duration: 500ms;" }, { "value": "lazy", "css": "animation-duration: 700ms;" }], "engine": { "prefixes": ["animation-duration"] } }, { "name": "animation-delay", "supportsArbitrary": true, "values": [{ "value": "instant", "css": "animation-delay: 75ms;" }, { "value": "quick", "css": "animation-delay: 100ms;" }, { "value": "fast", "css": "animation-delay: 150ms;" }, { "value": "normal", "css": "animation-delay: 200ms;" }, { "value": "slow", "css": "animation-delay: 300ms;" }], "engine": { "prefixes": ["animation-delay"] } }, { "name": "animation-iteration", "dynamic": true, "values": [{ "value": "1", "css": "animation-iteration-count: 1;" }, { "value": "infinite", "css": "animation-iteration-count: infinite;" }], "engine": { "prefixes": ["animation-iteration"] } }, { "name": "animation-direction", "values": [{ "value": "normal", "css": "animation-direction: normal;" }, { "value": "reverse", "css": "animation-direction: reverse;" }, { "value": "alternate", "css": "animation-direction: alternate;" }, { "value": "alternate-reverse", "css": "animation-direction: alternate-reverse;" }], "engine": { "prefixes": ["animation-direction"] } }, { "name": "animation-fill", "values": [{ "value": "none", "css": "animation-fill-mode: none;" }, { "value": "forwards", "css": "animation-fill-mode: forwards;" }, { "value": "backwards", "css": "animation-fill-mode: backwards;" }, { "value": "both", "css": "animation-fill-mode: both;" }], "engine": { "prefixes": ["animation-fill"] } }, { "name": "animation-play", "values": [{ "value": "running", "css": "animation-play-state: running;" }, { "value": "paused", "css": "animation-play-state: paused;" }], "engine": { "prefixes": ["animation-play"] } }, { "name": "transform-scale", "engine": { "utilities": { "scale-x": { "template": "transform: scaleX({value});", "numeric": { "unit": "", "divide": 100 }, "arbitrary": true }, "scale-y": { "template": "transform: scaleY({value});", "numeric": { "unit": "", "divide": 100 }, "arbitrary": true } }, "prefixes": ["scale"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: scale(0);" }, { "value": "50", "css": "transform: scale(0.5);" }, { "value": "75", "css": "transform: scale(0.75);" }, { "value": "100", "css": "transform: scale(1);" }, { "value": "110", "css": "transform: scale(1.1);" }, { "value": "125", "css": "transform: scale(1.25);" }, { "value": "150", "css": "transform: scale(1.5);" }] }, { "name": "transform-rotate", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: rotate(0deg);" }, { "value": "45", "css": "transform: rotate(45deg);" }, { "value": "90", "css": "transform: rotate(90deg);" }, { "value": "180", "css": "transform: rotate(180deg);" }], "engine": { "prefixes": ["rotate"] } }, { "name": "transform-translate", "engine": { "prefixes": ["translate-x", "translate-y"], "negatable": true, "templates": { "translate-x": "transform: translateX({value});", "translate-y": "transform: translateY({value});" }, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-2x": "50%", "quarter-3x": "75%", "1/1": "100%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "2/4": "50%", "3/4": "75%" } }, "usesScale": "spacing", "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: translateX(0);" }, { "value": "tiny", "css": "transform: translateX(var(--s-tiny));" }, { "value": "small", "css": "transform: translateX(var(--s-small));" }, { "value": "medium", "css": "transform: translateX(var(--s-medium));" }, { "value": "big", "css": "transform: translateX(var(--s-big));" }, { "value": "full", "css": "transform: translateX(100%);" }, { "value": "1/2", "css": "transform: translateX(50%);" }, { "value": "-full", "css": "transform: translateX(-100%);" }, { "value": "-1/2", "css": "transform: translateX(-50%);" }] }, { "name": "transform-skew", "engine": { "utilities": { "-skew-x": { "template": "transform: skewX(-{value});", "numeric": { "unit": "deg" }, "arbitrary": true }, "-skew-y": { "template": "transform: skewY(-{value});", "numeric": { "unit": "deg" }, "arbitrary": true } }, "templates": { "skew-x": "transform: skewX({value});", "skew-y": "transform: skewY({value});" }, "prefixes": ["skew-x", "skew-y"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "transform: skewX(0deg);" }, { "value": "3", "css": "transform: skewX(3deg);" }, { "value": "6", "css": "transform: skewX(6deg);" }, { "value": "12", "css": "transform: skewX(12deg);" }] }, { "name": "transform-origin", "supportsArbitrary": true, "values": [{ "value": "center", "css": "transform-origin: center;" }, { "value": "top", "css": "transform-origin: top;" }, { "value": "top-right", "css": "transform-origin: top right;" }, { "value": "right", "css": "transform-origin: right;" }, { "value": "bottom-right", "css": "transform-origin: bottom right;" }, { "value": "bottom", "css": "transform-origin: bottom;" }, { "value": "bottom-left", "css": "transform-origin: bottom left;" }, { "value": "left", "css": "transform-origin: left;" }, { "value": "top-left", "css": "transform-origin: top left;" }], "engine": { "prefixes": ["origin"] } }, { "name": "border", "engine": { "templates": { "border": "border-color: {value}; border-style: solid;", "border-t": "border-top-color: {value}; border-top-style: solid;", "border-b": "border-bottom-color: {value}; border-bottom-style: solid;", "border-l": "border-left-color: {value}; border-left-style: solid;", "border-r": "border-right-color: {value}; border-right-style: solid;", "border-x": "border-left-color: {value}; border-right-color: {value}; border-left-style: solid; border-right-style: solid;", "border-y": "border-top-color: {value}; border-bottom-color: {value}; border-top-style: solid; border-bottom-style: solid;" }, "prefixes": ["border", "border-t", "border-b", "border-l", "border-r", "border-x", "border-y"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "border-color: var(--c-primary); border-style: solid;" }, { "value": "gray-300", "css": "border-color: var(--c-gray-300); border-style: solid;" }, { "value": "danger", "css": "border-color: var(--c-danger); border-style: solid;" }] }, { "name": "border-width", "engine": { "templates": { "border-w": "border-width: {value};", "border-t-w": "border-top-width: {value};", "border-b-w": "border-bottom-width: {value};", "border-l-w": "border-left-width: {value};", "border-r-w": "border-right-width: {value};", "border-x-w": "border-left-width: {value}; border-right-width: {value};", "border-y-w": "border-top-width: {value}; border-bottom-width: {value};" }, "prefixes": ["border-w", "border-t-w", "border-b-w", "border-l-w", "border-r-w", "border-x-w", "border-y-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-width: var(--s-none);" }, { "value": "thin", "css": "border-width: var(--s-thin);" }, { "value": "regular", "css": "border-width: var(--s-regular);" }, { "value": "thick", "css": "border-width: var(--s-thick);" }] }, { "name": "border-style", "values": [{ "value": "solid", "css": "border-style: solid;" }, { "value": "dashed", "css": "border-style: dashed;" }, { "value": "dotted", "css": "border-style: dotted;" }, { "value": "double", "css": "border-style: double;" }, { "value": "none", "css": "border-style: none;" }], "engine": { "prefixes": ["border-style"] } }, { "name": "outline-w", "engine": { "template": "outline-style: var(--ss-outline-style, solid); outline-width: {value};", "prefixes": ["outline-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-none);" }, { "value": "thin", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thin);" }, { "value": "regular", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-regular);" }, { "value": "thick", "css": "outline-style: var(--ss-outline-style, solid); outline-width: var(--s-thick);" }] }, { "name": "outline", "engine": { "template": "outline-color: {value};", "enum": { "none": "outline: none;" }, "prefixes": ["outline"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [] }, { "name": "outline-offset", "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "outline-offset: var(--s-none);" }, { "value": "thin", "css": "outline-offset: var(--s-thin);" }, { "value": "small", "css": "outline-offset: var(--s-small);" }, { "value": "medium", "css": "outline-offset: var(--s-medium);" }], "engine": { "prefixes": ["outline-offset"] } }, { "name": "outline-style", "values": [{ "value": "solid", "css": "--ss-outline-style: solid; outline-style: solid;" }, { "value": "dashed", "css": "--ss-outline-style: dashed; outline-style: dashed;" }, { "value": "dotted", "css": "--ss-outline-style: dotted; outline-style: dotted;" }, { "value": "double", "css": "--ss-outline-style: double; outline-style: double;" }, { "value": "none", "css": "--ss-outline-style: none; outline-style: none;" }], "engine": { "prefixes": ["outline-style"] } }, { "name": "ring", "engine": { "keywords": { "ring-inset": "--ring-inset: inset;" }, "utilities": { "ring-w": { "template": "--ss-ring-width: {value};", "scale": "spacing", "numeric": { "unit": "px" }, "arbitrary": true } }, "scale": "spacing", "valuesAreExamples": true, "template": "--ss-ring-width: {value}; box-shadow: var(--ring-inset) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color);", "literals": { "thin": "1px", "regular": "2px", "small": "4px", "medium": "6px", "big": "8px" }, "numeric": { "unit": "px" }, "enum": { "none": "box-shadow: 0 0 #0000;" }, "prefixes": ["ring"] }, "usesScale": "ring", "supportsArbitrary": true, "values": [{ "value": "none", "css": "box-shadow: 0 0 0 0 transparent;" }, { "value": "thin", "css": "box-shadow: var(--ring-inset) 0 0 0 1px var(--ss-ring-color);" }, { "value": "regular", "css": "box-shadow: var(--ring-inset) 0 0 0 2px var(--ss-ring-color);" }, { "value": "small", "css": "box-shadow: var(--ring-inset) 0 0 0 4px var(--ss-ring-color);" }, { "value": "medium", "css": "box-shadow: var(--ring-inset) 0 0 0 6px var(--ss-ring-color);" }, { "value": "big", "css": "box-shadow: var(--ring-inset) 0 0 0 8px var(--ss-ring-color);" }] }, { "name": "ring-color", "engine": { "utilities": { "ring-offset-color": { "template": "--ss-ring-offset-color: {value};", "scale": "colors", "color": true, "arbitrary": true } }, "prefixes": ["ring-color"] }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "--ss-ring-color: var(--c-primary);" }, { "value": "blue-500", "css": "--ss-ring-color: var(--c-blue-500);" }] }, { "name": "ring-offset", "engine": { "scale": "spacing", "numeric": { "unit": "px" }, "prefixes": ["ring-offset"] }, "supportsArbitrary": true, "values": [{ "value": "0", "css": "--ss-ring-offset-width: 0px;" }, { "value": "2", "css": "--ss-ring-offset-width: 2px;" }, { "value": "4", "css": "--ss-ring-offset-width: 4px;" }] }, { "name": "divide", "engine": { "prefixes": ["divide", "divide-x", "divide-y"], "templates": { "divide": "border-color: {value}; border-style: solid;", "divide-x": "border-left-color: {value}; border-right-color: {value}; border-left-style: solid; border-right-style: solid;", "divide-y": "border-top-color: {value}; border-bottom-color: {value}; border-top-style: solid; border-bottom-style: solid;" } }, "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "primary", "css": "border-color: var(--c-primary); border-style: solid;" }, { "value": "gray-300", "css": "border-color: var(--c-gray-300); border-style: solid;" }, { "value": "danger", "css": "border-color: var(--c-danger); border-style: solid;" }] }, { "name": "divide-width", "engine": { "templates": { "divide-w": "border-top-width: calc({value} * (1 - var(--ss-divide-y-reverse))); border-bottom-width: calc({value} * var(--ss-divide-y-reverse)); border-left-width: calc({value} * (1 - var(--ss-divide-x-reverse))); border-right-width: calc({value} * var(--ss-divide-x-reverse));", "divide-x-w": "border-right-width: calc({value} * var(--ss-divide-x-reverse)); border-left-width: calc({value} * (1 - var(--ss-divide-x-reverse)));", "divide-y-w": "border-bottom-width: calc({value} * var(--ss-divide-y-reverse)); border-top-width: calc({value} * (1 - var(--ss-divide-y-reverse)));" }, "prefixes": ["divide-w", "divide-x-w", "divide-y-w"] }, "usesScale": "spacing", "supportsArbitrary": true, "values": [{ "value": "none", "css": "border-width: var(--s-none);" }, { "value": "thin", "css": "border-width: var(--s-thin);" }, { "value": "regular", "css": "border-width: var(--s-regular);" }, { "value": "thick", "css": "border-width: var(--s-thick);" }] }, { "name": "divide-style", "values": [{ "value": "solid", "css": "border-style: solid;" }, { "value": "dashed", "css": "border-style: dashed;" }, { "value": "dotted", "css": "border-style: dotted;" }, { "value": "double", "css": "border-style: double;" }, { "value": "none", "css": "border-style: none;" }], "engine": { "prefixes": ["divide-style"] } }, { "name": "divide-reverse", "syntax": 'visual="divide-{x|y}:reverse"', "engine": { "prefixes": [] }, "values": [{ "value": "divide-x:reverse", "css": "--ss-divide-x-reverse: 1;" }, { "value": "divide-y:reverse", "css": "--ss-divide-y-reverse: 1;" }] }, { "name": "space-between", "usesScale": "spacing", "supportsArbitrary": true, "engine": { "utilities": { "space-x": { "template": "margin-left: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "space-y": { "template": "margin-top: {value};", "scale": "spacing", "arbitrary": true, "negatable": true } }, "prefixes": ["space-x", "space-y"] }, "values": [{ "property": "space-x", "css": "margin-left: var(--s-{value});" }, { "property": "space-y", "css": "margin-top: var(--s-{value});" }], "scaleValues": ["none", "tiny", "small", "medium", "large", "big", "giant"] }, { "name": "fill", "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "none", "css": "fill: none;" }, { "value": "current", "css": "fill: currentColor;" }], "engine": { "prefixes": ["fill"] } }, { "name": "stroke", "usesScale": "colors", "supportsArbitrary": true, "values": [{ "value": "none", "css": "stroke: none;" }, { "value": "current", "css": "stroke: currentColor;" }], "engine": { "prefixes": ["stroke"] } }, { "name": "stroke-width", "engine": { "enum": { "0": "stroke-width: 0px;" }, "prefixes": ["stroke-w"] }, "supportsArbitrary": true, "dynamic": true, "values": [{ "value": "0", "css": "stroke-width: 0;" }, { "value": "1", "css": "stroke-width: 1px;" }, { "value": "2", "css": "stroke-width: 2px;" }] }, { "name": "content-visibility", "engine": { "attrs": ["visual", "layout"], "prefixes": ["content-visibility"] }, "values": [{ "value": "visible", "css": "content-visibility: visible;" }, { "value": "auto", "css": "content-visibility: auto;" }, { "value": "hidden", "css": "content-visibility: hidden;" }], "property": "visual" }, { "name": "contain", "engine": { "attrs": ["visual", "layout"], "prefixes": ["contain"] }, "values": [{ "value": "none", "css": "contain: none;" }, { "value": "strict", "css": "contain: strict;" }, { "value": "content", "css": "contain: content;" }, { "value": "size", "css": "contain: size;" }, { "value": "layout", "css": "contain: layout;" }, { "value": "style", "css": "contain: style;" }, { "value": "paint", "css": "contain: paint;" }], "property": "visual" }, { "name": "writing-mode", "engine": { "attrs": ["visual", "layout"], "aliases": ["writing"], "prefixes": ["writing-mode"] }, "values": [{ "value": "horizontal-tb", "css": "writing-mode: horizontal-tb;" }, { "value": "vertical-rl", "css": "writing-mode: vertical-rl;" }, { "value": "vertical-lr", "css": "writing-mode: vertical-lr;" }, { "value": "sideways-rl", "css": "writing-mode: sideways-rl;" }, { "value": "sideways-lr", "css": "writing-mode: sideways-lr;" }], "property": "visual" }, { "name": "shadow-layers", "syntax": 'visual="shadow-color:[color] inset-shadow:[size] inset-shadow-color:[color] inset-ring:[width] inset-ring-color:[color]"', "values": [{ "property": "shadow-color", "css": "--ss-shadow-color: color-mix(in srgb, var(--c-primary) 50%, transparent);" }, { "property": "inset-shadow", "css": "--ss-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);" }, { "property": "inset-ring", "css": "--ss-inset-ring-shadow: inset 0 0 0 1px var(--ss-inset-ring-color, currentcolor);" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "shadow-color": { "template": "--ss-shadow-color: {value};", "scale": "colors", "color": true, "arbitrary": true }, "inset-shadow": { "template": "--ss-inset-shadow: {value}; box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000);", "arbitrary": true, "shadowColorVar": "--ss-inset-shadow-color", "literals": { "small": "inset 0 1px rgb(0 0 0 / 0.05)", "medium": "inset 0 1px 1px rgb(0 0 0 / 0.05)", "big": "inset 0 2px 4px rgb(0 0 0 / 0.05)", "tw-2xs": "inset 0 1px rgb(0 0 0 / 0.05)", "tw-xs": "inset 0 1px 1px rgb(0 0 0 / 0.05)", "tw-sm": "inset 0 2px 4px rgb(0 0 0 / 0.05)" }, "enum": { "none": "--ss-inset-shadow: inset 0 0 #0000; box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000);" } }, "inset-shadow-color": { "template": "--ss-inset-shadow-color: {value};", "scale": "colors", "color": true, "arbitrary": true }, "inset-ring": { "template": "--ss-inset-ring-shadow: inset 0 0 0 {value} var(--ss-inset-ring-color, currentcolor); box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000);", "arbitrary": true, "numeric": { "unit": "px", "divide": null }, "literals": { "thin": "1px", "regular": "2px", "thick": "3px" }, "enum": { "none": "--ss-inset-ring-shadow: 0 0 #0000; box-shadow: var(--ss-inset-shadow, 0 0 #0000), var(--ss-inset-ring-shadow, 0 0 #0000), var(--ss-ring-offset-shadow, 0 0 #0000), var(--ss-ring-shadow, 0 0 #0000), var(--ss-shadow, 0 0 #0000);" } }, "inset-ring-color": { "template": "--ss-inset-ring-color: {value};", "scale": "colors", "color": true, "arbitrary": true } } } }, { "name": "effect-colors", "syntax": 'visual="text-shadow-color:[color] drop-shadow-color:[color]"', "values": [{ "property": "text-shadow-color", "css": "--ss-text-shadow-color: var(--c-primary);" }, { "property": "drop-shadow-color", "css": "--ss-drop-shadow-color: color-mix(in srgb, black 25%, transparent);" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "text-shadow-color": { "template": "--ss-text-shadow-color: {value};", "scale": "colors", "color": true, "arbitrary": true }, "drop-shadow-color": { "template": "--ss-drop-shadow-color: {value};", "scale": "colors", "color": true, "arbitrary": true } } } }, { "name": "filter-reset", "syntax": 'visual="filter:none backdrop-filter:none filter:[value] backdrop-filter:[value]"', "values": [{ "property": "filter", "css": "filter: none;" }, { "property": "filter", "css": "filter: url(#goo);" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "filter": { "template": "filter: {value};", "arbitrary": true, "enum": { "none": "filter: none;" } }, "backdrop-filter": { "template": "-webkit-backdrop-filter: {value}; backdrop-filter: {value};", "arbitrary": true, "enum": { "none": "-webkit-backdrop-filter: none; backdrop-filter: none;" } } } } }, { "name": "logical-borders", "syntax": 'visual="border-{s|e|bs|be}:[color] border-{s|e|bs|be}-w:[width]"', "values": [{ "property": "border-s", "css": "border-inline-start-color: \u2026; border-inline-start-width: \u2026;" }, { "property": "border-e", "css": "border-inline-end-color: \u2026; border-inline-end-width: \u2026;" }, { "property": "border-bs", "css": "border-block-start-color: \u2026; border-block-start-width: \u2026;" }, { "property": "border-be", "css": "border-block-end-color: \u2026; border-block-end-width: \u2026;" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "border-s": { "template": "border-inline-start-color: {value}; border-inline-start-style: solid;", "scale": "colors", "color": true, "arbitrary": true }, "border-s-w": { "template": "border-inline-start-width: {value}; border-inline-start-style: solid;", "scale": "spacing", "arbitrary": true, "numeric": { "unit": "px", "divide": null } }, "border-e": { "template": "border-inline-end-color: {value}; border-inline-end-style: solid;", "scale": "colors", "color": true, "arbitrary": true }, "border-e-w": { "template": "border-inline-end-width: {value}; border-inline-end-style: solid;", "scale": "spacing", "arbitrary": true, "numeric": { "unit": "px", "divide": null } }, "border-bs": { "template": "border-block-start-color: {value}; border-block-start-style: solid;", "scale": "colors", "color": true, "arbitrary": true }, "border-bs-w": { "template": "border-block-start-width: {value}; border-block-start-style: solid;", "scale": "spacing", "arbitrary": true, "numeric": { "unit": "px", "divide": null } }, "border-be": { "template": "border-block-end-color: {value}; border-block-end-style: solid;", "scale": "colors", "color": true, "arbitrary": true }, "border-be-w": { "template": "border-block-end-width: {value}; border-block-end-style: solid;", "scale": "spacing", "arbitrary": true, "numeric": { "unit": "px", "divide": null } } } } }, { "name": "logical-radius", "syntax": 'visual="rounded-{s|e|ss|se|es|ee}:[value]"', "values": [{ "property": "rounded-s", "css": "border-start-start-radius: var(--r-{value}); border-end-start-radius: var(--r-{value});" }, { "property": "rounded-e", "css": "border-start-end-radius: var(--r-{value}); border-end-end-radius: var(--r-{value});" }, { "property": "rounded-ss", "css": "border-start-start-radius: var(--r-{value});" }, { "property": "rounded-se", "css": "border-start-end-radius: var(--r-{value});" }, { "property": "rounded-es", "css": "border-end-start-radius: var(--r-{value});" }, { "property": "rounded-ee", "css": "border-end-end-radius: var(--r-{value});" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "rounded-s": { "template": "border-start-start-radius: {value}; border-end-start-radius: {value};", "scale": "radius", "arbitrary": true }, "rounded-e": { "template": "border-start-end-radius: {value}; border-end-end-radius: {value};", "scale": "radius", "arbitrary": true }, "rounded-ss": { "template": "border-start-start-radius: {value};", "scale": "radius", "arbitrary": true }, "rounded-se": { "template": "border-start-end-radius: {value};", "scale": "radius", "arbitrary": true }, "rounded-es": { "template": "border-end-start-radius: {value};", "scale": "radius", "arbitrary": true }, "rounded-ee": { "template": "border-end-end-radius: {value};", "scale": "radius", "arbitrary": true } } } }, { "name": "typography-details", "syntax": 'visual="font-stretch:[value] font-features:[value] tab-size:[n] list-image:[url] wrap-anywhere diagonal-fractions"', "values": [{ "property": "font-stretch", "css": "font-stretch: condensed;" }, { "property": "font-features", "css": 'font-feature-settings: "smcp";' }, { "property": "font-family", "css": "font-family: Inter,sans-serif;" }, { "property": "tab-size", "css": "tab-size: 4;" }, { "property": "list-image", "css": "list-style-image: url(/check.svg);" }, { "property": "wrap-anywhere", "css": "overflow-wrap: anywhere;" }, { "property": "diagonal-fractions", "css": "font-variant-numeric: diagonal-fractions;" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "font-stretch": { "template": "font-stretch: {value};", "arbitrary": true, "passthrough": true, "numeric": { "unit": "%", "divide": null } }, "font-features": { "template": "font-feature-settings: {value};", "arbitrary": true }, "tab-size": { "template": "tab-size: {value};", "arbitrary": true, "numeric": { "unit": "", "divide": null } }, "list-image": { "template": "list-style-image: {value};", "arbitrary": true, "enum": { "none": "list-style-image: none;" } }, "font-family": { "template": "font-family: {value};", "arbitrary": true, "passthrough": true, "enum": { "sans": 'font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";', "serif": 'font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;', "mono": 'font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;' } } }, "keywords": { "diagonal-fractions": "font-variant-numeric: diagonal-fractions;", "stacked-fractions": "font-variant-numeric: stacked-fractions;", "wrap-anywhere": "overflow-wrap: anywhere;", "wrap-break-word": "overflow-wrap: break-word;", "wrap-normal": "overflow-wrap: normal;" } } }, { "name": "transform-extras", "syntax": 'visual="translate:[value] skew:[deg] scale-z:[n] zoom:[n] transform-box:[box] transform-gpu | transform-cpu | transform-none | scale-3d"', "values": [{ "property": "translate", "css": "--ss-translate-x: var(--tw-4); --ss-translate-y: var(--tw-4);" }, { "property": "skew", "css": "--ss-skew-x: skewX(6deg); --ss-skew-y: skewY(6deg);" }, { "property": "scale-z", "css": "--ss-scale-z: 1.5;" }, { "property": "zoom", "css": "zoom: 125%;" }, { "property": "transform-gpu", "css": "transform: translateZ(0) \u2026;" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "translate": { "template": "--ss-translate-x: {value}; --ss-translate-y: {value}; translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0);", "scale": "spacing", "arbitrary": true, "negatable": true, "literals": { "0": "0", "full": "100%", "half": "50%", "third": "33.333333%", "third-2x": "66.666667%", "quarter": "25%", "quarter-3x": "75%", "1/2": "50%", "1/3": "33.333333%", "2/3": "66.666667%", "1/4": "25%", "3/4": "75%", "px": "1px" }, "enum": { "none": "translate: none;" } }, "skew": { "template": "--ss-skew-x: skewX({value}); --ss-skew-y: skewY({value}); transform: var(--ss-rotate-x,) var(--ss-rotate-y,) var(--ss-rotate-z,) var(--ss-skew-x,) var(--ss-skew-y,);", "arbitrary": true, "negatable": true, "numeric": { "unit": "deg", "divide": null } }, "scale-z": { "template": "--ss-scale-z: {value}; scale: var(--ss-scale-x, 1) var(--ss-scale-y, 1) var(--ss-scale-z, 1);", "arbitrary": true, "negatable": true, "numeric": { "unit": "", "divide": 100 } }, "zoom": { "template": "zoom: {value};", "arbitrary": true, "numeric": { "unit": "%", "divide": null } }, "transform-box": { "enum": { "content": "transform-box: content-box;", "border": "transform-box: border-box;", "fill": "transform-box: fill-box;", "stroke": "transform-box: stroke-box;", "view": "transform-box: view-box;" } } }, "keywords": { "transform-gpu": "transform: translateZ(0) var(--ss-rotate-x,) var(--ss-rotate-y,) var(--ss-rotate-z,) var(--ss-skew-x,) var(--ss-skew-y,);", "transform-cpu": "transform: var(--ss-rotate-x,) var(--ss-rotate-y,) var(--ss-rotate-z,) var(--ss-skew-x,) var(--ss-skew-y,);", "transform-none": "transform: none;", "scale-3d": "scale: var(--ss-scale-x, 1) var(--ss-scale-y, 1) var(--ss-scale-z, 1);" } } }, { "name": "scroll-extras", "syntax": 'visual="scrollbar:[auto|thin|none] scrollbar-gutter:[auto|stable|both] scrollbar-thumb:[color] scrollbar-track:[color] snap-axis:[x|y|both|none] snap-mandatory | snap-proximity scroll-{m|p}-{s|e|bs|be}:[value]"', "values": [{ "property": "scrollbar", "css": "scrollbar-width: thin;" }, { "property": "scrollbar-thumb", "css": "--ss-scrollbar-thumb: var(--c-neutral-400); scrollbar-color: \u2026;" }, { "property": "snap-axis", "css": "scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);" }], "engine": { "explicit": true, "prefixes": [], "utilities": { "scrollbar": { "enum": { "auto": "scrollbar-width: auto;", "thin": "scrollbar-width: thin;", "none": "scrollbar-width: none;" } }, "scrollbar-gutter": { "enum": { "auto": "scrollbar-gutter: auto;", "stable": "scrollbar-gutter: stable;", "both": "scrollbar-gutter: stable both-edges;" } }, "scrollbar-thumb": { "template": "--ss-scrollbar-thumb: {value}; scrollbar-color: var(--ss-scrollbar-thumb, #0000) var(--ss-scrollbar-track, #0000);", "scale": "colors", "color": true, "arbitrary": true }, "scrollbar-track": { "template": "--ss-scrollbar-track: {value}; scrollbar-color: var(--ss-scrollbar-thumb, #0000) var(--ss-scrollbar-track, #0000);", "scale": "colors", "color": true, "arbitrary": true }, "snap-axis": { "template": "scroll-snap-type: {value} var(--ss-scroll-snap-strictness, proximity);", "enum": { "none": "scroll-snap-type: none;", "x": "scroll-snap-type: x var(--ss-scroll-snap-strictness, proximity);", "y": "scroll-snap-type: y var(--ss-scroll-snap-strictness, proximity);", "both": "scroll-snap-type: both var(--ss-scroll-snap-strictness, proximity);" } }, "scroll-m-s": { "template": "scroll-margin-inline-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "scroll-p-s": { "template": "scroll-padding-inline-start: {value};", "scale": "spacing", "arbitrary": true }, "scroll-m-e": { "template": "scroll-margin-inline-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "scroll-p-e": { "template": "scroll-padding-inline-end: {value};", "scale": "spacing", "arbitrary": true }, "scroll-m-bs": { "template": "scroll-margin-block-start: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "scroll-p-bs": { "template": "scroll-padding-block-start: {value};", "scale": "spacing", "arbitrary": true }, "scroll-m-be": { "template": "scroll-margin-block-end: {value};", "scale": "spacing", "arbitrary": true, "negatable": true }, "scroll-p-be": { "template": "scroll-padding-block-end: {value};", "scale": "spacing", "arbitrary": true } }, "keywords": { "snap-mandatory": "--ss-scroll-snap-strictness: mandatory;", "snap-proximity": "--ss-scroll-snap-strictness: proximity;" } } }, { "name": "gradient-masks", "syntax": 'visual="mask-{t|r|b|l|x|y}-{from|to}:[pos] mask-{linear|radial|conic}-{from|to}:[pos] \u2026-color:[color] mask-linear:[deg] mask-radial-at:[position]"', "values": [{ "property": "mask-b-from", "css": "--ss-mask-bottom-from-position: 50%;" }, { "property": "mask-x-to", "css": "--ss-mask-left-to-position: calc(0.25rem * 8); --ss-mask-right-to-position: \u2026;" }, { "property": "mask-radial-from", "css": "--ss-mask-radial-from-position: 40%;" }, { "property": "mask-linear", "css": "--ss-mask-linear-position: 45deg;" }, { "property": "mask-conic-from", "css": "--ss-mask-conic-from-position: 75%;" }, { "property": "mask-t-from-color", "css": "--ss-mask-top-from-color: \u2026;" }], "engine": { "explicit": true, "prefixes": [], "generate": "masks" } }] };
   var definitions_slim_default = d;
   var layout = d.layout;
   var space = d.space;
   var visual = d.visual;
+
+  // src/engine/tailwind-compat.js
+  var TW_CONTAINER = {
+    "3xs": "16rem",
+    "2xs": "18rem",
+    xs: "20rem",
+    sm: "24rem",
+    md: "28rem",
+    lg: "32rem",
+    xl: "36rem",
+    "2xl": "42rem",
+    "3xl": "48rem",
+    "4xl": "56rem",
+    "5xl": "64rem",
+    "6xl": "72rem",
+    "7xl": "80rem"
+  };
+  var TW_BREAKPOINT = { sm: "40rem", md: "48rem", lg: "64rem", xl: "80rem", "2xl": "96rem" };
+  var TW_BLUR = { xs: "4px", sm: "8px", md: "12px", lg: "16px", xl: "24px", "2xl": "40px", "3xl": "64px" };
+  var TW_SHADOW_V4 = {
+    "2xs": "0 1px rgb(0 0 0 / 0.05)",
+    xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+    sm: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+    md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+    lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+    xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+    "2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)"
+  };
+  var TW_INSET_SHADOW = {
+    "2xs": "inset 0 1px rgb(0 0 0 / 0.05)",
+    xs: "inset 0 1px 1px rgb(0 0 0 / 0.05)",
+    sm: "inset 0 2px 4px rgb(0 0 0 / 0.05)"
+  };
+  var TW_DROP_SHADOW = {
+    xs: "0 1px 1px rgb(0 0 0 / 0.05)",
+    sm: "0 1px 2px rgb(0 0 0 / 0.15)",
+    md: "0 3px 3px rgb(0 0 0 / 0.12)",
+    lg: "0 4px 4px rgb(0 0 0 / 0.15)",
+    xl: "0 9px 7px rgb(0 0 0 / 0.1)",
+    "2xl": "0 25px 25px rgb(0 0 0 / 0.15)"
+  };
+  var TW_TEXT_SHADOW = {
+    "2xs": "0px 1px 0px rgb(0 0 0 / 0.15)",
+    xs: "0px 1px 1px rgb(0 0 0 / 0.2)",
+    sm: "0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075)",
+    md: "0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1)",
+    lg: "0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1)"
+  };
+  var TW_RADIUS_V4 = {
+    xs: "0.125rem",
+    sm: "0.25rem",
+    md: "0.375rem",
+    lg: "0.5rem",
+    xl: "0.75rem",
+    "2xl": "1rem",
+    "3xl": "1.5rem",
+    "4xl": "2rem"
+  };
+  var TW_TRACKING = { tighter: "-0.05em", tight: "-0.025em", normal: "0em", wide: "0.025em", wider: "0.05em", widest: "0.1em" };
+  var TW_LEADING2 = { tight: "1.25", snug: "1.375", normal: "1.5", relaxed: "1.625", loose: "2" };
+  var TW_PERSPECTIVE = { dramatic: "100px", near: "300px", normal: "500px", midrange: "800px", distant: "1200px" };
+  var TW_FONT_FAMILY = {
+    sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"',
+    serif: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+  };
+  var TW_EASE = {
+    linear: "linear",
+    in: "cubic-bezier(0.4, 0, 1, 1)",
+    out: "cubic-bezier(0, 0, 0.2, 1)",
+    "in-out": "cubic-bezier(0.4, 0, 0.2, 1)"
+  };
+  var FILTER_FUNCTIONS = ["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "saturate", "sepia", "drop-shadow"];
+  var BACKDROP_FUNCTIONS = ["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "opacity", "saturate", "sepia"];
+  var FILTER_DECL = `filter: ${FILTER_FUNCTIONS.map((f) => `var(--ss-${f},)`).join(" ")};`;
+  var BACKDROP_LIST = BACKDROP_FUNCTIONS.map((f) => `var(--ss-backdrop-${f},)`).join(" ");
+  var BACKDROP_DECL = `-webkit-backdrop-filter: ${BACKDROP_LIST}; backdrop-filter: ${BACKDROP_LIST};`;
+  var NO_SHADOW = "0 0 #0000";
+  var BOX_SHADOW_LAYERS = ["--ss-inset-shadow", "--ss-inset-ring-shadow", "--ss-ring-offset-shadow", "--ss-ring-shadow", "--ss-shadow"];
+  var BOX_SHADOW_DECL = `box-shadow: ${BOX_SHADOW_LAYERS.map((v) => `var(${v}, ${NO_SHADOW})`).join(", ")};`;
+  var MASK_VARIABLES = [
+    "--ss-mask-linear",
+    "--ss-mask-radial",
+    "--ss-mask-conic",
+    ...["top", "right", "bottom", "left"].flatMap((s) => [`--ss-mask-${s}`, ...["from", "to"].flatMap((e) => [`--ss-mask-${s}-${e}-position`, `--ss-mask-${s}-${e}-color`])]),
+    ...["linear", "radial", "conic"].flatMap((l) => [`--ss-mask-${l}-stops`, `--ss-mask-${l}-position`, ...["from", "to"].flatMap((e) => [`--ss-mask-${l}-${e}-position`, `--ss-mask-${l}-${e}-color`])]),
+    "--ss-mask-radial-shape",
+    "--ss-mask-radial-size"
+  ];
+  var COMPAT_PROPERTIES = {
+    ...Object.fromEntries(FILTER_FUNCTIONS.map((f) => [`--ss-${f}`, null])),
+    ...Object.fromEntries(BACKDROP_FUNCTIONS.map((f) => [`--ss-backdrop-${f}`, null])),
+    ...Object.fromEntries(BOX_SHADOW_LAYERS.map((v) => [v, NO_SHADOW])),
+    "--ss-shadow-color": null,
+    "--ss-inset-shadow-color": null,
+    "--ss-inset-ring-color": null,
+    "--ss-drop-shadow-color": null,
+    "--ss-text-shadow-color": null,
+    "--ss-ring-offset-width": "0px",
+    "--ss-scale-z": "1",
+    "--ss-scroll-snap-strictness": "proximity",
+    "--ss-border-style": "solid",
+    "--ss-scrollbar-thumb": null,
+    "--ss-scrollbar-track": null,
+    ...Object.fromEntries(MASK_VARIABLES.map((v) => [v, null]))
+  };
+  function replaceShadowColors(value, varName) {
+    if (!value || value === "none" || value.includes(`var(${varName}`)) return value;
+    return splitTopLevel(value).map((shadow) => {
+      const tokens = splitTopLevelSpaces(shadow);
+      const idx = tokens.findIndex((t) => /^#[0-9a-fA-F]{3,8}$/.test(t) || /^(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color|color-mix|light-dark|var)\(/.test(t) || /^[a-zA-Z]+$/.test(t) && t !== "inset");
+      if (idx === -1) return shadow;
+      tokens[idx] = `var(${varName}, ${tokens[idx]})`;
+      return tokens.join(" ");
+    }).join(", ");
+  }
+  function splitTopLevelSpaces(value) {
+    const out = [];
+    let depth = 0;
+    let cur = "";
+    for (const ch of value) {
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      if (/\s/.test(ch) && depth === 0) {
+        if (cur) out.push(cur);
+        cur = "";
+      } else cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function splitTopLevel(value) {
+    const out = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < value.length; i++) {
+      const ch = value[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+      else if (ch === "," && depth === 0) {
+        out.push(value.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    out.push(value.slice(start).trim());
+    return out.filter(Boolean);
+  }
+  var maskColor = (template) => ({ template, scale: "colors", color: true, arbitrary: true });
+  var WHITE_LAYER = "linear-gradient(#fff, #fff)";
+  var MASK_IMAGE = `mask-image: var(--ss-mask-linear, ${WHITE_LAYER}), var(--ss-mask-radial, ${WHITE_LAYER}), var(--ss-mask-conic, ${WHITE_LAYER}); mask-composite: intersect;`;
+  var EDGE_NAMES = { t: ["top"], r: ["right"], b: ["bottom"], l: ["left"], x: ["left", "right"], y: ["top", "bottom"] };
+  var EDGE_LINEAR = `--ss-mask-linear: ${["left", "right", "bottom", "top"].map((s) => `var(--ss-mask-${s}, ${WHITE_LAYER})`).join(", ")};`;
+  var edgeGradient = (side) => `--ss-mask-${side}: linear-gradient(to ${side}, var(--ss-mask-${side}-from-color, black) var(--ss-mask-${side}-from-position, 0%), var(--ss-mask-${side}-to-color, transparent) var(--ss-mask-${side}-to-position, 100%));`;
+  var STOP_OPTS = { arbitrary: true, numeric: { unit: "%", divide: null }, twSpacing: true };
+  var LAYER = {
+    linear: {
+      stops: "var(--ss-mask-linear-position, 0deg), var(--ss-mask-linear-from-color, black) var(--ss-mask-linear-from-position, 0%), var(--ss-mask-linear-to-color, transparent) var(--ss-mask-linear-to-position, 100%)",
+      fn: "linear-gradient"
+    },
+    radial: {
+      stops: "var(--ss-mask-radial-shape, ellipse) var(--ss-mask-radial-size, farthest-corner) at var(--ss-mask-radial-position, center), var(--ss-mask-radial-from-color, black) var(--ss-mask-radial-from-position, 0%), var(--ss-mask-radial-to-color, transparent) var(--ss-mask-radial-to-position, 100%)",
+      fn: "radial-gradient"
+    },
+    conic: {
+      stops: "from var(--ss-mask-conic-position, 0deg), var(--ss-mask-conic-from-color, black) var(--ss-mask-conic-from-position, 0%), var(--ss-mask-conic-to-color, transparent) var(--ss-mask-conic-to-position, 100%)",
+      fn: "conic-gradient"
+    }
+  };
+  function maskUtilities() {
+    const out = {};
+    for (const [edge, sides] of Object.entries(EDGE_NAMES)) {
+      const base = `${MASK_IMAGE} ${EDGE_LINEAR} ${sides.map(edgeGradient).join(" ")}`;
+      for (const end of ["from", "to"]) {
+        out[`mask-${edge}-${end}`] = { template: `${base} ${sides.map((s) => `--ss-mask-${s}-${end}-position: {value};`).join(" ")}`, ...STOP_OPTS };
+        out[`mask-${edge}-${end}-color`] = maskColor(`${base} ${sides.map((s) => `--ss-mask-${s}-${end}-color: {value};`).join(" ")}`);
+      }
+    }
+    for (const [layer, { stops, fn }] of Object.entries(LAYER)) {
+      const base = `${MASK_IMAGE} --ss-mask-${layer}-stops: ${stops}; --ss-mask-${layer}: ${fn}(var(--ss-mask-${layer}-stops));`;
+      for (const end of ["from", "to"]) {
+        out[`mask-${layer}-${end}`] = { template: `${base} --ss-mask-${layer}-${end}-position: {value};`, ...STOP_OPTS };
+        out[`mask-${layer}-${end}-color`] = maskColor(`${base} --ss-mask-${layer}-${end}-color: {value};`);
+      }
+    }
+    for (const layer of ["linear", "conic"]) {
+      out[`mask-${layer}`] = {
+        template: `${MASK_IMAGE} --ss-mask-${layer}: ${LAYER[layer].fn}(var(--ss-mask-${layer}-stops, var(--ss-mask-${layer}-position, 0deg))); --ss-mask-${layer}-position: {value};`,
+        arbitrary: true,
+        negatable: true,
+        numeric: { unit: "deg", divide: null }
+      };
+    }
+    out["mask-radial"] = {
+      template: `${MASK_IMAGE} --ss-mask-radial: radial-gradient(var(--ss-mask-radial-stops, var(--ss-mask-radial-size, farthest-corner))); --ss-mask-radial-size: {value};`,
+      arbitrary: true
+    };
+    const POS = { center: "center", top: "top", bottom: "bottom", left: "left", right: "right", "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" };
+    out["mask-radial-at"] = { template: "--ss-mask-radial-position: {value};", arbitrary: true, literals: POS };
+    out["mask-radial-shape"] = { enum: { circle: "--ss-mask-radial-shape: circle;", ellipse: "--ss-mask-radial-shape: ellipse;" } };
+    out["mask-radial-size"] = { template: "--ss-mask-radial-size: {value};", arbitrary: true, literals: { "closest-side": "closest-side", "farthest-side": "farthest-side", "closest-corner": "closest-corner", "farthest-corner": "farthest-corner" } };
+    return out;
+  }
+  var GENERATED_UTILITIES = { masks: maskUtilities };
+  var prefixed = (table, prefix = "tw-") => Object.fromEntries(Object.entries(table).map(([k, v]) => [`${prefix}${k}`, v]));
+  function rewriteEntry(entry, fn) {
+    if (entry.template) entry.template = fn(entry.template);
+    if (entry.arbitraryTemplate) entry.arbitraryTemplate = fn(entry.arbitraryTemplate);
+    if (entry.twTemplate) entry.twTemplate = fn(entry.twTemplate);
+    if (entry.enum) for (const k of Object.keys(entry.enum)) entry.enum[k] = fn(entry.enum[k]);
+    if (Array.isArray(entry.patterns)) entry.patterns = entry.patterns.map((p) => ({ ...p, template: fn(p.template) }));
+  }
+  function composeFilter(entry, varName, decl, property) {
+    const re = property === "filter" ? /(^|;\s*)filter:\s*([^;]+);/ : /(^|;\s*)backdrop-filter:\s*([^;]+);/;
+    rewriteEntry(entry, (css) => css.replace(re, (m, lead, val) => {
+      const v = val.trim() === "none" ? " " : val.trim();
+      return `${lead}${varName}: ${v}; ${decl}`;
+    }));
+    entry.composes = property;
+  }
+  function withLiterals(entry, literals) {
+    entry.literals = { ...entry.literals || {}, ...literals };
+  }
+  var SIZE_KEYWORDS = { auto: "auto", px: "1px", lh: "1lh" };
+  var VIEWPORT = {
+    width: { screen: "100vw", dvw: "100dvw", svw: "100svw", lvw: "100lvw", dvh: "100dvh", svh: "100svh", lvh: "100lvh" },
+    height: { screen: "100vh", dvw: "100dvw", svw: "100svw", lvw: "100lvw", dvh: "100dvh", svh: "100svh", lvh: "100lvh" }
+  };
+  function applyTailwindCompat(registry) {
+    const get = (attr, key) => registry.utility(attr, key);
+    const each = (attr, keys, fn) => {
+      for (const k of keys) {
+        const e = get(attr, k);
+        if (e) fn(e, k);
+      }
+    };
+    each("visual", FILTER_FUNCTIONS, (e, f) => composeFilter(e, `--ss-${f}`, FILTER_DECL, "filter"));
+    each("visual", BACKDROP_FUNCTIONS.map((f) => `backdrop-${f}`), (e, k) => composeFilter(e, `--ss-${k}`, BACKDROP_DECL, "backdrop-filter"));
+    for (const prefix of ["", "backdrop-"]) {
+      each("visual", ["brightness", "contrast", "saturate", "grayscale", "invert", "sepia"].map((f) => prefix + f), (e) => {
+        e.numeric = { unit: "%", divide: null };
+      });
+      each("visual", [`${prefix}blur`], (e) => withLiterals(e, prefixed(TW_BLUR)));
+    }
+    const drop = get("visual", "drop-shadow");
+    if (drop) {
+      drop.dropShadowList = true;
+      drop.shadowColorVar = "--ss-drop-shadow-color";
+      drop.template = `--ss-drop-shadow: {value}; ${FILTER_DECL}`;
+      drop.arbitraryTemplate = drop.template;
+      drop.enum = { ...drop.enum || {}, none: `--ss-drop-shadow: ; ${FILTER_DECL}` };
+      withLiterals(drop, prefixed(TW_DROP_SHADOW));
+      drop.composes = "filter";
+    }
+    const shadow = get("visual", "shadow");
+    if (shadow) {
+      shadow.template = `--ss-shadow: {value}; ${BOX_SHADOW_DECL}`;
+      shadow.arbitraryTemplate = shadow.template;
+      shadow.twTemplate = null;
+      shadow.varPrefix = null;
+      shadow.shadowColorVar = "--ss-shadow-color";
+      shadow.enum = { none: `--ss-shadow: ${NO_SHADOW}; ${BOX_SHADOW_DECL}` };
+      withLiterals(shadow, {
+        "tw-2xs": TW_SHADOW_V4["2xs"],
+        "tw-sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "tw-DEFAULT": TW_SHADOW_V4.sm,
+        "tw-md": TW_SHADOW_V4.md,
+        "tw-lg": TW_SHADOW_V4.lg,
+        "tw-xl": TW_SHADOW_V4.xl,
+        "tw-2xl": TW_SHADOW_V4["2xl"],
+        "tw-inner": "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)",
+        "tw-none": NO_SHADOW
+      });
+      shadow.composes = "box-shadow";
+    }
+    const RING = `--ss-ring-shadow: var(--ring-inset,) 0 0 0 calc(var(--ss-ring-width) + var(--ss-ring-offset-width, 0px)) var(--ss-ring-color, currentcolor); ${BOX_SHADOW_DECL}`;
+    const ring = get("visual", "ring");
+    if (ring) {
+      ring.template = `--ss-ring-width: {value}; ${RING}`;
+      if (ring.arbitraryTemplate) ring.arbitraryTemplate = ring.template;
+      ring.enum = { none: `--ss-ring-shadow: ${NO_SHADOW}; ${BOX_SHADOW_DECL}` };
+      ring.composes = "box-shadow";
+    }
+    const ringOffset = get("visual", "ring-offset");
+    if (ringOffset) {
+      ringOffset.template = "--ss-ring-offset-width: {value}; --ss-ring-offset-shadow: var(--ring-inset,) 0 0 0 var(--ss-ring-offset-width) var(--ss-ring-offset-color, #fff);";
+      ringOffset.arbitraryTemplate = ringOffset.template;
+      ringOffset.enum = null;
+      ringOffset.negatable = false;
+    }
+    const textShadow = get("visual", "text-shadow");
+    if (textShadow) {
+      textShadow.shadowColorVar = "--ss-text-shadow-color";
+      textShadow.literals = { ...textShadow.literals || {}, small: "0 1px 2px rgba(0,0,0,0.1)", medium: "0 2px 4px rgba(0,0,0,0.15)", big: "0 4px 8px rgba(0,0,0,0.2)", ...prefixed(TW_TEXT_SHADOW) };
+      textShadow.enum = { none: "text-shadow: none;" };
+      if (!textShadow.template) textShadow.template = "text-shadow: {value};";
+    }
+    each("layout", ["z"], (e) => {
+      e.numeric = { unit: "", divide: null, integer: true };
+      e.negatable = true;
+    });
+    each("layout", ["order", "col-start", "col-end", "row-start", "row-end"], (e) => {
+      e.negatable = true;
+    });
+    each("visual", ["indent", "scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l"], (e) => {
+      e.negatable = true;
+    });
+    each("visual", ["outline-offset"], (e) => {
+      e.numeric = { unit: "px", divide: null };
+      e.negatable = true;
+    });
+    each("visual", ["outline-w"], (e) => {
+      e.numeric = { unit: "px", divide: null };
+    });
+    each("visual", ["duration", "delay", "animation-duration", "animation-delay"], (e) => {
+      e.numeric = { unit: "ms", divide: null };
+    });
+    each("visual", ["tracking"], (e) => {
+      const lit = {};
+      for (const [k, css] of Object.entries(e.enum || {})) {
+        const m = /^letter-spacing:\s*([^;]+);$/.exec(css.trim());
+        if (m) lit[k] = m[1].trim();
+      }
+      e.literals = { ...lit, ...e.literals || {} };
+      e.enum = null;
+      e.negatable = true;
+    });
+    each("visual", ["leading", "tracking", "indent", "text-size", "underline-offset", "outline-offset", "outline-w", "ring", "ring-w", "ring-offset", "border-spacing"], (e) => {
+      e.twSpacing = true;
+    });
+    each("layout", ["border-spacing", "border-spacing-x", "border-spacing-y"], (e) => {
+      e.twSpacing = true;
+    });
+    each("visual", ["ease"], (e) => withLiterals(e, prefixed(TW_EASE)));
+    const widthLike = ["w", "min-w", "max-w", "size", "basis", "inline", "min-inline", "max-inline"];
+    const heightLike = ["h", "min-h", "max-h", "block", "min-block", "max-block"];
+    each("space", [...widthLike, ...heightLike], (e, k) => {
+      withLiterals(e, SIZE_KEYWORDS);
+      withLiterals(e, heightLike.includes(k) ? VIEWPORT.height : VIEWPORT.width);
+      withLiterals(e, prefixed(TW_CONTAINER));
+      if (!e.literals.fit) withLiterals(e, { min: "min-content", max: "max-content", fit: "fit-content" });
+      if (k.startsWith("max-")) withLiterals(e, { none: "none" });
+    });
+    each("layout", ["basis"], (e) => {
+      withLiterals(e, SIZE_KEYWORDS);
+      withLiterals(e, prefixed(TW_CONTAINER));
+    });
+    each("layout", ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left"], (e) => withLiterals(e, { auto: "auto" }));
+    each("visual", ["cursor", "mix-blend", "bg-blend", "touch", "will-change", "list", "snap-align"], (e) => {
+      e.passthrough = true;
+      e.arbitrary = true;
+      if (!e.template) e.template = `${e.props[0]}: {value};`;
+    });
+    const list = get("visual", "list");
+    if (list) list.template = "list-style-type: {value};";
+    each("visual", ["text"], (e) => {
+      e.enum = { ...e.enum || {}, start: "text-align: start;", end: "text-align: end;" };
+    });
+    each("visual", ["accent", "caret"], (e) => {
+      e.enum = { ...e.enum || {}, auto: `${e.key === "accent" ? "accent-color" : "caret-color"}: auto;` };
+    });
+    each("visual", ["scale"], (e) => {
+      e.enum = { ...e.enum || {}, none: "scale: none;" };
+    });
+    each("visual", ["rotate"], (e) => {
+      e.enum = { ...e.enum || {}, none: "rotate: none;" };
+    });
+    each("layout", ["aspect"], (e) => {
+      e.ratio = true;
+    });
+    each("layout", ["z"], (e) => withLiterals(e, { auto: "auto" }));
+    for (const [key, prop] of [["select", "user-select"], ["hyphens", "hyphens"]]) {
+      each("visual", [key], (e) => rewriteEntry(e, (css) => css.replace(new RegExp(`(^|;\\s*)${prop}:\\s*([^;]+);`), (m, lead, v) => `${lead}-webkit-${prop}: ${v}; ${prop}: ${v};`)));
+    }
+    const inlineScale = (attr, key, scale) => each(attr, [key], (e) => {
+      if (!e.scale) {
+        e.scale = scale;
+        e.varPrefix = null;
+      }
+    });
+    inlineScale("visual", "font-family", "fontFamily");
+    inlineScale("visual", "leading", "lineHeight");
+    inlineScale("visual", "tracking", "letterSpacing");
+    inlineScale("visual", "ease", "ease");
+    inlineScale("visual", "inset-shadow", "insetShadow");
+    inlineScale("visual", "text-shadow", "textShadow");
+    each("visual", ["mask-clip", "mask-origin"], (e) => withLiterals(e, { fill: "fill-box", stroke: "stroke-box", view: "view-box", "no-clip": "no-clip" }));
+    each("visual", ["backdrop-blur"], (e) => {
+      e.enum = { ...e.enum || {}, none: `--ss-backdrop-blur: ; ${BACKDROP_DECL}` };
+    });
+    each("visual", ["font"], (e) => {
+      e.arbitraryTextTemplate = "font-family: {value};";
+    });
+    each("visual", ["transition"], (e) => {
+      e.enum = { ...e.enum || {}, none: "transition-property: none;" };
+    });
+    for (const [axis, start, end] of [["x", "margin-inline-start", "margin-inline-end"], ["y", "margin-block-start", "margin-block-end"]]) {
+      each("visual", [`space-${axis}`], (e) => {
+        const rev = `var(--ss-space-${axis}-reverse, 0)`;
+        e.template = `${start}: calc({value} * ${rev}); ${end}: calc({value} * calc(1 - ${rev}));`;
+        if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+        e.enum = { ...e.enum || {}, reverse: `--ss-space-${axis}-reverse: 1;` };
+      });
+    }
+    each("layout", ["float", "clear"], (e) => {
+      e.enum = { ...e.enum || {}, start: `${e.key}: inline-start;`, end: `${e.key}: inline-end;` };
+    });
+    each("layout", ["cols"], (e) => withLiterals(e, prefixed(TW_CONTAINER)));
+    each("visual", ["color-scheme"], (e) => {
+      e.enum = { ...e.enum || {}, "light-dark": "color-scheme: light dark;", "only-dark": "color-scheme: only dark;", "only-light": "color-scheme: only light;" };
+    });
+    each("visual", ["contain"], (e) => {
+      e.enum = { ...e.enum || {}, "inline-size": "contain: inline-size;" };
+    });
+    each("visual", ["outline"], (e) => {
+      e.enum = { ...e.enum || {}, hidden: "--ss-outline-style: none; outline-style: none;" };
+    });
+    each("visual", ["border-style", "outline-style", "divide-style"], (e) => {
+      e.passthrough = true;
+    });
+    each("visual", ["border-w", "border-t-w", "border-r-w", "border-b-w", "border-l-w", "border-x-w", "border-y-w", "divide-w", "divide-x-w", "divide-y-w"], (e) => {
+      e.numeric = { unit: "px", divide: null };
+    });
+    const STYLE = "var(--ss-border-style, solid)";
+    const sides = { "": [""], t: ["-top"], r: ["-right"], b: ["-bottom"], l: ["-left"], x: ["-left", "-right"], y: ["-top", "-bottom"] };
+    for (const [k, list2] of Object.entries(sides)) {
+      each("visual", [`border${k ? `-${k}` : ""}-w`], (e) => {
+        const style = list2.map((sd) => `border${sd}-style: ${STYLE};`).join(" ");
+        rewriteEntry(e, (css) => css.includes("-style:") ? css : `${style} ${css}`);
+      });
+    }
+    each("visual", ["border", "border-t", "border-r", "border-b", "border-l", "border-x", "border-y", "border-s", "border-e", "border-bs", "border-be", "border-s-w", "border-e-w", "border-bs-w", "border-be-w", "divide", "divide-x", "divide-y"], (e) => {
+      rewriteEntry(e, (css) => css.replace(/(-style:\s*)solid;/g, `$1${STYLE};`));
+    });
+    each("visual", ["border-style", "divide-style"], (e) => {
+      e.template = "--ss-border-style: {value}; border-style: {value};";
+      rewriteEntry(e, (css) => css.replace(/^border-style:\s*([a-z]+);$/, "--ss-border-style: $1; border-style: $1;"));
+    });
+    const DIV = {
+      "divide-x-w": ["inline", "x"],
+      "divide-y-w": ["block", "y"]
+    };
+    for (const [key, [axis, xy]] of Object.entries(DIV)) {
+      each("visual", [key], (e) => {
+        const rev = `var(--ss-divide-${xy}-reverse, 0)`;
+        e.template = `border-${axis}-style: ${STYLE}; border-${axis}-start-width: calc({value} * ${rev}); border-${axis}-end-width: calc({value} * calc(1 - ${rev}));`;
+        if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+        e.enum = null;
+      });
+    }
+    each("visual", ["divide-w"], (e) => {
+      const x = "var(--ss-divide-x-reverse, 0)";
+      const y = "var(--ss-divide-y-reverse, 0)";
+      e.template = `border-style: ${STYLE}; border-block-start-width: calc({value} * ${y}); border-block-end-width: calc({value} * calc(1 - ${y})); border-inline-start-width: calc({value} * ${x}); border-inline-end-width: calc({value} * calc(1 - ${x}));`;
+      if (e.arbitraryTemplate) e.arbitraryTemplate = e.template;
+      e.enum = null;
+    });
+    each("visual", ["bg-image"], (e) => {
+      const STOPS = "var(--ss-gradient-stops, transparent)";
+      const dirs = { t: "top", tr: "top right", r: "right", br: "bottom right", b: "bottom", bl: "bottom left", l: "left", tl: "top left" };
+      e.enum = { ...e.enum || {} };
+      for (const [k, d2] of Object.entries(dirs)) e.enum[`linear-to-${k}`] = `background-image: linear-gradient(to ${d2} in oklab, ${STOPS});`;
+      e.patterns = [
+        ...e.patterns || [],
+        { re: "^linear-(-?\\d+)$", template: `background-image: linear-gradient($1deg in oklab, ${STOPS});` },
+        { re: "^conic-(-?\\d+)$", template: `background-image: conic-gradient(from $1deg in oklab, ${STOPS});` }
+      ];
+    });
+    for (const attr of ["layout"]) {
+      each(attr, ["justify", "items", "self", "content", "justify-items", "justify-self", "place-content", "place-items", "place-self"], (e) => {
+        withLiterals(e, { "center-safe": "safe center", "end-safe": "safe flex-end", "baseline-last": "last baseline", normal: "normal", baseline: "baseline" });
+        if (["justify-items", "place-items", "place-self", "place-content"].includes(e.key)) withLiterals(e, { "end-safe": "safe end" });
+      });
+    }
+  }
 
   // src/engine/registry.js
   var SCALE_VAR_PREFIX = {
@@ -951,7 +1505,10 @@
     }
     /** Keyword entry for `attr="key"` or null. */
     keyword(attr, key) {
-      return this.keywords.get(attr)?.get(key) || null;
+      const hit = this.keywords.get(attr)?.get(key);
+      if (hit) return hit;
+      if (attr === "layout" && /^(group|peer)\/[A-Za-z][\w-]*$/.test(key)) return this.keywords.get("layout")?.get(key.split("/")[0]) || null;
+      return null;
     }
     /** Utility entry for `attr="key:value"` or null. */
     utility(attr, key) {
@@ -1039,6 +1596,11 @@
     if (meta.quote !== void 0) entry.quote = meta.quote;
     if (meta.scaleValues) entry.scaleValues = [.../* @__PURE__ */ new Set([...entry.scaleValues, ...meta.scaleValues])];
     if (meta.props) entry.props = meta.props.slice();
+    if (meta.ratio !== void 0) entry.ratio = meta.ratio;
+    if (meta.twSpacing !== void 0) entry.twSpacing = meta.twSpacing;
+    if (meta.shadowColorVar !== void 0) entry.shadowColorVar = meta.shadowColorVar;
+    if (meta.dropShadowList !== void 0) entry.dropShadowList = meta.dropShadowList;
+    if (meta.arbitraryTextTemplate !== void 0) entry.arbitraryTextTemplate = meta.arbitraryTextTemplate;
     return entry;
   }
   var T3 = "translate: var(--ss-translate-x, 0) var(--ss-translate-y, 0) var(--ss-translate-z, 0);";
@@ -1079,7 +1641,8 @@
     "--ss-rotate-z": null,
     "--ss-skew-x": null,
     "--ss-skew-y": null,
-    "--ss-outline-style": "solid"
+    "--ss-outline-style": "solid",
+    ...COMPAT_PROPERTIES
   };
   function applyComposableTransforms(registry) {
     for (const [key, template] of Object.entries(COMPOSABLE_TRANSFORMS)) {
@@ -1120,19 +1683,21 @@
     }
     for (const [key, spec] of Object.entries(ext.utilities)) {
       if (!spec || typeof spec !== "object" || !/^[a-zA-Z][\w-]*$/.test(key)) continue;
-      const attr = ["layout", "space", "visual"].includes(spec.attr) ? spec.attr : "visual";
-      const def = { name: `plugin:${key}`, property: attr, category: attr };
-      if (typeof spec.css === "string") {
-        registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css: spec.css }));
-        continue;
+      const attrs = spec.attr === "any" ? ["layout", "space", "visual"] : [["layout", "space", "visual"].includes(spec.attr) ? spec.attr : "visual"];
+      for (const attr of attrs) {
+        const def = { name: `plugin:${key}`, property: attr, category: attr };
+        if (typeof spec.css === "string") {
+          registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css: spec.css }));
+          continue;
+        }
+        const e = baseEntry(def, attr, key);
+        e.scale = spec.scale || null;
+        const meta = { ...spec, templates: null, arbitraryTemplates: null };
+        if (meta.arbitrary === void 0 && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
+        applyEngineMeta(e, meta, key);
+        if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false;
+        registry.addUtility(finalize(e));
       }
-      const e = baseEntry(def, attr, key);
-      e.scale = spec.scale || null;
-      const meta = { ...spec, templates: null, arbitraryTemplates: null };
-      if (meta.arbitrary === void 0 && (meta.template || meta.arbitraryTemplate)) meta.arbitrary = true;
-      applyEngineMeta(e, meta, key);
-      if (e.scale && !(e.scale in SCALE_VAR_PREFIX)) e.varPrefix = false;
-      registry.addUtility(finalize(e));
     }
     configRegistries.set(config, registry);
     return registry;
@@ -1144,7 +1709,7 @@
       visual: definitions_slim_default.visual
     };
     const registry = new Registry();
-    const markers = /* @__PURE__ */ new Set(["disabled", "checkable"]);
+    const markers = /* @__PURE__ */ new Set(["disabled", "checkable", "group", "peer"]);
     for (const v of Object.values(STATE_VARIANTS)) if (v.group) markers.add(v.group);
     for (const key of markers) {
       registry.addKeyword({ ...baseEntry({ name: "state-capability" }, "layout", key), kind: "marker", css: null, order: 0, group: key });
@@ -1165,6 +1730,7 @@
       }
     }
     applyComposableTransforms(registry);
+    applyTailwindCompat(registry);
     return registry;
   }
   function addDefinition(registry, def, attr, meta) {
@@ -1172,8 +1738,9 @@
     const prefixes = meta && meta.prefixes ? meta.prefixes.slice() : prefixesFromSyntax(def.syntax, def.property || attr);
     if (meta && Array.isArray(meta.aliases)) for (const a of meta.aliases) pushUnique(prefixes, a);
     const keywordSyntax = prefixes.length === 0 && isKeywordSyntax(def.syntax, def.property || attr);
-    if (meta && meta.utilities) {
-      for (const [key, spec] of Object.entries(meta.utilities)) {
+    const generated = meta && meta.generate && GENERATED_UTILITIES[meta.generate] ? GENERATED_UTILITIES[meta.generate]() : null;
+    if (meta && (meta.utilities || generated)) {
+      for (const [key, spec] of Object.entries({ ...generated || {}, ...meta.utilities || {} })) {
         const e = baseEntry(def, attr, key);
         e.scale = spec.scale !== void 0 ? spec.scale : def.usesScale || null;
         applyEngineMeta(e, { ...spec, templates: null, arbitraryTemplates: null }, key);
@@ -1185,6 +1752,7 @@
         registry.addKeyword(finalize({ ...baseEntry(def, attr, key), kind: "keyword", css }));
       }
     }
+    if (meta && meta.explicit) return;
     if (prefixes.length === 0) {
       for (const v of values) {
         if (!v || typeof v !== "object") continue;
@@ -1438,7 +2006,7 @@ html,
   -webkit-text-size-adjust: 100%; /* 2 */
   -moz-tab-size: 4; /* 3 */
   tab-size: 4; /* 3 */
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
   font-feature-settings: normal; /* 5 */
   font-variation-settings: normal; /* 6 */
   -webkit-tap-highlight-color: transparent; /* 7 */
@@ -2047,7 +2615,52 @@ video {
     "stone-700": "#44403C",
     "stone-800": "#292524",
     "stone-900": "#1C1917",
-    "stone-950": "#0C0A09"
+    "stone-950": "#0C0A09",
+    // Tailwind v4.3 neutrals (mauve, olive, mist, taupe), sRGB of the oklch values
+    "mauve-50": "#FAFAFA",
+    "mauve-100": "#F3F1F3",
+    "mauve-200": "#E7E4E7",
+    "mauve-300": "#D7D0D7",
+    "mauve-400": "#A89EA9",
+    "mauve-500": "#79697B",
+    "mauve-600": "#594C5B",
+    "mauve-700": "#463947",
+    "mauve-800": "#2A212C",
+    "mauve-900": "#1D161E",
+    "mauve-950": "#0C090C",
+    "olive-50": "#FBFBF9",
+    "olive-100": "#F4F4F0",
+    "olive-200": "#E8E8E3",
+    "olive-300": "#D8D8D0",
+    "olive-400": "#ABAB9C",
+    "olive-500": "#7C7C67",
+    "olive-600": "#5B5B4B",
+    "olive-700": "#474739",
+    "olive-800": "#2B2B22",
+    "olive-900": "#1D1D16",
+    "olive-950": "#0C0C09",
+    "mist-50": "#F9FBFB",
+    "mist-100": "#F1F3F3",
+    "mist-200": "#E3E7E8",
+    "mist-300": "#D0D6D8",
+    "mist-400": "#9CA8AB",
+    "mist-500": "#67787C",
+    "mist-600": "#4B585B",
+    "mist-700": "#394447",
+    "mist-800": "#22292B",
+    "mist-900": "#161B1D",
+    "mist-950": "#090B0C",
+    "taupe-50": "#FBFAF9",
+    "taupe-100": "#F3F1F1",
+    "taupe-200": "#E8E4E3",
+    "taupe-300": "#D8D2D0",
+    "taupe-400": "#ABA09C",
+    "taupe-500": "#7C6D67",
+    "taupe-600": "#5B4F4B",
+    "taupe-700": "#473C39",
+    "taupe-800": "#2B2422",
+    "taupe-900": "#1D1816",
+    "taupe-950": "#0C0A09"
   };
 
   // .build/colors-oklch.stub.js
@@ -2320,7 +2933,7 @@ video {
       sepia: { none: "0%", partial: "50%", full: "100%" },
       dropShadow: { none: "none", tiny: "0 1px 1px rgba(0,0,0,0.05)", small: "0 1px 2px rgba(0,0,0,0.1), 0 1px 1px rgba(0,0,0,0.06)", medium: "0 4px 3px rgba(0,0,0,0.07), 0 2px 2px rgba(0,0,0,0.06)", big: "0 10px 8px rgba(0,0,0,0.04), 0 4px 3px rgba(0,0,0,0.1)", giant: "0 20px 13px rgba(0,0,0,0.03), 0 8px 5px rgba(0,0,0,0.08)" },
       backdropOpacity: { invisible: "0", faint: "0.25", half: "0.5", visible: "0.75", solid: "1" },
-      transitionProperty: { none: "none", all: "all", DEFAULT: "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter", colors: "color, background-color, border-color, text-decoration-color, fill, stroke", opacity: "opacity", shadow: "box-shadow", transform: "transform" },
+      transitionProperty: { none: "none", all: "all", DEFAULT: "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events", colors: "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --ss-gradient-from, --ss-gradient-via, --ss-gradient-to", opacity: "opacity", shadow: "box-shadow", transform: "transform, translate, scale, rotate" },
       animationDuration: { instant: "75ms", quick: "100ms", fast: "150ms", normal: "200ms", slow: "300ms", slower: "500ms", lazy: "700ms" },
       animationDelay: { instant: "75ms", quick: "100ms", fast: "150ms", normal: "200ms", slow: "300ms", slower: "500ms", lazy: "700ms" },
       perspective: { none: "none", dramatic: "100px", near: "300px", normal: "500px", midrange: "800px", far: "1000px", distant: "1200px" }
@@ -2545,31 +3158,25 @@ video {
   function ok(css, usedVars) {
     return { css, error: null, usedVars };
   }
-  function dropShadowCSS(value) {
-    if (value === "none") return "filter: none;";
-    const shadows = [];
-    let depth = 0;
-    let quote = null;
-    let start = 0;
-    for (let index = 0; index < value.length; index++) {
-      const character = value[index];
-      if (quote) {
-        if (character === "\\") index++;
-        else if (character === quote) quote = null;
-      } else if (character === '"' || character === "'") {
-        quote = character;
-      } else if (character === "(") {
-        depth++;
-      } else if (character === ")") {
-        depth--;
-      } else if (character === "," && depth === 0) {
-        shadows.push(value.slice(start, index).trim());
-        start = index + 1;
-      }
-    }
-    shadows.push(value.slice(start).trim());
-    return `filter: ${shadows.map((shadow) => `drop-shadow(${shadow})`).join(" ")};`;
+  function dropShadowList(value) {
+    if (value === "none" || !value.trim()) return " ";
+    return splitTopLevel(value).map((shadow) => `drop-shadow(${shadow})`).join(" ");
   }
+  function postValue(entry, v) {
+    if (v === "none" && entry.shadowColorVar && /box-shadow:/.test(entry.template || "")) return "0 0 #0000";
+    if (entry.shadowColorVar) v = replaceShadowColors(v, entry.shadowColorVar);
+    if (entry.dropShadowList) v = dropShadowList(v);
+    return v;
+  }
+  function twSpacing(key) {
+    if (!key.startsWith("tw-")) return null;
+    const k = key.slice(3).replace(/\./g, "-");
+    if (k in TW_SPACING) return `var(--tw-${k})`;
+    const n = key.slice(3);
+    if (/^\d+(\.\d+)?$/.test(n)) return `calc(0.25rem * ${n})`;
+    return null;
+  }
+  var FRACTION = /^(\d+)\/(\d+)$/;
   function varsIn(css) {
     const out = [];
     const re = /var\((--[A-Za-z0-9_-]+)/g;
@@ -2584,6 +3191,10 @@ video {
       const tw = TW_TABLES[scale];
       const k = tw.normalize ? tw.normalize(key.slice(3)) : key.slice(3);
       if (k in tw.table) return { value: `var(${tw.varPrefix}${k})`, key: k, tw: true };
+      if (scale === "spacing") {
+        const dyn = twSpacing(key);
+        if (dyn) return { value: dyn, key: k, tw: true };
+      }
       return null;
     }
     const scaleObj = theme[scale];
@@ -2671,7 +3282,7 @@ video {
     if (n.integer && !/^-?\d+$/.test(key)) return null;
     const num = parseFloat(key);
     if (n.divide) return String(num / n.divide);
-    if (num === 0) return n.unit === "deg" || n.unit === "px" ? `0${n.unit}` : "0";
+    if (num === 0) return ["deg", "px", "%", "ms"].includes(n.unit) ? `0${n.unit}` : "0";
     return `${key}${n.unit || ""}`;
   }
   function resolveDeclarations(entry, token, ctx) {
@@ -2695,9 +3306,11 @@ video {
       } else if (entry.quote) {
         v = quoteValue(v);
       }
-      const template2 = entry.arbitraryTemplate || entry.template;
+      let template2 = entry.arbitraryTemplate || entry.template;
+      if (entry.arbitraryTextTemplate && !/^(\d+|calc\(.*\))$/.test(value)) template2 = entry.arbitraryTextTemplate;
       if (!template2) return fail(CODES.UNKNOWN_VALUE, `"${entry.key}" does not accept arbitrary values`);
-      const css = entry.scale === "dropShadow" ? dropShadowCSS(v) : fillTemplate(template2, v, v);
+      if (!entry.color) v = postValue(entry, v);
+      const css = fillTemplate(template2, v, v);
       return ok(css, varsIn(css));
     }
     if (entry.enum && Object.prototype.hasOwnProperty.call(entry.enum, value)) {
@@ -2739,19 +3352,39 @@ video {
     }
     const template = entry.template;
     if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, key) && template) {
-      let v = entry.literals[key];
+      let v = postValue(entry, entry.literals[key]);
       if (negative) v = negateLiteral(v);
       const tpl = entry.arbitraryWrap === "url" && entry.arbitraryTemplate ? entry.arbitraryTemplate : template;
       const css = fillTemplate(tpl, v, key);
       return ok(css, varsIn(css));
     }
+    const frac = FRACTION.exec(key);
+    if (frac && template && Number(frac[2]) > 0) {
+      if (entry.ratio) {
+        const css = fillTemplate(template, `${frac[1]} / ${frac[2]}`, key);
+        return ok(css, varsIn(css));
+      }
+      if (entry.literals && Object.prototype.hasOwnProperty.call(entry.literals, "1/2")) {
+        let v = `calc(${frac[1]} / ${frac[2]} * 100%)`;
+        if (negative) v = `calc(${frac[1]} / ${frac[2]} * -100%)`;
+        const css = fillTemplate(template, v, key);
+        return ok(css, varsIn(css));
+      }
+    }
+    if (entry.twSpacing && template && entry.scale !== "spacing") {
+      const tw = twSpacing(key);
+      if (tw) {
+        const css = fillTemplate(template, negative ? `calc(${tw} * -1)` : tw, key);
+        return ok(css, varsIn(css));
+      }
+    }
     if (entry.scale && template) {
       const hit = lookupScale(entry, key, ctx);
       if (hit) {
-        let v = hit.value;
+        let v = postValue(entry, hit.value);
         if (negative) v = `calc(${v} * -1)`;
         const tpl = hit.tw && entry.twTemplate ? entry.twTemplate : template;
-        const css = entry.scale === "dropShadow" ? dropShadowCSS(v) : fillTemplate(tpl, v, hit.key);
+        const css = fillTemplate(tpl, v, hit.key);
         return ok(css, varsIn(css));
       }
     }
@@ -3058,6 +3691,7 @@ ${P} :where(:last-child) { margin-bottom: 0; }
     return true;
   }
   var ruleCache = /* @__PURE__ */ new WeakMap();
+  var activeCapabilities = null;
   function generateRule(token, config, skipDarkWrapper = false, interactIds = /* @__PURE__ */ new Set()) {
     if (!token || typeof token !== "object" || !config || typeof config !== "object") {
       return generateRuleUncached(token, config, skipDarkWrapper, interactIds);
@@ -3068,7 +3702,8 @@ ${P} :where(:last-child) { margin-bottom: 0; }
       ruleCache.set(config, perConfig);
     }
     const peers = interactIds && interactIds.size ? [...interactIds].sort().join(",") : "";
-    const key = `${token.attrType}\0${token.raw}\0${skipDarkWrapper ? 1 : 0}\0${peers}`;
+    const caps = activeCapabilities ? [...activeCapabilities].sort().join(",") : "*";
+    const key = `${token.attrType}\0${token.raw}\0${skipDarkWrapper ? 1 : 0}\0${peers}\0${caps}`;
     const hit = perConfig.get(key);
     if (hit !== void 0) return hit;
     const rule = generateRuleUncached(token, config, skipDarkWrapper, interactIds);
@@ -3100,13 +3735,16 @@ ${P} :where(:last-child) { margin-bottom: 0; }
       const isDivide = raw && (/(^|:)divide/.test(raw) || /(^|:)space-[xy]:/.test(raw));
       let selector = "";
       if (isDivide) {
-        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))`;
+        selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))`;
       } else {
         selector = `[${attrName(attrType, config)}~="${escapeCSSString(raw)}"]`;
       }
       const parsed = tokenVariants(token).map((v) => parseVariant(v, config)).filter(Boolean);
       const stateVs = parsed.filter((p) => p.type === "state");
       const mediaVs = parsed.filter((p) => p.type === "media");
+      const relationVs = parsed.filter((p) => p.type === "relation");
+      const childV = parsed.find((p) => p.type === "child");
+      if (childV && !isDivide) selector = `:is(${selector}${childV.combinator})`;
       if (stateVs.length === 0 && state && state !== "dark" && !Array.isArray(token.variants)) {
         const p = parseVariant(state, config);
         if (p && p.type === "state") stateVs.push(p);
@@ -3119,7 +3757,7 @@ ${P} :where(:last-child) { margin-bottom: 0; }
           cssDeclaration = `content: var(--ss-content, ""); ${cssDeclaration}`;
         }
         if (isDivide) {
-          selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not([hidden]) ~ :not([hidden]))${suffix}`;
+          selector = `:where([${attrName(attrType, config)}~="${escapeCSSString(raw)}"] > :not(:last-child))${suffix}`;
         } else {
           const selectors = [`${selector}${suffix}`];
           const groupTriggers = {
@@ -3131,7 +3769,8 @@ ${P} :where(:last-child) { margin-bottom: 0; }
             selected: ["selectable", '[aria-selected="true"]'],
             checked: ["checkable", ":checked"]
           };
-          const only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+          let only = stateVs.length === 1 ? groupTriggers[stateVs[0].name] : null;
+          if (only && activeCapabilities && !activeCapabilities.has(only[0]) && !(interactIds && interactIds.size)) only = null;
           const L = attrName("layout", config);
           if (only) {
             const [parentAttr, trigger] = only;
@@ -3146,11 +3785,28 @@ ${P} :where(:last-child) { margin-bottom: 0; }
           selector = selectors.join(",\n");
         }
       }
+      if (relationVs.length) {
+        const L = attrName("layout", config);
+        for (const r of relationVs.slice().reverse()) {
+          const marker = r.label ? `${r.relation}/${r.label}` : r.relation;
+          selector = selector.split(",\n").map((sel) => {
+            if (r.relation === "in") {
+              return r.selector.includes("&") ? `:where(${r.selector.replace(/&/g, "*")}) ${sel}` : `:where(*${r.selector}) ${sel}`;
+            }
+            const m = `[${L}~="${escapeCSSString(marker)}"]`;
+            const trigger = r.selector.includes("&") ? r.selector.replace(/&/g, m) : `${m}${r.selector}`;
+            return r.relation === "group" ? `:where(${trigger}) ${sel}` : `:where(${trigger}) ~ ${sel}`;
+          }).join(",\n");
+        }
+      }
       if (token.important) {
         cssDeclaration = cssDeclaration.split(";").map((d2) => d2.trim()).filter(Boolean).map((d2) => `${d2} !important`).join("; ") + ";";
       }
       const containerVs = parsed.filter((p) => p.type === "container");
+      const supportsVs = parsed.filter((p) => p.type === "supports");
+      const starting = parsed.some((p) => p.type === "starting");
       let rule = `${selector} { ${cssDeclaration} }`;
+      if (starting) rule = `@starting-style { ${rule} }`;
       for (const p of containerVs) {
         rule = `@container ${p.container ? `${p.container} ` : ""}${p.query} { ${rule} }`;
       }
@@ -3158,7 +3814,8 @@ ${P} :where(:last-child) { margin-bottom: 0; }
         const query = mediaVs.map((p) => p.query).join(" and ");
         rule = `@media ${query} { ${rule} }`;
       }
-      if (containerVs.length || mediaVs.length) return `${rule}
+      for (const p of supportsVs) rule = `@supports ${p.query} { ${rule} }`;
+      if (containerVs.length || mediaVs.length || supportsVs.length || starting) return `${rule}
 `;
       return `${selector} { ${cssDeclaration} }
 `;
@@ -3206,12 +3863,12 @@ ${P} :where(:last-child) { margin-bottom: 0; }
     const selectorPart = rule.slice(0, braceIndex);
     const rest = rule.slice(braceIndex);
     const wrapper = `:where(${darkSelector}, :is(${darkSelector}) *)`;
-    const prefixed = splitSelectorList(selectorPart).map((sel) => {
+    const prefixed2 = splitSelectorList(selectorPart).map((sel) => {
       const trimmed = sel.trim();
       if (!trimmed || trimmed.startsWith("@")) return sel;
       return `${wrapper}${trimmed}`;
     }).join(",\n");
-    return `${prefixed} ${rest}`;
+    return `${prefixed2} ${rest}`;
   }
   function indentCSS(css, indent) {
     return css.split("\n").map((line) => line.trim() ? indent + line : line).join("\n");
@@ -3328,7 +3985,7 @@ ${emitRules(inner)}${outer}}
       return "";
     }
     if (!rule) {
-      if (token.attrType === "layout" && MARKER_KEYWORDS.has(token.raw)) return "";
+      if (token.attrType === "layout" && (MARKER_KEYWORDS.has(token.raw) || /^(group|peer)(\/[A-Za-z][\w-]*)?$/.test(token.raw))) return "";
       const preset = token.attrType === "visual" ? PRESET_KEYWORDS[token.raw] : void 0;
       if (preset) {
         if (enabledPresets(config).has(preset)) return "";
@@ -3351,7 +4008,7 @@ ${emitRules(inner)}${outer}}
     }
     return rule;
   }
-  var MARKER_KEYWORDS = /* @__PURE__ */ new Set(["hoverable", "focusable", "pressable", "expandable", "selectable", "disabled"]);
+  var MARKER_KEYWORDS = /* @__PURE__ */ new Set(["hoverable", "focusable", "pressable", "expandable", "selectable", "disabled", "checkable"]);
   function screenToPx(value) {
     if (typeof value !== "string") return Number.POSITIVE_INFINITY;
     const m = value.trim().match(/^(-?\d*\.?\d+)(px|rem|em)?$/);
@@ -3365,6 +4022,8 @@ ${emitRules(inner)}${outer}}
       const px = screenToPx(screens && screens[name]);
       return Number.isFinite(px) ? `(max-width: ${+(px - 0.02).toFixed(2)}px)` : `not all and (min-width: ${screens[name]})`;
     };
+    if (p && p.type === "max" && p.value) return `@media (width < ${p.value})`;
+    if (p && p.type === "breakpoint" && p.value) return `@media (min-width: ${p.value})`;
     if (p && p.type === "max") return `@media ${below(p.to)}`;
     if (p && p.type === "range") return `@media (min-width: ${screens[p.from]}) and ${below(p.to)}`;
     const value = screens && screens[bp] ? screens[bp] : bp;
@@ -3374,6 +4033,7 @@ ${emitRules(inner)}${outer}}
   function breakpointOrder(bp, screens, config) {
     const p = parseVariant(bp, config);
     const px = (n) => screenToPx(screens && screens[n]);
+    if (p && p.value) return p.type === "max" ? [1, -screenToPx(p.value)] : [0, screenToPx(p.value)];
     if (p && p.type === "max") return [1, -px(p.to)];
     if (p && p.type === "range") return [2, px(p.from), px(p.to)];
     const v = px(bp);
@@ -3442,6 +4102,13 @@ ${css}}
   }
   var LAYER_ORDER = "@layer senangstart.theme, senangstart.base, senangstart.components, senangstart.utilities;\n";
   function generateCSSWithErrors(tokens, config) {
+    try {
+      return generateCSSWithErrorsInner(tokens, config);
+    } finally {
+      activeCapabilities = null;
+    }
+  }
+  function generateCSSWithErrorsInner(tokens, config) {
     const errors = [];
     try {
       if (!config || typeof config !== "object") {
@@ -3511,6 +4178,11 @@ ${css}}
       }
       const interactIds = /* @__PURE__ */ new Set();
       const listenIds = /* @__PURE__ */ new Set();
+      const CAPABILITIES = ["hoverable", "focusable", "pressable", "expandable", "selectable", "checkable"];
+      activeCapabilities = /* @__PURE__ */ new Set();
+      for (const token of tokens) {
+        if (token && token.attrType === "layout" && CAPABILITIES.includes(token.raw)) activeCapabilities.add(token.raw);
+      }
       for (const token of tokens) {
         if (token && token.attrType === "listens" && token.raw) listenIds.add(token.raw);
       }
@@ -3592,6 +4264,523 @@ ${breakpointQuery(bp, screens, config)} {
     return out;
   }
 
+  // src/compiler/directives.js
+  function parseCSS(text) {
+    let i = 0;
+    const n = text.length;
+    function parseBlock(top) {
+      const nodes = [];
+      let buf = "";
+      while (i < n) {
+        const ch = text[i];
+        if (ch === "/" && text[i + 1] === "*") {
+          const end = text.indexOf("*/", i + 2);
+          const stop = end === -1 ? n : end + 2;
+          if (!buf.trim()) nodes.push({ type: "comment", text: text.slice(i, stop) });
+          else buf += text.slice(i, stop);
+          i = stop;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          let j = i + 1;
+          while (j < n && text[j] !== ch) j += text[j] === "\\" ? 2 : 1;
+          buf += text.slice(i, j + 1);
+          i = j + 1;
+          continue;
+        }
+        if (ch === "(" || ch === "[") {
+          const close = ch === "(" ? ")" : "]";
+          let depth = 0;
+          let j = i;
+          for (; j < n; j++) {
+            const c = text[j];
+            if (c === '"' || c === "'") {
+              let k = j + 1;
+              while (k < n && text[k] !== c) k += text[k] === "\\" ? 2 : 1;
+              j = k;
+              continue;
+            }
+            if (c === ch) depth++;
+            else if (c === close && --depth === 0) break;
+          }
+          buf += text.slice(i, j + 1);
+          i = j + 1;
+          continue;
+        }
+        if (ch === "{") {
+          i++;
+          const prelude = buf.trim();
+          buf = "";
+          const block = parseBlock(false);
+          if (prelude.startsWith("@")) {
+            const m = /^@([\w-]+)\s*([\s\S]*)$/.exec(prelude);
+            nodes.push({ type: "atrule", name: m ? m[1] : prelude.slice(1), params: m ? m[2].trim() : "", block });
+          } else {
+            nodes.push({ type: "rule", selector: prelude, block });
+          }
+          continue;
+        }
+        if (ch === ";" || ch === "}" && !top) {
+          const s2 = buf.trim();
+          buf = "";
+          if (s2) {
+            if (s2.startsWith("@")) {
+              const m = /^@([\w-]+)\s*([\s\S]*)$/.exec(s2);
+              nodes.push({ type: "atrule", name: m ? m[1] : s2.slice(1), params: m ? m[2].trim() : "", block: null });
+            } else {
+              nodes.push({ type: "decl", text: s2 });
+            }
+          }
+          i++;
+          if (ch === "}") return nodes;
+          continue;
+        }
+        buf += ch;
+        i++;
+      }
+      const s = buf.trim();
+      if (s) nodes.push(s.startsWith("@") ? { type: "atrule", name: s.slice(1).split(/\s/)[0], params: s.replace(/^@[\w-]+\s*/, ""), block: null } : { type: "decl", text: s });
+      return nodes;
+    }
+    return parseBlock(true);
+  }
+  function stringifyCSS(nodes, indent = "") {
+    let out = "";
+    for (const node of nodes) {
+      if (node.type === "comment") out += `${indent}${node.text}
+`;
+      else if (node.type === "decl") out += `${indent}${node.text};
+`;
+      else if (node.type === "raw") out += node.text.endsWith("\n") ? node.text : `${node.text}
+`;
+      else if (node.type === "atrule") {
+        const head = `${indent}@${node.name}${node.params ? ` ${node.params}` : ""}`;
+        out += node.block === null ? `${head};
+` : `${head} {
+${stringifyCSS(node.block, `${indent}  `)}${indent}}
+`;
+      } else if (node.type === "rule") {
+        out += `${indent}${node.selector} {
+${stringifyCSS(node.block, `${indent}  `)}${indent}}
+`;
+      }
+    }
+    return out;
+  }
+  function walk(nodes, fn, parent = null) {
+    for (const node of [...nodes]) {
+      fn(node, nodes, parent);
+      if (node.block) walk(node.block, fn, node);
+    }
+  }
+  function splitSelectors(sel) {
+    const out = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < sel.length; i++) {
+      const c = sel[i];
+      if (c === "(" || c === "[") depth++;
+      else if (c === ")" || c === "]") depth--;
+      else if (c === "," && depth === 0) {
+        out.push(sel.slice(start, i));
+        start = i + 1;
+      }
+    }
+    out.push(sel.slice(start));
+    return out.map((s) => s.trim()).filter(Boolean);
+  }
+  var unquote = (s) => s.trim().replace(/^(['"])([\s\S]*)\1$/, "$2");
+  var NAMESPACES = [
+    ["--color-", "colors"],
+    ["--spacing-", "spacing"],
+    ["--breakpoint-", "screens"],
+    ["--container-", "containers"],
+    ["--radius-", "radius"],
+    ["--shadow-", "shadow"],
+    ["--drop-shadow-", "dropShadow"],
+    ["--inset-shadow-", "insetShadow"],
+    ["--text-shadow-", "textShadow"],
+    ["--font-weight-", "fontWeight"],
+    ["--text-", "fontSize"],
+    ["--leading-", "lineHeight"],
+    ["--tracking-", "letterSpacing"],
+    ["--blur-", "blur"],
+    ["--perspective-", "perspective"],
+    ["--z-", "zIndex"],
+    ["--animate-", "animation"],
+    ["--ease-", "ease"],
+    ["--font-", "fontFamily"]
+  ];
+  function extractCSSConfig(css) {
+    const out = { theme: {}, themeVars: {}, utilities: {}, variants: {}, keyframes: {}, sources: [], ignores: [], inline: [], configPath: null, plugins: [], warnings: [] };
+    const tree = parseCSS(css);
+    walk(tree, (node) => {
+      if (node.type !== "atrule") return;
+      if (node.name === "theme" && node.block) {
+        for (const child of node.block) {
+          if (child.type === "atrule" && child.name === "keyframes" && child.block) {
+            out.keyframes[child.params.trim()] = stringifyCSS(child.block).replace(/\s+/g, " ").trim();
+            continue;
+          }
+          if (child.type !== "decl") continue;
+          const m = /^(--[\w-]+)\s*:\s*([\s\S]+)$/.exec(child.text);
+          if (!m) continue;
+          const [, name, value] = m;
+          out.themeVars[name] = value.trim();
+          if (name === "--spacing") {
+            out.theme.spacingBase = value.trim();
+            continue;
+          }
+          if (/--line-height$|--letter-spacing$|--font-weight$/.test(name)) continue;
+          for (const [prefix, key] of NAMESPACES) {
+            if (name.startsWith(prefix)) {
+              const token = name.slice(prefix.length);
+              if (!token || token === "*") break;
+              (out.theme[key] = out.theme[key] || {})[token] = value.trim();
+              break;
+            }
+          }
+        }
+      } else if (node.name === "custom-variant") {
+        const name = node.params.split(/[\s(]/)[0];
+        let def = null;
+        const paren = /\(([\s\S]*)\)\s*$/.exec(node.params);
+        if (paren) def = paren[1].trim();
+        else if (node.block) {
+          const inner = node.block.find((c) => c.type === "rule" || c.type === "atrule" && c.block);
+          if (inner && inner.type === "rule") def = inner.selector;
+          else if (inner) def = `@${inner.name} ${inner.params}`;
+        }
+        if (name && def) out.variants[name] = def;
+        else out.warnings.push(`@custom-variant ${node.params}: could not read the variant`);
+      } else if (node.name === "source") {
+        const p = node.params.trim();
+        const inline = /^(not\s+)?inline\((['"])([\s\S]*)\2\)$/.exec(p);
+        if (inline) {
+          if (!inline[1]) out.inline.push(inline[3]);
+          return;
+        }
+        const not = /^not\s+/.test(p);
+        const path = unquote(p.replace(/^not\s+/, ""));
+        if (path === "none") return;
+        (not ? out.ignores : out.sources).push(path);
+      } else if (node.name === "config") {
+        out.configPath = unquote(node.params);
+      } else if (node.name === "plugin") {
+        out.plugins.push(unquote(node.params));
+      }
+    });
+    walk(tree, (node) => {
+      if (node.type !== "atrule" || node.name !== "utility" || !node.block) return;
+      const name = node.params.trim();
+      const decls = node.block.filter((c) => c.type === "decl").map((c) => `${c.text};`).join(" ");
+      const applies = node.block.filter((c) => c.type === "atrule" && c.name === "apply").map((c) => c.params);
+      if (node.block.some((c) => c.type === "rule" || c.type === "atrule" && c.name !== "apply")) {
+        out.warnings.push(`@utility ${name}: nested rules are not supported in utilities; use @variant in a regular rule`);
+      }
+      if (name.endsWith("-*")) {
+        const key = name.slice(0, -2);
+        const spec = { attr: "any", arbitrary: true, apply: applies };
+        const literals = {};
+        let template = decls.replace(/--value\(([^)]*)\)/g, (m, args) => {
+          for (const a of args.split(",").map((s) => s.trim())) {
+            if (a === "integer" || a === "number") spec.numeric = { unit: "", divide: null, integer: a === "integer" };
+            else if (a === "percentage") spec.numeric = { unit: "%", divide: null };
+            else if (/^--[\w-]+-\*$/.test(a)) {
+              const ns = a.slice(0, -1);
+              for (const [v, val] of Object.entries(out.themeVars)) if (v.startsWith(ns)) literals[v.slice(ns.length)] = val;
+            } else if (/^(['"]).*\1$/.test(a)) literals[unquote(a)] = unquote(a);
+          }
+          return "{value}";
+        });
+        template = template.replace(/--modifier\([^)]*\)/g, "initial");
+        spec.template = template;
+        if (Object.keys(literals).length) spec.literals = literals;
+        out.utilities[key] = spec;
+      } else {
+        out.utilities[name] = { attr: "any", css: decls, apply: applies };
+      }
+    });
+    return out;
+  }
+  function applyCSSConfig(config, ext) {
+    const theme = { ...config.theme || {} };
+    for (const [key, values] of Object.entries(ext.theme)) {
+      if (key === "spacingBase") continue;
+      theme[key] = { ...theme[key] || {}, ...values };
+    }
+    if (Object.keys(ext.keyframes).length) theme.keyframes = { ...theme.keyframes || {}, ...ext.keyframes };
+    const next = {
+      ...config,
+      theme,
+      variants: { ...config.variants || {}, ...ext.variants },
+      utilities: { ...config.utilities || {} }
+    };
+    for (const [key, spec] of Object.entries(ext.utilities)) {
+      const s = { ...spec };
+      if (s.apply && s.apply.length) {
+        const extra = [];
+        for (const params of s.apply) {
+          const r = expandApply(params, { ...next, utilities: { ...next.utilities } });
+          extra.push(...r.decls);
+        }
+        if (s.css !== void 0) s.css = `${extra.map((d2) => `${d2};`).join(" ")} ${s.css}`.trim();
+        else s.template = `${extra.map((d2) => `${d2};`).join(" ")} ${s.template}`.trim();
+      }
+      delete s.apply;
+      next.utilities[key] = s;
+    }
+    return next;
+  }
+  var ATTRS2 = ["layout", "space", "visual"];
+  var ATTR_SEL = /\[(?:[\w-]+-)?(layout|space|visual)~="((?:[^"\\]|\\.)*)"\]/g;
+  function applyItems(params) {
+    const items = [];
+    const re = /\b(layout|space|visual|tw)\(((?:[^()]|\([^()]*\))*)\)|(\S+)/g;
+    let m;
+    while (m = re.exec(params)) {
+      if (m[1]) for (const raw of m[2].trim().split(/\s+/).filter(Boolean)) items.push({ attr: m[1], raw });
+      else items.push({ attr: null, raw: m[3] });
+    }
+    return items;
+  }
+  var twConvert = null;
+  function inferAttr(raw, config) {
+    for (const attr of ATTRS2) {
+      const tok = tokenize(raw, attr, config);
+      if (!tok || tok.error) continue;
+      try {
+        const r = generateDeclarations(tok, config);
+        if (r && r.css) return attr;
+      } catch {
+      }
+    }
+    return null;
+  }
+  var compileFn = null;
+  function setApplyCompiler(fn) {
+    compileFn = fn;
+  }
+  function expandApply(params, config) {
+    const errors = [];
+    const byAttr = { layout: [], space: [], visual: [] };
+    for (const { attr, raw } of applyItems(params)) {
+      if (attr === "tw") {
+        if (!twConvert) {
+          errors.push(`tw(${raw}): the Tailwind converter is not available here`);
+          continue;
+        }
+        const r = twConvert(raw, { exact: true });
+        if (r.unknown && r.unknown.length) errors.push(`tw(${r.unknown.join(" ")}): no SenangStart equivalent`);
+        for (const a of ATTRS2) byAttr[a].push(...r[a]);
+        continue;
+      }
+      const target = attr || inferAttr(raw.replace(/^!/, ""), config);
+      if (!target) {
+        errors.push(`@apply ${raw}: unknown utility`);
+        continue;
+      }
+      byAttr[target].push(raw);
+    }
+    if (!compileFn) throw new Error("expandApply: no compiler registered");
+    const res = compileFn(byAttr, { ...config, preflight: false, layers: false, prefix: "" });
+    for (const e of res.errors || []) errors.push(`@apply ${e.raw || ""}: ${e.message}`);
+    const tree = parseCSS(res.css);
+    const decls = [];
+    const nested = [];
+    const support = [];
+    const visit = (nodes, wrappers) => {
+      for (const node of nodes) {
+        if (node.type === "comment") continue;
+        if (node.type === "rule") {
+          if (!ATTR_SEL.test(node.selector)) {
+            if (!wrappers.length) support.push(stringifyCSS([node]));
+            continue;
+          }
+          ATTR_SEL.lastIndex = 0;
+          const parts = splitSelectors(node.selector).filter((p) => !/~="disabled"\]\)|\[(?:[\w-]+-)?(?:interact|listens)~=/.test(p));
+          const selector = parts.map((p) => p.trim().replace(ATTR_SEL, "&")).join(", ");
+          ATTR_SEL.lastIndex = 0;
+          const body = node.block.filter((c) => c.type === "decl");
+          if (selector === "&" && wrappers.length === 0) {
+            decls.push(...body.map((d2) => d2.text));
+            continue;
+          }
+          let out = { type: "rule", selector, block: body };
+          for (const w of [...wrappers].reverse()) out = { type: "atrule", name: w.name, params: w.params, block: [out] };
+          nested.push(out);
+        } else if (node.type === "atrule") {
+          if (node.block && ["media", "supports", "container", "starting-style", "layer"].includes(node.name) && JSON.stringify(node.block).includes('~=\\"')) {
+            visit(node.block, node.name === "layer" ? wrappers : [...wrappers, node]);
+          } else if (!wrappers.length) {
+            support.push(stringifyCSS([node]));
+          }
+        }
+      }
+    };
+    visit(tree, []);
+    return { decls, nested, support, errors };
+  }
+  function variantWrappers(name, config) {
+    const r = expandApply(`visual(${name}:[--ss-variant:1])`, config);
+    if (r.errors.length || !r.nested.length && !r.decls.length) return null;
+    return r.nested;
+  }
+  var TW_DEFAULTS = {
+    spacing: TW_SPACING,
+    radius: TW_RADIUS_V4,
+    fontSize: TW_FONT_SIZE,
+    fontWeight: TW_FONT_WEIGHT,
+    containers: TW_CONTAINER,
+    screens: TW_BREAKPOINT,
+    blur: TW_BLUR,
+    shadow: TW_SHADOW_V4,
+    insetShadow: TW_INSET_SHADOW,
+    dropShadow: TW_DROP_SHADOW,
+    textShadow: TW_TEXT_SHADOW,
+    ease: TW_EASE,
+    letterSpacing: TW_TRACKING,
+    lineHeight: TW_LEADING2,
+    perspective: TW_PERSPECTIVE,
+    fontFamily: TW_FONT_FAMILY
+  };
+  function themeValue(ref, config, themeVars = {}) {
+    ref = ref.trim();
+    if (themeVars[ref] !== void 0) return themeVars[ref];
+    const theme = config && config.theme || {};
+    let key;
+    let token;
+    if (ref.startsWith("--")) {
+      if (ref === "--spacing") return "0.25rem";
+      for (const [prefix, k] of NAMESPACES) if (ref.startsWith(prefix)) {
+        key = k;
+        token = ref.slice(prefix.length);
+        break;
+      }
+    } else {
+      const parts = ref.split(".");
+      key = parts[0];
+      token = parts.slice(1).join("-");
+    }
+    if (!key) return null;
+    const scale = theme[key];
+    if (scale && Object.prototype.hasOwnProperty.call(scale, token)) return String(scale[token]);
+    const legacy = TW_DEFAULTS[key];
+    if (legacy) {
+      const k = key === "spacing" ? token.replace(/\./g, "-") : token;
+      if (k in legacy) return legacy[k];
+      if (key === "spacing" && /^\d+(\.\d+)?$/.test(token)) return `calc(0.25rem * ${token})`;
+    }
+    return null;
+  }
+  function withAlpha(color, alpha) {
+    const a = /%$/.test(alpha) ? alpha : `${parseFloat(alpha) <= 1 ? parseFloat(alpha) * 100 : parseFloat(alpha)}%`;
+    return `color-mix(in oklab, ${color} ${a}, transparent)`;
+  }
+  function resolveFunctions(value, config, themeVars, errors) {
+    if (!/theme\(|--spacing\(|--alpha\(/.test(value)) return value;
+    let out = value;
+    for (let guard = 0; guard < 10 && /(?:--)?theme\(|--spacing\(|--alpha\(/.test(out); guard++) {
+      out = out.replace(/(--)?theme\(([^()]*(?:\([^()]*\))?[^()]*)\)/g, (m, dash, args) => {
+        const [refPart, ...fallback] = args.split(",");
+        const [ref, alpha] = refPart.split("/").map((s) => s && s.trim());
+        let v = themeValue(unquote(ref), config, themeVars);
+        if (v === null) {
+          if (fallback.length) return fallback.join(",").trim();
+          errors.push(`${m}: unknown theme value`);
+          return m.replace(/theme\(/, "theme-unresolved(");
+        }
+        if (alpha) v = withAlpha(v, alpha);
+        return v;
+      });
+      out = out.replace(/--spacing\(([^()]+)\)/g, (m, n) => `calc(${themeVars["--spacing"] || "0.25rem"} * ${n.trim()})`);
+      out = out.replace(/--alpha\(([^()]*(?:\([^()]*\))?[^()]*)\)/g, (m, args) => {
+        const i = args.lastIndexOf("/");
+        return i === -1 ? args.trim() : withAlpha(args.slice(0, i).trim(), args.slice(i + 1).trim());
+      });
+    }
+    return out;
+  }
+  function applyCSSDirectives(css, config, opts = {}) {
+    const errors = [];
+    const warnings = [];
+    const themeVars = opts.themeVars || {};
+    const tree = parseCSS(css);
+    const support = /* @__PURE__ */ new Set();
+    let generatedPlaced = false;
+    const layers = config.layers !== false;
+    const layerName = { base: "senangstart.base", components: "senangstart.components", utilities: "senangstart.utilities" };
+    const process = (nodes) => {
+      const out = [];
+      for (const node of nodes) {
+        if (node.type === "atrule") {
+          const name = node.name;
+          if (name === "senangstart" && !node.block || name === "import" && /^(?:url\(\s*)?['"]?senangstart['"]?\s*\)?$/.test(node.params.trim())) {
+            if (!generatedPlaced && opts.generated !== void 0) out.push({ type: "raw", text: opts.generated });
+            generatedPlaced = true;
+            continue;
+          }
+          if (["source", "config", "plugin", "reference", "custom-variant", "utility"].includes(name)) continue;
+          if (name === "theme") {
+            const vars = (node.block || []).filter((c) => c.type === "decl" && /^--[\w-]+\s*:/.test(c.text) && !/^--[\w-]*\*/.test(c.text));
+            const kf = (node.block || []).filter((c) => c.type === "atrule" && c.name === "keyframes");
+            if (vars.length && !/\b(reference|inline)\b/.test(node.params)) {
+              const root = { type: "rule", selector: ":root, :host", block: vars.map((v) => ({ type: "decl", text: resolveFunctions(v.text, config, themeVars, errors) })) };
+              out.push(layers ? { type: "atrule", name: "layer", params: "senangstart.theme", block: [root] } : root);
+            }
+            out.push(...kf);
+            continue;
+          }
+          if (name === "apply") {
+            const r = expandApply(node.params.replace(/!important\s*$/, ""), config);
+            errors.push(...r.errors);
+            const imp = /!important\s*$/.test(node.params);
+            for (const d2 of r.decls) out.push({ type: "decl", text: imp && !/!important$/.test(d2) ? `${d2} !important` : d2 });
+            out.push(...r.nested);
+            for (const s of r.support) support.add(s);
+            continue;
+          }
+          if (name === "variant" && node.block) {
+            const wrappers = variantWrappers(node.params.trim(), config);
+            if (!wrappers) {
+              errors.push(`@variant ${node.params}: unknown variant`);
+              continue;
+            }
+            const inner = process(node.block);
+            for (const w of wrappers) out.push(fill(w, inner));
+            continue;
+          }
+          if (name === "layer" && layers && node.block && layerName[node.params.trim()]) {
+            out.push({ ...node, params: layerName[node.params.trim()], block: process(node.block) });
+            continue;
+          }
+          out.push(node.block ? { ...node, block: process(node.block) } : node);
+        } else if (node.type === "rule") {
+          out.push({ ...node, block: process(node.block) });
+        } else if (node.type === "decl") {
+          out.push({ type: "decl", text: resolveFunctions(node.text, config, themeVars, errors) });
+        } else {
+          out.push(node);
+        }
+      }
+      return out;
+    };
+    function fill(wrapper, content) {
+      if (wrapper.type === "rule") {
+        if (wrapper.selector === "&") return { type: "rule", selector: "&", block: content };
+        return { type: "rule", selector: wrapper.selector, block: content };
+      }
+      return { ...wrapper, block: wrapper.block.map((c) => fill(c, content)) };
+    }
+    const result = process(tree);
+    let text = stringifyCSS(result);
+    if (support.size) {
+      const extra = [...support].join("");
+      text = generatedPlaced && opts.generated !== void 0 ? text.replace(opts.generated, `${opts.generated}${extra}`) : `${extra}${text}`;
+    }
+    return { css: text, errors, warnings };
+  }
+
   // src/cdn/senangstart-engine.js
   try {
     (function() {
@@ -3624,22 +4813,53 @@ ${breakpointQuery(bp, screens, config)} {
           return {};
         }
       }
+      let styleText = "";
+      let styleExt = null;
+      let directiveCSS = "";
+      function readStyleTags() {
+        const els = document.querySelectorAll('style[type="text/senangstart"]');
+        let text = "";
+        for (let i = 0; i < els.length; i++) text += (els[i].textContent || "") + "\n";
+        return text.length > 2e5 ? "" : text;
+      }
       function getFinalConfig() {
         const user = loadInlineConfig();
-        return mergeConfig(user);
+        let merged = mergeConfig(user);
+        styleText = readStyleTags();
+        styleExt = styleText.trim() ? extractCSSConfig(styleText) : null;
+        if (styleExt) merged = applyCSSConfig(merged, styleExt);
+        return merged;
       }
-      const ATTRS2 = ["layout", "space", "visual", "interact", "listens"];
-      let ATTR_NAMES = ATTRS2.slice();
+      setApplyCompiler(function(byAttr, cfg) {
+        const sets = { layout: new Set(byAttr.layout), space: new Set(byAttr.space), visual: new Set(byAttr.visual), interact: /* @__PURE__ */ new Set(), listens: /* @__PURE__ */ new Set() };
+        return { css: generateCSS(tokenizeAll(sets, cfg), cfg), errors: [] };
+      });
+      function renderDirectives() {
+        if (!styleExt) {
+          directiveCSS = "";
+          return;
+        }
+        try {
+          const r = applyCSSDirectives(styleText, config, { generated: "", themeVars: styleExt.themeVars });
+          directiveCSS = r.css;
+          for (const e of r.errors) console.warn("[SenangStart] " + e);
+        } catch (e) {
+          console.error('[SenangStart] <style type="text/senangstart">: ' + e.message);
+          directiveCSS = "";
+        }
+      }
+      const ATTRS3 = ["layout", "space", "visual", "interact", "listens"];
+      let ATTR_NAMES = ATTRS3.slice();
       let OBSERVE_OPTS = { childList: true, subtree: true, attributes: true, attributeFilter: ATTR_NAMES };
       let ATTR_SELECTOR = "[layout], [space], [visual], [interact], [listens]";
       const tokens = { layout: /* @__PURE__ */ new Set(), space: /* @__PURE__ */ new Set(), visual: /* @__PURE__ */ new Set(), interact: /* @__PURE__ */ new Set(), listens: /* @__PURE__ */ new Set() };
       let dirty = false;
       function scanElement(el) {
         if (!el || el.nodeType !== 1 || typeof el.getAttribute !== "function") return;
-        for (let i = 0; i < ATTRS2.length; i++) {
+        for (let i = 0; i < ATTRS3.length; i++) {
           if (!el.hasAttribute(ATTR_NAMES[i])) continue;
           const parts = splitSafeTokens(el.getAttribute(ATTR_NAMES[i]));
-          const set = tokens[ATTRS2[i]];
+          const set = tokens[ATTRS3[i]];
           for (let j = 0; j < parts.length; j++) {
             if (!set.has(parts[j])) {
               set.add(parts[j]);
@@ -3728,7 +4948,7 @@ ${breakpointQuery(bp, screens, config)} {
         if (!dirty) return;
         dirty = false;
         const list = tokenizeAll(tokens, config);
-        injectStyles(generateCSS(list, config));
+        injectStyles(generateCSS(list, config) + directiveCSS);
       }
       function scheduleCompile() {
         if (scheduled) return;
@@ -3749,7 +4969,7 @@ ${breakpointQuery(bp, screens, config)} {
       function init() {
         config = getFinalConfig();
         const prefix = attrPrefix(config);
-        ATTR_NAMES = ATTRS2.map(function(a) {
+        ATTR_NAMES = ATTRS3.map(function(a) {
           return prefix + a;
         });
         OBSERVE_OPTS = { childList: true, subtree: true, attributes: true, attributeFilter: ATTR_NAMES };
@@ -3762,6 +4982,7 @@ ${breakpointQuery(bp, screens, config)} {
           });
           return;
         }
+        renderDirectives();
         observer = new MutationObserver(onMutations);
         hookAttachShadow();
         registerRoot(document);
@@ -3769,13 +4990,13 @@ ${breakpointQuery(bp, screens, config)} {
         dirty = true;
         compile();
         window.SenangStart = {
-          version: true ? "0.4.3" : "dev",
+          version: true ? "0.5.0" : "dev",
           css: function() {
             return lastCSS;
           },
           tokens: function() {
             const out = {};
-            for (const k of ATTRS2) out[k] = [...tokens[k]];
+            for (const k of ATTRS3) out[k] = [...tokens[k]];
             return out;
           },
           recompile: function() {
