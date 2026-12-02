@@ -6,6 +6,10 @@ Migrating to SenangStart CSS from other CSS frameworks.
 
 SenangStart provides a [Tailwind conversion engine](https://unpkg.com/@bookklik/senangstart-css/dist/senangstart-tw.min.js) that automatically translates Tailwind classes to SenangStart attribute syntax.
 
+::: tip Try it in the browser
+Open the [Playground](/playground?example=blank-tailwind), paste a Tailwind snippet and press **Convert to SenangStart**. The preview updates so you can compare the result with the original.
+:::
+
 ### Automated Conversion
 
 Preview a migration without writing: `npx senangstart convert "src/**/*.html" "!src/legacy/**" --check`. It lists files that would change. Exit 0 means no changes; exit 1 means pending changes or an input error. Unknown classes alone are not a failure. Use the same patterns with `--write` after reviewing the selection.

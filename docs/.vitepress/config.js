@@ -853,6 +853,7 @@ export default defineConfig({
           { text: 'Guide', link: '/guide/getting-started' },
           { text: 'Reference', link: '/reference/layout' },
           { text: 'Examples', link: '/examples/' },
+          { text: 'Playground', link: '/playground' },
           {
             text: `v${pkg.version}`,
             items: [
@@ -876,6 +877,7 @@ export default defineConfig({
           { text: 'Panduan', link: '/ms/guide/getting-started' },
           { text: 'Rujukan', link: '/ms/reference/layout' },
           { text: 'Contoh', link: '/ms/examples/' },
+          { text: 'Playground', link: '/ms/playground' },
           {
             text: `v${pkg.version}`,
             items: [
