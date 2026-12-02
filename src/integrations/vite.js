@@ -298,6 +298,18 @@ export function senangstart(options = {}) {
       if (configPath && file === resolve(configPath)) freshNext = true;
     },
 
+    shouldTransformCachedModule({ id }) {
+      // `vite build --watch`: our CSS depends on the config and content files,
+      // not just the stylesheet's own source. Rollup marks cached modules stale
+      // when a transform dependency changes, but a change that lands while a
+      // rebuild is in flight is lost when that build's fresh cache replaces the
+      // old one — the next build would reuse CSS from the previous config.
+      // generate() already rebuilds once per Rollup build (buildStart), so
+      // re-running the cheap directive replacement is always safe.
+      if (isBuild && dependents.has(id.split('?')[0])) return true;
+      return null;
+    },
+
     resolveId(id) {
       if (id === VIRTUAL_ID || id === RESOLVED_VIRTUAL_ID) return RESOLVED_VIRTUAL_ID;
       return null;
